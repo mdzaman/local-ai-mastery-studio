@@ -78,7 +78,8 @@ pub fn fit(spec: &ModelSpec, total_memory_bytes: u64, free_disk_bytes: u64) -> F
             free_disk_bytes,
             explanation: format!(
                 "Download needs {} but only {} of disk is free.",
-                gb(spec.download_bytes), gb(free_disk_bytes)
+                gb(spec.download_bytes),
+                gb(free_disk_bytes)
             ),
             suggestion: Some("Free disk space, or choose a smaller quantization.".into()),
         };
@@ -92,7 +93,8 @@ pub fn fit(spec: &ModelSpec, total_memory_bytes: u64, free_disk_bytes: u64) -> F
         FitVerdict::DoesNotFit
     };
 
-    let explanation = format!(
+    let explanation =
+        format!(
         "{} ({} @ {}): weights ≈ {}, runtime ≈ {} (weights × {:.2} for KV cache and activations). \
          Usable memory on this machine ≈ {} ({}% of {} total). Verdict: {:?}.",
         spec.model, spec.parameters_b, spec.quantization,
@@ -151,7 +153,10 @@ mod tests {
         // Kimi K2: 1T total parameters. Even at 4 bits the weights are ~500 GB.
         let r = fit(&spec(1000.0, 4.0, 500.0), 24 * GB, 1000 * GB);
         assert_eq!(r.verdict, FitVerdict::DoesNotFit);
-        assert!(r.suggestion.is_some(), "a blocked model must offer an alternative");
+        assert!(
+            r.suggestion.is_some(),
+            "a blocked model must offer an alternative"
+        );
         assert!(r.explanation.contains("Verdict"));
     }
 

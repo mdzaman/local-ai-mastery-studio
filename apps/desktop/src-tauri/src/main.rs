@@ -22,7 +22,11 @@ fn daemon_path() -> std::path::PathBuf {
     if beside.exists() {
         return beside;
     }
-    exe.parent().unwrap().join("../../../target/debug/aimasteryd").canonicalize().unwrap_or(beside)
+    exe.parent()
+        .unwrap()
+        .join("../../../target/debug/aimasteryd")
+        .canonicalize()
+        .unwrap_or(beside)
 }
 
 /// Spawn the daemon and wait for its "ready" line to learn the resolved port.

@@ -91,12 +91,26 @@ pub fn actions_for(status: ComponentStatus) -> Vec<ComponentAction> {
     use ComponentAction::*;
     match status {
         ComponentStatus::NotDetected => vec![Learn, Install, OpenOfficialInstaller, Verify],
-        ComponentStatus::DetectedButUnsupported => vec![Learn, ExplainFailure, Upgrade, OpenOfficialInstaller],
+        ComponentStatus::DetectedButUnsupported => {
+            vec![Learn, ExplainFailure, Upgrade, OpenOfficialInstaller]
+        }
         ComponentStatus::InstalledButStopped => vec![Learn, Start, Verify, ViewLogs],
-        ComponentStatus::InstalledButUnhealthy => vec![Learn, Restart, Repair, Verify, ViewLogs, ExplainFailure],
-        ComponentStatus::Healthy => vec![Learn, Verify, Stop, Restart, ViewLogs, Upgrade, RemoveManagedData],
+        ComponentStatus::InstalledButUnhealthy => {
+            vec![Learn, Restart, Repair, Verify, ViewLogs, ExplainFailure]
+        }
+        ComponentStatus::Healthy => vec![
+            Learn,
+            Verify,
+            Stop,
+            Restart,
+            ViewLogs,
+            Upgrade,
+            RemoveManagedData,
+        ],
         ComponentStatus::UpdateAvailable => vec![Learn, Upgrade, Verify, ViewLogs],
-        ComponentStatus::RepairRequired => vec![Learn, Repair, ExplainFailure, ViewLogs, RemoveManagedData],
+        ComponentStatus::RepairRequired => {
+            vec![Learn, Repair, ExplainFailure, ViewLogs, RemoveManagedData]
+        }
         ComponentStatus::BlockedByPermissions => vec![Learn, ExplainFailure, OpenOfficialInstaller],
         ComponentStatus::IncompatibleWithHardware => vec![Learn, ExplainFailure],
     }

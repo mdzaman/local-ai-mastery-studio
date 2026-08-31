@@ -88,7 +88,10 @@ impl ComponentProvider for UvProvider {
 
         if venv_ok {
             let py = scratch.join(".venv/bin/python");
-            let spec = CommandSpec::new(py.to_string_lossy().as_ref(), &["-c", "import sys; print(sys.version.split()[0])"]);
+            let spec = CommandSpec::new(
+                py.to_string_lossy().as_ref(),
+                &["-c", "import sys; print(sys.version.split()[0])"],
+            );
             let r = run(&spec);
             let ok = r.as_ref().map(|t| t.success()).unwrap_or(false);
             base.checks.push(CheckResult {
@@ -103,7 +106,11 @@ impl ComponentProvider for UvProvider {
         let _ = std::fs::remove_dir_all(&scratch);
 
         let all = base.checks.iter().all(|c| c.passed);
-        base.status = if all { ComponentStatus::Healthy } else { ComponentStatus::InstalledButUnhealthy };
+        base.status = if all {
+            ComponentStatus::Healthy
+        } else {
+            ComponentStatus::InstalledButUnhealthy
+        };
         base.available_actions = actions_for(base.status);
         base
     }

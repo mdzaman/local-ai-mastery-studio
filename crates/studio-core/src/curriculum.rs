@@ -177,12 +177,26 @@ impl Manifest {
     /// Invariants the product depends on; a violated one is a build error, not
     /// a runtime condition to tolerate.
     pub fn validate(&self) -> anyhow::Result<()> {
-        anyhow::ensure!(self.tracks.len() == 2, "expected 2 tracks, found {}", self.tracks.len());
+        anyhow::ensure!(
+            self.tracks.len() == 2,
+            "expected 2 tracks, found {}",
+            self.tracks.len()
+        );
         for t in &self.tracks {
-            anyhow::ensure!(t.days.len() == 90, "{}: expected 90 days, found {}", t.track_id, t.days.len());
+            anyhow::ensure!(
+                t.days.len() == 90,
+                "{}: expected 90 days, found {}",
+                t.track_id,
+                t.days.len()
+            );
             anyhow::ensure!(t.phases.len() == 6, "{}: expected 6 phases", t.track_id);
             for (i, d) in t.days.iter().enumerate() {
-                anyhow::ensure!(d.day as usize == i + 1, "{}: day numbering broken at index {}", t.track_id, i);
+                anyhow::ensure!(
+                    d.day as usize == i + 1,
+                    "{}: day numbering broken at index {}",
+                    t.track_id,
+                    i
+                );
                 anyhow::ensure!(!d.steps.is_empty(), "{} has no steps", d.day_id);
                 anyhow::ensure!(!d.build.text.is_empty(), "{} has no build task", d.day_id);
             }
@@ -195,7 +209,10 @@ impl Manifest {
     }
 
     pub fn day(&self, day_id: &str) -> Option<&Day> {
-        self.tracks.iter().flat_map(|t| t.days.iter()).find(|d| d.day_id == day_id)
+        self.tracks
+            .iter()
+            .flat_map(|t| t.days.iter())
+            .find(|d| d.day_id == day_id)
     }
 
     pub fn total_days(&self) -> usize {

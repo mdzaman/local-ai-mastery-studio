@@ -157,7 +157,11 @@ pub enum LabError {
     #[error("recipe integrity check failed for {0}: content was modified after generation")]
     IntegrityMismatch(String),
     #[error("recipe {lab_id} was written against source hash {expected} but the curriculum now has {actual}; re-review the recipe")]
-    SourceDrift { lab_id: String, expected: String, actual: String },
+    SourceDrift {
+        lab_id: String,
+        expected: String,
+        actual: String,
+    },
     #[error("illegal lifecycle transition {from:?} -> {to:?}")]
     IllegalTransition { from: LabPhase, to: LabPhase },
     #[error("cannot complete: {0}")]
@@ -178,7 +182,9 @@ pub fn integrity_hash(recipe: &LabRecipe) -> String {
                 let mut keys: Vec<_> = m.keys().collect();
                 keys.sort();
                 serde_json::Value::Object(
-                    keys.into_iter().map(|k| (k.clone(), canon(&m[k]))).collect(),
+                    keys.into_iter()
+                        .map(|k| (k.clone(), canon(&m[k])))
+                        .collect(),
                 )
             }
             serde_json::Value::Array(a) => serde_json::Value::Array(a.iter().map(canon).collect()),
@@ -192,7 +198,8 @@ pub fn integrity_hash(recipe: &LabRecipe) -> String {
 impl LabRecipe {
     pub fn load(path: &Path) -> Result<Self, LabError> {
         let raw = std::fs::read_to_string(path).map_err(|e| LabError::Other(e.into()))?;
-        let recipe: LabRecipe = serde_json::from_str(&raw).map_err(|e| LabError::Other(e.into()))?;
+        let recipe: LabRecipe =
+            serde_json::from_str(&raw).map_err(|e| LabError::Other(e.into()))?;
         recipe.verify_integrity()?;
         recipe.verify_coverage()?;
         Ok(recipe)
@@ -212,21 +219,31 @@ impl LabRecipe {
             self.actions.iter().map(|a| a.action_id.as_str()).collect();
         for s in &self.source_steps {
             if s.implements.is_empty() {
-                return Err(LabError::CoverageBroken(format!("{} implements nothing", s.step_id)));
+                return Err(LabError::CoverageBroken(format!(
+                    "{} implements nothing",
+                    s.step_id
+                )));
             }
             for a in &s.implements {
                 if !action_ids.contains(a.as_str()) {
                     return Err(LabError::CoverageBroken(format!(
-                        "{} references unknown action {}", s.step_id, a
+                        "{} references unknown action {}",
+                        s.step_id, a
                     )));
                 }
             }
         }
         if self.validation.is_empty() {
-            return Err(LabError::CoverageBroken(format!("{} has no validators", self.lab_id)));
+            return Err(LabError::CoverageBroken(format!(
+                "{} has no validators",
+                self.lab_id
+            )));
         }
         if self.evidence.is_empty() {
-            return Err(LabError::CoverageBroken(format!("{} requires no evidence", self.lab_id)));
+            return Err(LabError::CoverageBroken(format!(
+                "{} requires no evidence",
+                self.lab_id
+            )));
         }
         Ok(())
     }
@@ -268,7 +285,10 @@ impl LabRun {
         let legal = to_idx == from_idx + 1
             || (matches!(to, LabPhase::Run | LabPhase::Observe) && from_idx > to_idx);
         if !legal {
-            return Err(LabError::IllegalTransition { from: self.phase, to });
+            return Err(LabError::IllegalTransition {
+                from: self.phase,
+                to,
+            });
         }
         if to == LabPhase::Complete {
             let missing: Vec<_> = recipe
@@ -279,7 +299,9 @@ impl LabRun {
                 .collect();
             if !missing.is_empty() {
                 return Err(LabError::IncompleteCompletion(format!(
-                    "{} source steps unaccounted: {}", missing.len(), missing.join(", ")
+                    "{} source steps unaccounted: {}",
+                    missing.len(),
+                    missing.join(", ")
                 )));
             }
             let failed: Vec<_> = recipe
@@ -290,11 +312,14 @@ impl LabRun {
                 .collect();
             if !failed.is_empty() {
                 return Err(LabError::IncompleteCompletion(format!(
-                    "validators not passed: {}", failed.join(", ")
+                    "validators not passed: {}",
+                    failed.join(", ")
                 )));
             }
             if self.evidence_ids.is_empty() {
-                return Err(LabError::IncompleteCompletion("no evidence captured".into()));
+                return Err(LabError::IncompleteCompletion(
+                    "no evidence captured".into(),
+                ));
             }
             if !self.user_acknowledged {
                 return Err(LabError::IncompleteCompletion(
@@ -342,7 +367,10 @@ mod tests {
             }],
             evidence: vec!["command_transcript_and_artifact".into()],
             platforms: vec!["macos".into()],
-            security: SecurityClass { classification: "local_write".into(), notes: None },
+            security: SecurityClass {
+                classification: "local_write".into(),
+                notes: None,
+            },
             requires: Requirements::default(),
             cleanup: vec![],
             reset: vec![],
@@ -357,24 +385,36 @@ mod tests {
         let mut r = recipe();
         r.verify_integrity().unwrap();
         r.title = "Totally different lab".into();
-        assert!(matches!(r.verify_integrity(), Err(LabError::IntegrityMismatch(_))));
+        assert!(matches!(
+            r.verify_integrity(),
+            Err(LabError::IntegrityMismatch(_))
+        ));
     }
 
     #[test]
     fn source_drift_is_refused() {
         let r = recipe();
         assert!(r.verify_source(&"a".repeat(64)).is_ok());
-        assert!(matches!(r.verify_source(&"b".repeat(64)), Err(LabError::SourceDrift { .. })));
+        assert!(matches!(
+            r.verify_source(&"b".repeat(64)),
+            Err(LabError::SourceDrift { .. })
+        ));
     }
 
     #[test]
     fn coverage_requires_steps_to_map_to_real_actions() {
         let mut r = recipe();
         r.source_steps[0].implements = vec!["ghost".into()];
-        assert!(matches!(r.verify_coverage(), Err(LabError::CoverageBroken(_))));
+        assert!(matches!(
+            r.verify_coverage(),
+            Err(LabError::CoverageBroken(_))
+        ));
         let mut r2 = recipe();
         r2.source_steps[0].implements.clear();
-        assert!(matches!(r2.verify_coverage(), Err(LabError::CoverageBroken(_))));
+        assert!(matches!(
+            r2.verify_coverage(),
+            Err(LabError::CoverageBroken(_))
+        ));
     }
 
     #[test]
@@ -382,19 +422,36 @@ mod tests {
         let r = recipe();
         let mut run = LabRun::new(&r.lab_id, Fidelity::Scaled);
         // Walk the lifecycle to the gate.
-        for p in [LabPhase::Explain, LabPhase::Preview, LabPhase::Prepare, LabPhase::Run,
-                  LabPhase::Observe, LabPhase::Validate, LabPhase::CaptureEvidence, LabPhase::Reflect] {
+        for p in [
+            LabPhase::Explain,
+            LabPhase::Preview,
+            LabPhase::Prepare,
+            LabPhase::Run,
+            LabPhase::Observe,
+            LabPhase::Validate,
+            LabPhase::CaptureEvidence,
+            LabPhase::Reflect,
+        ] {
             run.advance(p, &r).unwrap();
         }
         // Nothing accounted: completing must fail even though "the command ran".
-        assert!(matches!(run.advance(LabPhase::Complete, &r), Err(LabError::IncompleteCompletion(_))));
+        assert!(matches!(
+            run.advance(LabPhase::Complete, &r),
+            Err(LabError::IncompleteCompletion(_))
+        ));
 
         run.steps_accounted = vec!["genai-systems-engineering/d001/s1".into()];
-        assert!(matches!(run.advance(LabPhase::Complete, &r), Err(LabError::IncompleteCompletion(_))));
+        assert!(matches!(
+            run.advance(LabPhase::Complete, &r),
+            Err(LabError::IncompleteCompletion(_))
+        ));
 
         run.validators_passed = vec!["v1".into()];
         run.evidence_ids = vec!["e1".into()];
-        assert!(matches!(run.advance(LabPhase::Complete, &r), Err(LabError::IncompleteCompletion(_))));
+        assert!(matches!(
+            run.advance(LabPhase::Complete, &r),
+            Err(LabError::IncompleteCompletion(_))
+        ));
 
         run.user_acknowledged = true;
         run.advance(LabPhase::Complete, &r).unwrap();
@@ -405,7 +462,10 @@ mod tests {
     fn lifecycle_cannot_skip_forward() {
         let r = recipe();
         let mut run = LabRun::new(&r.lab_id, Fidelity::Full);
-        assert!(matches!(run.advance(LabPhase::Run, &r), Err(LabError::IllegalTransition { .. })));
+        assert!(matches!(
+            run.advance(LabPhase::Run, &r),
+            Err(LabError::IllegalTransition { .. })
+        ));
     }
 }
 

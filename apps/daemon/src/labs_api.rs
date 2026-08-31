@@ -10,7 +10,7 @@ use axum::response::IntoResponse;
 use axum::Json;
 use serde_json::json;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Mutex;
 use studio_core::commands::{CommandContext, StudioCommand};
 use studio_core::labs::{Fidelity, LabPhase, LabRecipe, LabRun};
@@ -21,13 +21,21 @@ pub struct LabState {
 
 impl LabState {
     pub fn new() -> Self {
-        Self { runs: Mutex::new(HashMap::new()) }
+        Self {
+            runs: Mutex::new(HashMap::new()),
+        }
     }
 }
 
 fn repo_relative(rel: &str) -> PathBuf {
-    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").join(rel);
-    if dev.exists() { dev } else { PathBuf::from(rel) }
+    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .join(rel);
+    if dev.exists() {
+        dev
+    } else {
+        PathBuf::from(rel)
+    }
 }
 
 fn recipes_dir() -> PathBuf {
@@ -51,7 +59,10 @@ fn workspace_dir(track: &str, day: u8) -> PathBuf {
 /// Reject any relative path that could escape the workspace.
 fn safe_rel(rel: &str) -> Result<&str, (StatusCode, String)> {
     if rel.starts_with('/') || rel.split('/').any(|c| c == "..") || rel.contains('\0') {
-        return Err((StatusCode::BAD_REQUEST, format!("path {rel:?} escapes the workspace")));
+        return Err((
+            StatusCode::BAD_REQUEST,
+            format!("path {rel:?} escapes the workspace"),
+        ));
     }
     Ok(rel)
 }
@@ -64,12 +75,11 @@ fn err(e: (StatusCode, String)) -> axum::response::Response {
 
 pub async fn list_labs() -> impl IntoResponse {
     match std::fs::read_to_string(recipes_dir().join("index.json")) {
-        Ok(s) => (
-            [(axum::http::header::CONTENT_TYPE, "application/json")],
-            s,
-        )
-            .into_response(),
-        Err(_) => err((StatusCode::SERVICE_UNAVAILABLE, "lab recipes not generated yet".into())),
+        Ok(s) => ([(axum::http::header::CONTENT_TYPE, "application/json")], s).into_response(),
+        Err(_) => err((
+            StatusCode::SERVICE_UNAVAILABLE,
+            "lab recipes not generated yet".into(),
+        )),
     }
 }
 
@@ -127,7 +137,8 @@ pub async fn prepare_workspace(AxPath((track, day)): AxPath<(String, u8)>) -> im
                 if let Some(script) = action.args.get("scriptPath").and_then(|v| v.as_str()) {
                     let p = ws.join(script);
                     if !p.exists() {
-                        std::fs::write(&p, step_template(&step.step_id, &step.text)).map_err(|e| e.to_string())?;
+                        std::fs::write(&p, step_template(&step.step_id, &step.text))
+                            .map_err(|e| e.to_string())?;
                     }
                 }
             }
@@ -137,8 +148,14 @@ pub async fn prepare_workspace(AxPath((track, day)): AxPath<(String, u8)>) -> im
         let mut venv_preview = String::new();
         if !ws.join(".venv").exists() {
             let rel = format!("{}/d{:03}", recipe.track_id, recipe.day);
-            let cmd = StudioCommand::UvCreateEnv { workspace_rel: rel, python: "3.12".into() };
-            let ctx = CommandContext { workspaces_root: workspaces_root(), dry_run: false };
+            let cmd = StudioCommand::UvCreateEnv {
+                workspace_rel: rel,
+                python: "3.12".into(),
+            };
+            let ctx = CommandContext {
+                workspaces_root: workspaces_root(),
+                dry_run: false,
+            };
             let out = cmd.execute(&ctx).map_err(|e| e.to_string())?;
             venv_preview = out.preview.clone();
             let t = out.transcript.as_ref().unwrap();
@@ -223,21 +240,40 @@ pub async fn create_run(
         "full" => Fidelity::Full,
         "scaled" => Fidelity::Scaled,
         "simulation" => Fidelity::Simulation,
-        other => return err((StatusCode::BAD_REQUEST, format!("invalid fidelity {other:?}"))),
+        other => {
+            return err((
+                StatusCode::BAD_REQUEST,
+                format!("invalid fidelity {other:?}"),
+            ))
+        }
     };
     if !recipe.fidelity_modes.contains(&fidelity) {
         return err((
             StatusCode::BAD_REQUEST,
-            format!("{} does not support {:?}; supported: {:?}", recipe.lab_id, fidelity, recipe.fidelity_modes),
+            format!(
+                "{} does not support {:?}; supported: {:?}",
+                recipe.lab_id, fidelity, recipe.fidelity_modes
+            ),
         ));
     }
     let run = LabRun::new(&recipe.lab_id, fidelity);
-    app.labs.runs.lock().unwrap().insert(run.run_id.clone(), run.clone());
-    let _ = app.store.audit("user", "lab_run_created", &json!({"labId": recipe.lab_id, "runId": run.run_id, "fidelity": body.fidelity}));
+    app.labs
+        .runs
+        .lock()
+        .unwrap()
+        .insert(run.run_id.clone(), run.clone());
+    let _ = app.store.audit(
+        "user",
+        "lab_run_created",
+        &json!({"labId": recipe.lab_id, "runId": run.run_id, "fidelity": body.fidelity}),
+    );
     Json(serde_json::to_value(run).unwrap()).into_response()
 }
 
-pub async fn get_run(AxPath(run_id): AxPath<String>, State(app): State<super::Shared>) -> impl IntoResponse {
+pub async fn get_run(
+    AxPath(run_id): AxPath<String>,
+    State(app): State<super::Shared>,
+) -> impl IntoResponse {
     match app.labs.runs.lock().unwrap().get(&run_id) {
         Some(r) => Json(serde_json::to_value(r).unwrap()).into_response(),
         None => err((StatusCode::NOT_FOUND, "unknown run".into())),
@@ -271,7 +307,11 @@ pub async fn advance_run(
     match run.advance(body.phase, &recipe) {
         Ok(()) => {
             if body.phase == LabPhase::Complete {
-                let _ = app.store.set_progress(&run.lab_id, &studio_core::state::ProgressState::Complete, Some(run.fidelity.as_str()));
+                let _ = app.store.set_progress(
+                    &run.lab_id,
+                    &studio_core::state::ProgressState::Complete,
+                    Some(run.fidelity.as_str()),
+                );
                 let _ = app.store.audit("user", "lab_completed", &json!({"labId": run.lab_id, "runId": run_id, "fidelity": run.fidelity.as_str()}));
             }
             Json(serde_json::to_value(&*run).unwrap()).into_response()
@@ -313,8 +353,18 @@ pub async fn execute_action(
         let Some(run) = runs.get(&run_id) else {
             return err((StatusCode::NOT_FOUND, "unknown run".into()));
         };
-        if !matches!(run.phase, LabPhase::Prepare | LabPhase::Run | LabPhase::Observe | LabPhase::Validate | LabPhase::CaptureEvidence) {
-            return err((StatusCode::CONFLICT, format!("actions cannot execute in phase {:?}", run.phase)));
+        if !matches!(
+            run.phase,
+            LabPhase::Prepare
+                | LabPhase::Run
+                | LabPhase::Observe
+                | LabPhase::Validate
+                | LabPhase::CaptureEvidence
+        ) {
+            return err((
+                StatusCode::CONFLICT,
+                format!("actions cannot execute in phase {:?}", run.phase),
+            ));
         }
         (run.lab_id.clone(), run.fidelity)
     };
@@ -323,7 +373,12 @@ pub async fn execute_action(
         Ok(r) => r,
         Err(e) => return err(e),
     };
-    let Some(action) = recipe.actions.iter().find(|a| a.action_id == action_id).cloned() else {
+    let Some(action) = recipe
+        .actions
+        .iter()
+        .find(|a| a.action_id == action_id)
+        .cloned()
+    else {
         return err((StatusCode::NOT_FOUND, format!("unknown action {action_id}")));
     };
     let step = recipe
@@ -374,7 +429,10 @@ pub async fn execute_action(
         },
         "collect_external_evidence" => match body.reference {
             Some(r) if r.starts_with("http://") || r.starts_with("https://") || r.len() > 8 => {
-                Ok(("user_supplied_url_or_upload".into(), json!({"reference": r})))
+                Ok((
+                    "user_supplied_url_or_upload".into(),
+                    json!({"reference": r}),
+                ))
             }
             _ => Err("external evidence needs a URL or a meaningful reference".into()),
         },
@@ -410,7 +468,11 @@ pub async fn execute_action(
                     "component probe failed: {}",
                     reports
                         .iter()
-                        .filter(|r| !matches!(r.status, studio_core::component::ComponentStatus::Healthy | studio_core::component::ComponentStatus::InstalledButStopped))
+                        .filter(|r| !matches!(
+                            r.status,
+                            studio_core::component::ComponentStatus::Healthy
+                                | studio_core::component::ComponentStatus::InstalledButStopped
+                        ))
                         .map(|r| format!("{}={}", r.component_id, r.status.as_str()))
                         .collect::<Vec<_>>()
                         .join(", ")
@@ -424,7 +486,11 @@ pub async fn execute_action(
                 .and_then(|v| v.as_str())
                 .unwrap_or("steps/main.py")
                 .to_string();
-            let timeout = action.args.get("timeoutSecs").and_then(|v| v.as_u64()).unwrap_or(900);
+            let timeout = action
+                .args
+                .get("timeoutSecs")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(900);
             let track2 = track.clone();
             let result = tokio::task::spawn_blocking(move || {
                 let cmd = StudioCommand::UvRunScript {
@@ -433,7 +499,10 @@ pub async fn execute_action(
                     args: vec![],
                     timeout_secs: timeout,
                 };
-                let ctx = CommandContext { workspaces_root: workspaces_root(), dry_run: false };
+                let ctx = CommandContext {
+                    workspaces_root: workspaces_root(),
+                    dry_run: false,
+                };
                 cmd.execute(&ctx)
             })
             .await
@@ -457,7 +526,14 @@ pub async fn execute_action(
                             "script exited {:?}{}: {}",
                             t.exit_code,
                             if t.timed_out { " (timed out)" } else { "" },
-                            truncate(if t.stderr.is_empty() { &t.stdout } else { &t.stderr }, 2000)
+                            truncate(
+                                if t.stderr.is_empty() {
+                                    &t.stdout
+                                } else {
+                                    &t.stderr
+                                },
+                                2000
+                            )
                         ))
                     }
                 }
@@ -474,7 +550,9 @@ pub async fn execute_action(
                 .add_evidence(&lab_id, step_id.as_deref(), &kind, &payload)
                 .unwrap_or_default();
             if let Some(sid) = &step_id {
-                let _ = app.store.set_step_done(&lab_id, sid, true, Some(&evidence_id));
+                let _ = app
+                    .store
+                    .set_step_done(&lab_id, sid, true, Some(&evidence_id));
             }
             // Update the run: account the step, pass its validator.
             let mut runs = app.labs.runs.lock().unwrap();
@@ -492,8 +570,13 @@ pub async fn execute_action(
                     }
                 }
                 run.evidence_ids.push(evidence_id.clone());
-                let _ = app.store.audit("user", "lab_action_executed", &json!({"runId": run_id, "actionId": action_id, "handler": handler}));
-                return Json(json!({"ok": true, "evidenceId": evidence_id, "run": &*run})).into_response();
+                let _ = app.store.audit(
+                    "user",
+                    "lab_action_executed",
+                    &json!({"runId": run_id, "actionId": action_id, "handler": handler}),
+                );
+                return Json(json!({"ok": true, "evidenceId": evidence_id, "run": &*run}))
+                    .into_response();
             }
             Json(json!({"ok": true, "evidenceId": evidence_id})).into_response()
         }
@@ -532,15 +615,27 @@ pub async fn submit_build(
     let is_url = body.reference.starts_with("https://") || body.reference.starts_with("http://");
     if !is_url {
         if safe_rel(&body.reference).is_err() {
-            return err((StatusCode::BAD_REQUEST, "artifact path escapes workspace".into()));
+            return err((
+                StatusCode::BAD_REQUEST,
+                "artifact path escapes workspace".into(),
+            ));
         }
         let p = workspace_dir(&track, daynum).join(&body.reference);
         if !p.exists() {
-            return err((StatusCode::UNPROCESSABLE_ENTITY, format!("artifact {:?} does not exist in the workspace", body.reference)));
+            return err((
+                StatusCode::UNPROCESSABLE_ENTITY,
+                format!(
+                    "artifact {:?} does not exist in the workspace",
+                    body.reference
+                ),
+            ));
         }
     }
     let payload = json!({"reference": body.reference, "isUrl": is_url, "description": body.description, "buildId": format!("{lab_id}/build")});
-    let evidence_id = app.store.add_evidence(&lab_id, None, "authored_artifact", &payload).unwrap_or_default();
+    let evidence_id = app
+        .store
+        .add_evidence(&lab_id, None, "authored_artifact", &payload)
+        .unwrap_or_default();
     let mut runs = app.labs.runs.lock().unwrap();
     if let Some(run) = runs.get_mut(&run_id) {
         for v in &recipe.validation {
@@ -557,7 +652,11 @@ pub async fn submit_build(
 }
 
 fn truncate(s: &str, n: usize) -> String {
-    if s.len() <= n { s.to_string() } else { format!("{}…[truncated]", &s[..n]) }
+    if s.len() <= n {
+        s.to_string()
+    } else {
+        format!("{}…[truncated]", &s[..n])
+    }
 }
 
 fn sha256_hex(b: &[u8]) -> String {

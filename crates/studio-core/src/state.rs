@@ -154,14 +154,18 @@ impl StateStore {
         let conn = Connection::open(path)?;
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "foreign_keys", "ON")?;
-        let store = Self { conn: Mutex::new(conn) };
+        let store = Self {
+            conn: Mutex::new(conn),
+        };
         store.migrate()?;
         Ok(store)
     }
 
     pub fn open_in_memory() -> anyhow::Result<Self> {
         let conn = Connection::open_in_memory()?;
-        let store = Self { conn: Mutex::new(conn) };
+        let store = Self {
+            conn: Mutex::new(conn),
+        };
         store.migrate()?;
         Ok(store)
     }
@@ -188,7 +192,12 @@ impl StateStore {
 
     // ---- progress ----
 
-    pub fn set_progress(&self, day_id: &str, state: &ProgressState, fidelity: Option<&str>) -> anyhow::Result<()> {
+    pub fn set_progress(
+        &self,
+        day_id: &str,
+        state: &ProgressState,
+        fidelity: Option<&str>,
+    ) -> anyhow::Result<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
             "INSERT INTO progress (day_id, state, fidelity, updated_at) VALUES (?1, ?2, ?3, datetime('now'))
@@ -200,7 +209,9 @@ impl StateStore {
 
     pub fn get_progress(&self, day_id: &str) -> anyhow::Result<Option<DayProgress>> {
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare("SELECT day_id, state, fidelity, updated_at FROM progress WHERE day_id = ?1")?;
+        let mut stmt = conn.prepare(
+            "SELECT day_id, state, fidelity, updated_at FROM progress WHERE day_id = ?1",
+        )?;
         let mut rows = stmt.query(params![day_id])?;
         if let Some(row) = rows.next()? {
             let state: String = row.get(1)?;
@@ -229,7 +240,13 @@ impl StateStore {
         Ok(rows.collect::<Result<_, _>>()?)
     }
 
-    pub fn set_step_done(&self, day_id: &str, step_id: &str, done: bool, evidence_id: Option<&str>) -> anyhow::Result<()> {
+    pub fn set_step_done(
+        &self,
+        day_id: &str,
+        step_id: &str,
+        done: bool,
+        evidence_id: Option<&str>,
+    ) -> anyhow::Result<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
             "INSERT INTO step_progress (step_id, day_id, done, evidence_id, updated_at) VALUES (?1, ?2, ?3, ?4, datetime('now'))
@@ -241,9 +258,14 @@ impl StateStore {
 
     pub fn steps_done(&self, day_id: &str) -> anyhow::Result<Vec<(String, bool, Option<String>)>> {
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare("SELECT step_id, done, evidence_id FROM step_progress WHERE day_id = ?1")?;
+        let mut stmt =
+            conn.prepare("SELECT step_id, done, evidence_id FROM step_progress WHERE day_id = ?1")?;
         let rows = stmt.query_map(params![day_id], |row| {
-            Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)? != 0, row.get::<_, Option<String>>(2)?))
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, i64>(1)? != 0,
+                row.get::<_, Option<String>>(2)?,
+            ))
         })?;
         Ok(rows.collect::<Result<_, _>>()?)
     }
@@ -279,7 +301,13 @@ impl StateStore {
 
     // ---- evidence ----
 
-    pub fn add_evidence(&self, day_id: &str, step_id: Option<&str>, kind: &str, payload: &serde_json::Value) -> anyhow::Result<String> {
+    pub fn add_evidence(
+        &self,
+        day_id: &str,
+        step_id: Option<&str>,
+        kind: &str,
+        payload: &serde_json::Value,
+    ) -> anyhow::Result<String> {
         let id = uuid::Uuid::new_v4().to_string();
         let conn = self.conn.lock().unwrap();
         conn.execute(
@@ -310,7 +338,12 @@ impl StateStore {
 
     // ---- health history ----
 
-    pub fn record_health(&self, component_id: &str, status: &str, detail: &serde_json::Value) -> anyhow::Result<()> {
+    pub fn record_health(
+        &self,
+        component_id: &str,
+        status: &str,
+        detail: &serde_json::Value,
+    ) -> anyhow::Result<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
             "INSERT INTO health_history (component_id, status, detail_json, checked_at) VALUES (?1, ?2, ?3, datetime('now'))",
@@ -319,7 +352,11 @@ impl StateStore {
         Ok(())
     }
 
-    pub fn health_history(&self, component_id: &str, limit: u32) -> anyhow::Result<Vec<HealthRecord>> {
+    pub fn health_history(
+        &self,
+        component_id: &str,
+        limit: u32,
+    ) -> anyhow::Result<Vec<HealthRecord>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
             "SELECT component_id, status, detail_json, checked_at FROM health_history WHERE component_id = ?1 ORDER BY id DESC LIMIT ?2",
@@ -360,8 +397,11 @@ impl StateStore {
 
     pub fn all_leases(&self) -> anyhow::Result<Vec<(String, u16)>> {
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare("SELECT service_id, port FROM port_leases ORDER BY service_id")?;
-        let rows = stmt.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)? as u16)))?;
+        let mut stmt =
+            conn.prepare("SELECT service_id, port FROM port_leases ORDER BY service_id")?;
+        let rows = stmt.query_map([], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)? as u16))
+        })?;
         Ok(rows.collect::<Result<_, _>>()?)
     }
 
@@ -388,7 +428,12 @@ impl StateStore {
         Ok(None)
     }
 
-    pub fn audit(&self, actor: &str, action: &str, payload: &serde_json::Value) -> anyhow::Result<()> {
+    pub fn audit(
+        &self,
+        actor: &str,
+        action: &str,
+        payload: &serde_json::Value,
+    ) -> anyhow::Result<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
             "INSERT INTO audit_log (actor, action, payload_json, occurred_at) VALUES (?1, ?2, ?3, datetime('now'))",
@@ -403,7 +448,8 @@ impl StateStore {
         let progress = self.all_progress()?;
         let notes = self.all_notes()?;
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare("SELECT step_id, day_id, done, evidence_id FROM step_progress")?;
+        let mut stmt =
+            conn.prepare("SELECT step_id, day_id, done, evidence_id FROM step_progress")?;
         let steps: Vec<serde_json::Value> = stmt
             .query_map([], |row| {
                 Ok(serde_json::json!({
@@ -414,7 +460,9 @@ impl StateStore {
                 }))
             })?
             .collect::<Result<_, _>>()?;
-        let mut stmt = conn.prepare("SELECT evidence_id, day_id, step_id, kind, payload_json, created_at FROM evidence")?;
+        let mut stmt = conn.prepare(
+            "SELECT evidence_id, day_id, step_id, kind, payload_json, created_at FROM evidence",
+        )?;
         let evidence: Vec<serde_json::Value> = stmt
             .query_map([], |row| {
                 let payload: String = row.get(4)?;
@@ -445,7 +493,10 @@ impl StateStore {
         if let Some(progress) = doc.get("progress").and_then(|v| v.as_array()) {
             for p in progress {
                 let day_id = p.get("day_id").or(p.get("dayId")).and_then(|v| v.as_str());
-                let state = p.get("state").and_then(|v| v.as_str()).and_then(ProgressState::parse);
+                let state = p
+                    .get("state")
+                    .and_then(|v| v.as_str())
+                    .and_then(ProgressState::parse);
                 if let (Some(day_id), Some(state)) = (day_id, state) {
                     let fidelity = p.get("fidelity").and_then(|v| v.as_str());
                     self.set_progress(day_id, &state, fidelity)?;
@@ -494,11 +545,26 @@ mod tests {
     #[test]
     fn progress_roundtrip_and_export_import() {
         let s = StateStore::open_in_memory().unwrap();
-        s.set_progress("genai-systems-engineering/d001", &ProgressState::Complete, Some("scaled")).unwrap();
-        s.set_note("genai-systems-engineering/d001", "logits make sense now").unwrap();
-        s.set_step_done("genai-systems-engineering/d001", "genai-systems-engineering/d001/s1", true, None).unwrap();
+        s.set_progress(
+            "genai-systems-engineering/d001",
+            &ProgressState::Complete,
+            Some("scaled"),
+        )
+        .unwrap();
+        s.set_note("genai-systems-engineering/d001", "logits make sense now")
+            .unwrap();
+        s.set_step_done(
+            "genai-systems-engineering/d001",
+            "genai-systems-engineering/d001/s1",
+            true,
+            None,
+        )
+        .unwrap();
 
-        let p = s.get_progress("genai-systems-engineering/d001").unwrap().unwrap();
+        let p = s
+            .get_progress("genai-systems-engineering/d001")
+            .unwrap()
+            .unwrap();
         assert_eq!(p.state, ProgressState::Complete);
         assert_eq!(p.fidelity.as_deref(), Some("scaled"));
 
@@ -506,18 +572,32 @@ mod tests {
         let s2 = StateStore::open_in_memory().unwrap();
         let n = s2.import(&doc).unwrap();
         assert!(n >= 3);
-        assert_eq!(s2.get_note("genai-systems-engineering/d001").unwrap().unwrap(), "logits make sense now");
+        assert_eq!(
+            s2.get_note("genai-systems-engineering/d001")
+                .unwrap()
+                .unwrap(),
+            "logits make sense now"
+        );
     }
 
     #[test]
     fn evidence_and_health_history() {
         let s = StateStore::open_in_memory().unwrap();
-        let id = s.add_evidence("d1", Some("d1/s1"), "command_transcript_and_artifact", &serde_json::json!({"exit": 0})).unwrap();
+        let id = s
+            .add_evidence(
+                "d1",
+                Some("d1/s1"),
+                "command_transcript_and_artifact",
+                &serde_json::json!({"exit": 0}),
+            )
+            .unwrap();
         assert!(!id.is_empty());
         assert_eq!(s.evidence_for_day("d1").unwrap().len(), 1);
 
-        s.record_health("docker", "healthy", &serde_json::json!({"version": "27.0"})).unwrap();
-        s.record_health("docker", "installed_but_stopped", &serde_json::json!({})).unwrap();
+        s.record_health("docker", "healthy", &serde_json::json!({"version": "27.0"}))
+            .unwrap();
+        s.record_health("docker", "installed_but_stopped", &serde_json::json!({}))
+            .unwrap();
         let h = s.health_history("docker", 10).unwrap();
         assert_eq!(h.len(), 2);
         assert_eq!(h[0].status, "installed_but_stopped");
@@ -595,10 +675,18 @@ mod browser_import_tests {
         let n = s.import_browser("genai-systems-engineering", &doc).unwrap();
         // 2 valid done (91 out of range, "zero" unparsable) + 2 non-empty notes
         assert_eq!(n, 4);
-        let p = s.get_progress("genai-systems-engineering/d001").unwrap().unwrap();
+        let p = s
+            .get_progress("genai-systems-engineering/d001")
+            .unwrap()
+            .unwrap();
         assert_eq!(p.state, ProgressState::Complete);
         assert_eq!(p.fidelity, None, "browser import must not claim a fidelity");
-        assert_eq!(s.get_note("genai-systems-engineering/d012").unwrap().unwrap(), "kv cache");
+        assert_eq!(
+            s.get_note("genai-systems-engineering/d012")
+                .unwrap()
+                .unwrap(),
+            "kv cache"
+        );
         assert!(s.get_progress("genai-systems-engineering/d091").is_ok());
     }
 }

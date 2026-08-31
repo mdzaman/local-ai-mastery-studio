@@ -13,15 +13,54 @@ use studio_platform::process::{resolve_binary, run, CommandSpec, CommandTranscri
 /// A binary not in this table cannot be executed through any code path.
 pub fn binary_allowlist(name: &str) -> Option<String> {
     match name {
-        "docker" => resolve_binary("docker", &["/usr/local/bin/docker", "/opt/homebrew/bin/docker", "/Applications/Docker.app/Contents/Resources/bin/docker"]),
-        "ollama" => resolve_binary("ollama", &["/usr/local/bin/ollama", "/opt/homebrew/bin/ollama", "/Applications/Ollama.app/Contents/Resources/ollama"]),
-        "lms" => resolve_binary("lms", &[&format!("{}/.lmstudio/bin/lms", std::env::var("HOME").unwrap_or_default())]),
+        "docker" => resolve_binary(
+            "docker",
+            &[
+                "/usr/local/bin/docker",
+                "/opt/homebrew/bin/docker",
+                "/Applications/Docker.app/Contents/Resources/bin/docker",
+            ],
+        ),
+        "ollama" => resolve_binary(
+            "ollama",
+            &[
+                "/usr/local/bin/ollama",
+                "/opt/homebrew/bin/ollama",
+                "/Applications/Ollama.app/Contents/Resources/ollama",
+            ],
+        ),
+        "lms" => resolve_binary(
+            "lms",
+            &[&format!(
+                "{}/.lmstudio/bin/lms",
+                std::env::var("HOME").unwrap_or_default()
+            )],
+        ),
         "git" => resolve_binary("git", &["/usr/bin/git", "/opt/homebrew/bin/git"]),
         "brew" => resolve_binary("brew", &["/opt/homebrew/bin/brew", "/usr/local/bin/brew"]),
-        "uv" => resolve_binary("uv", &["/opt/homebrew/bin/uv", &format!("{}/.local/bin/uv", std::env::var("HOME").unwrap_or_default()), "/usr/local/bin/uv"]),
-        "python3" => resolve_binary("python3", &["/opt/homebrew/bin/python3", "/usr/bin/python3"]),
+        "uv" => resolve_binary(
+            "uv",
+            &[
+                "/opt/homebrew/bin/uv",
+                &format!(
+                    "{}/.local/bin/uv",
+                    std::env::var("HOME").unwrap_or_default()
+                ),
+                "/usr/local/bin/uv",
+            ],
+        ),
+        "python3" => resolve_binary(
+            "python3",
+            &["/opt/homebrew/bin/python3", "/usr/bin/python3"],
+        ),
         "node" => resolve_binary("node", &[]),
-        "cargo" => resolve_binary("cargo", &[&format!("{}/.cargo/bin/cargo", std::env::var("HOME").unwrap_or_default())]),
+        "cargo" => resolve_binary(
+            "cargo",
+            &[&format!(
+                "{}/.cargo/bin/cargo",
+                std::env::var("HOME").unwrap_or_default()
+            )],
+        ),
         "xcode-select" => resolve_binary("xcode-select", &["/usr/bin/xcode-select"]),
         "sw_vers" => resolve_binary("sw_vers", &["/usr/bin/sw_vers"]),
         "open" => resolve_binary("open", &["/usr/bin/open"]),
@@ -36,23 +75,39 @@ pub fn binary_allowlist(name: &str) -> Option<String> {
 #[serde(tag = "command", rename_all = "snake_case")]
 pub enum StudioCommand {
     /// Probe a binary's version: `<binary> <version_flag>`.
-    ProbeVersion { binary: String, version_flag: String },
+    ProbeVersion {
+        binary: String,
+        version_flag: String,
+    },
     /// docker info / compose version / container lifecycle for verification.
     DockerInfo,
     DockerComposeVersion,
     DockerRunHelloWorld,
     DockerCleanupVerification,
     /// Open an official installer page in the user's default browser.
-    OpenOfficialUrl { url: String },
+    OpenOfficialUrl {
+        url: String,
+    },
     /// Ollama lifecycle helpers (API probes live in the providers crate).
     OllamaListModels,
     /// Git clone into a Studio-managed workspace (https only).
-    GitCloneWorkspace { repo_url: String, dest_rel: String },
+    GitCloneWorkspace {
+        repo_url: String,
+        dest_rel: String,
+    },
     /// Create a uv-managed Python environment inside a workspace.
-    UvCreateEnv { workspace_rel: String, python: String },
+    UvCreateEnv {
+        workspace_rel: String,
+        python: String,
+    },
     /// Run a Python script that is part of a signed lab recipe, inside its
     /// workspace env. The script path is relative to the workspace root.
-    UvRunScript { workspace_rel: String, script_rel: String, args: Vec<String>, timeout_secs: u64 },
+    UvRunScript {
+        workspace_rel: String,
+        script_rel: String,
+        args: Vec<String>,
+        timeout_secs: u64,
+    },
 }
 
 /// Official installer URLs surfaced by OpenOfficialUrl. Only these may be
@@ -110,15 +165,31 @@ pub struct CommandOutcome {
 impl StudioCommand {
     /// Build the concrete spec. Pure: no side effects, usable for previews.
     pub fn to_spec(&self, ctx: &CommandContext) -> Result<CommandSpec, CommandError> {
-        let need = |name: &str| binary_allowlist(name).ok_or_else(|| CommandError::BinaryUnavailable(name.into()));
+        let need = |name: &str| {
+            binary_allowlist(name).ok_or_else(|| CommandError::BinaryUnavailable(name.into()))
+        };
         Ok(match self {
-            Self::ProbeVersion { binary, version_flag } => {
-                CommandSpec::new(need(binary)?, &[version_flag.as_str()])
+            Self::ProbeVersion {
+                binary,
+                version_flag,
+            } => CommandSpec::new(need(binary)?, &[version_flag.as_str()]),
+            Self::DockerInfo => {
+                CommandSpec::new(need("docker")?, &["info", "--format", "{{json .}}"])
             }
-            Self::DockerInfo => CommandSpec::new(need("docker")?, &["info", "--format", "{{json .}}"]),
-            Self::DockerComposeVersion => CommandSpec::new(need("docker")?, &["compose", "version", "--short"]),
+            Self::DockerComposeVersion => {
+                CommandSpec::new(need("docker")?, &["compose", "version", "--short"])
+            }
             Self::DockerRunHelloWorld => {
-                let mut s = CommandSpec::new(need("docker")?, &["run", "--rm", "--name", "studio-verify-hello", "hello-world"]);
+                let mut s = CommandSpec::new(
+                    need("docker")?,
+                    &[
+                        "run",
+                        "--rm",
+                        "--name",
+                        "studio-verify-hello",
+                        "hello-world",
+                    ],
+                );
                 s.timeout_secs = 120;
                 s
             }
@@ -137,19 +208,28 @@ impl StudioCommand {
                     return Err(CommandError::GitUrlNotHttps(repo_url.clone()));
                 }
                 let dest = safe_join(&ctx.workspaces_root, dest_rel)?;
-                let mut s = CommandSpec::new(need("git")?, &["clone", "--depth", "1", repo_url.as_str()]);
+                let mut s =
+                    CommandSpec::new(need("git")?, &["clone", "--depth", "1", repo_url.as_str()]);
                 s.args.push(dest.to_string_lossy().into_owned());
                 s.timeout_secs = 300;
                 s
             }
-            Self::UvCreateEnv { workspace_rel, python } => {
+            Self::UvCreateEnv {
+                workspace_rel,
+                python,
+            } => {
                 let ws = safe_join(&ctx.workspaces_root, workspace_rel)?;
                 let mut s = CommandSpec::new(need("uv")?, &["venv", "--python", python.as_str()]);
                 s.cwd = Some(ws.to_string_lossy().into_owned());
                 s.timeout_secs = 300;
                 s
             }
-            Self::UvRunScript { workspace_rel, script_rel, args, timeout_secs } => {
+            Self::UvRunScript {
+                workspace_rel,
+                script_rel,
+                args,
+                timeout_secs,
+            } => {
                 let ws = safe_join(&ctx.workspaces_root, workspace_rel)?;
                 // The script must live inside the workspace too.
                 let _ = safe_join(&ws, script_rel)?;
@@ -168,10 +248,16 @@ impl StudioCommand {
         let spec = self.to_spec(ctx)?;
         let preview = spec.preview();
         if ctx.dry_run {
-            return Ok(CommandOutcome { preview, transcript: None });
+            return Ok(CommandOutcome {
+                preview,
+                transcript: None,
+            });
         }
         let transcript = run(&spec)?;
-        Ok(CommandOutcome { preview, transcript: Some(transcript) })
+        Ok(CommandOutcome {
+            preview,
+            transcript: Some(transcript),
+        })
     }
 }
 
@@ -180,12 +266,18 @@ mod tests {
     use super::*;
 
     fn ctx() -> CommandContext {
-        CommandContext { workspaces_root: std::path::PathBuf::from("/tmp/studio-test-ws"), dry_run: true }
+        CommandContext {
+            workspaces_root: std::path::PathBuf::from("/tmp/studio-test-ws"),
+            dry_run: true,
+        }
     }
 
     #[test]
     fn preview_is_always_available_before_execution() {
-        let cmd = StudioCommand::ProbeVersion { binary: "git".into(), version_flag: "--version".into() };
+        let cmd = StudioCommand::ProbeVersion {
+            binary: "git".into(),
+            version_flag: "--version".into(),
+        };
         let out = cmd.execute(&ctx()).unwrap();
         assert!(out.preview.contains("git"));
         assert!(out.transcript.is_none(), "dry-run must not execute");
@@ -193,27 +285,58 @@ mod tests {
 
     #[test]
     fn unofficial_url_is_refused() {
-        let cmd = StudioCommand::OpenOfficialUrl { url: "https://evil.example.com/installer.dmg".into() };
-        assert!(matches!(cmd.to_spec(&ctx()), Err(CommandError::UrlNotAllowed(_))));
+        let cmd = StudioCommand::OpenOfficialUrl {
+            url: "https://evil.example.com/installer.dmg".into(),
+        };
+        assert!(matches!(
+            cmd.to_spec(&ctx()),
+            Err(CommandError::UrlNotAllowed(_))
+        ));
     }
 
     #[test]
     fn path_traversal_is_refused() {
-        let cmd = StudioCommand::UvCreateEnv { workspace_rel: "../../etc".into(), python: "3.12".into() };
-        assert!(matches!(cmd.to_spec(&ctx()), Err(CommandError::PathEscapes(_))));
-        let cmd = StudioCommand::UvRunScript { workspace_rel: "ok".into(), script_rel: "/etc/passwd".into(), args: vec![], timeout_secs: 5 };
-        assert!(matches!(cmd.to_spec(&ctx()), Err(CommandError::PathEscapes(_))));
+        let cmd = StudioCommand::UvCreateEnv {
+            workspace_rel: "../../etc".into(),
+            python: "3.12".into(),
+        };
+        assert!(matches!(
+            cmd.to_spec(&ctx()),
+            Err(CommandError::PathEscapes(_))
+        ));
+        let cmd = StudioCommand::UvRunScript {
+            workspace_rel: "ok".into(),
+            script_rel: "/etc/passwd".into(),
+            args: vec![],
+            timeout_secs: 5,
+        };
+        assert!(matches!(
+            cmd.to_spec(&ctx()),
+            Err(CommandError::PathEscapes(_))
+        ));
     }
 
     #[test]
     fn non_https_git_url_is_refused() {
-        let cmd = StudioCommand::GitCloneWorkspace { repo_url: "git@github.com:x/y.git".into(), dest_rel: "y".into() };
-        assert!(matches!(cmd.to_spec(&ctx()), Err(CommandError::GitUrlNotHttps(_))));
+        let cmd = StudioCommand::GitCloneWorkspace {
+            repo_url: "git@github.com:x/y.git".into(),
+            dest_rel: "y".into(),
+        };
+        assert!(matches!(
+            cmd.to_spec(&ctx()),
+            Err(CommandError::GitUrlNotHttps(_))
+        ));
     }
 
     #[test]
     fn unknown_binary_cannot_execute() {
-        let cmd = StudioCommand::ProbeVersion { binary: "netcat".into(), version_flag: "-h".into() };
-        assert!(matches!(cmd.to_spec(&ctx()), Err(CommandError::BinaryUnavailable(_))));
+        let cmd = StudioCommand::ProbeVersion {
+            binary: "netcat".into(),
+            version_flag: "-h".into(),
+        };
+        assert!(matches!(
+            cmd.to_spec(&ctx()),
+            Err(CommandError::BinaryUnavailable(_))
+        ));
     }
 }

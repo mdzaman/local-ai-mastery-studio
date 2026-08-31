@@ -29,7 +29,9 @@ pub struct App {
 pub type Shared = Arc<App>;
 
 fn repo_relative(rel: &str) -> PathBuf {
-    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").join(rel);
+    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .join(rel);
     if dev.exists() {
         dev
     } else {
@@ -44,7 +46,9 @@ async fn main() -> anyhow::Result<()> {
     let adapter = studio_platform::current_adapter();
     let data_dir = adapter.paths().data_dir();
     let store = StateStore::open(&data_dir.join("studio.db"))?;
-    let manifest = Manifest::load(&repo_relative("curriculum/manifests/curriculum.manifest.json"))?;
+    let manifest = Manifest::load(&repo_relative(
+        "curriculum/manifests/curriculum.manifest.json",
+    ))?;
 
     // Loopback only (ADR 0009). The port broker resolves conflicts.
     let policy = studio_core::ports::default_policies()
@@ -54,7 +58,12 @@ async fn main() -> anyhow::Result<()> {
     let resolved = studio_core::ports::resolve(&store, &policy)?;
     let addr = std::net::SocketAddr::from(([127, 0, 0, 1], resolved.port));
 
-    let app = Arc::new(App { store, manifest, labs: labs_api::LabState::new(), started_at: chrono::Utc::now() });
+    let app = Arc::new(App {
+        store,
+        manifest,
+        labs: labs_api::LabState::new(),
+        started_at: chrono::Utc::now(),
+    });
 
     let ui_dir = repo_relative("packages/web-ui/dist");
     let router = Router::new()
@@ -70,7 +79,10 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/progress", get(progress_all).put(progress_set))
         .route("/api/progress/steps", put(step_set))
         .route("/api/notes/:track_id/:dnum", get(note_get).put(note_put))
-        .route("/api/evidence/:track_id/:dnum", get(evidence_get).post(evidence_add))
+        .route(
+            "/api/evidence/:track_id/:dnum",
+            get(evidence_get).post(evidence_add),
+        )
         .route("/api/export", get(export_state))
         .route("/api/import", post(import_state))
         .route("/api/import/browser", post(import_browser))
@@ -81,13 +93,25 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/ask", post(ask::ask))
         .route("/api/labs", get(labs_api::list_labs))
         .route("/api/labs/:track_id/:dnum", get(labs_api::get_lab))
-        .route("/api/labs/:track_id/:dnum/workspace", get(labs_api::workspace_status).post(labs_api::prepare_workspace))
-        .route("/api/labs/:track_id/:dnum/files", get(labs_api::read_file).put(labs_api::write_file))
+        .route(
+            "/api/labs/:track_id/:dnum/workspace",
+            get(labs_api::workspace_status).post(labs_api::prepare_workspace),
+        )
+        .route(
+            "/api/labs/:track_id/:dnum/files",
+            get(labs_api::read_file).put(labs_api::write_file),
+        )
         .route("/api/labs/:track_id/:dnum/runs", post(labs_api::create_run))
         .route("/api/runs/:run_id", get(labs_api::get_run))
         .route("/api/runs/:run_id/advance", post(labs_api::advance_run))
-        .route("/api/runs/:run_id/actions/:action_id/execute", post(labs_api::execute_action))
-        .route("/api/runs/:run_id/build-artifact", post(labs_api::submit_build))
+        .route(
+            "/api/runs/:run_id/actions/:action_id/execute",
+            post(labs_api::execute_action),
+        )
+        .route(
+            "/api/runs/:run_id/build-artifact",
+            post(labs_api::submit_build),
+        )
         .fallback_service(ServeDir::new(ui_dir).append_index_html_on_directories(true))
         .with_state(app);
 
@@ -116,7 +140,11 @@ async fn inventory() -> impl IntoResponse {
 }
 
 fn err500(msg: String) -> axum::response::Response {
-    (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": msg}))).into_response()
+    (
+        StatusCode::INTERNAL_SERVER_ERROR,
+        Json(json!({"error": msg})),
+    )
+        .into_response()
 }
 
 async fn doctor_all(State(app): State<Shared>) -> impl IntoResponse {
@@ -130,31 +158,53 @@ async fn doctor_all(State(app): State<Shared>) -> impl IntoResponse {
     .await
     .unwrap();
     for r in &reports {
-        let _ = app.store.record_health(&r.component_id, r.status.as_str(), &json!({"version": r.version}));
+        let _ = app.store.record_health(
+            &r.component_id,
+            r.status.as_str(),
+            &json!({"version": r.version}),
+        );
     }
     Json(serde_json::to_value(reports).unwrap())
 }
 
-async fn doctor_one(AxPath(component): AxPath<String>, State(app): State<Shared>) -> impl IntoResponse {
+async fn doctor_one(
+    AxPath(component): AxPath<String>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     run_component(component, app, false).await
 }
 
-async fn verify_one(AxPath(component): AxPath<String>, State(app): State<Shared>) -> impl IntoResponse {
+async fn verify_one(
+    AxPath(component): AxPath<String>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     run_component(component, app, true).await
 }
 
 async fn run_component(component: String, app: Shared, verify: bool) -> axum::response::Response {
     let Some(_) = studio_providers::registry::provider(&component) else {
-        return (StatusCode::NOT_FOUND, Json(json!({"error": format!("unknown component {component}")}))).into_response();
+        return (
+            StatusCode::NOT_FOUND,
+            Json(json!({"error": format!("unknown component {component}")})),
+        )
+            .into_response();
     };
     let comp = component.clone();
     let report = tokio::task::spawn_blocking(move || {
         let p = studio_providers::registry::provider(&comp).unwrap();
-        if verify { p.verify() } else { p.detect() }
+        if verify {
+            p.verify()
+        } else {
+            p.detect()
+        }
     })
     .await
     .unwrap();
-    let _ = app.store.record_health(&report.component_id, report.status.as_str(), &json!({"version": report.version, "verify": verify}));
+    let _ = app.store.record_health(
+        &report.component_id,
+        report.status.as_str(),
+        &json!({"version": report.version, "verify": verify}),
+    );
     Json(serde_json::to_value(report).unwrap()).into_response()
 }
 
@@ -178,33 +228,48 @@ async fn curriculum_summary(State(app): State<Shared>) -> Json<serde_json::Value
 
 async fn tracks(State(app): State<Shared>) -> Json<serde_json::Value> {
     // Track listing with per-day summaries (no heavy HTML bodies).
-    Json(json!(app.manifest.tracks.iter().map(|t| json!({
-        "trackId": t.track_id,
-        "tech": t.tech,
-        "accent": t.accent,
-        "phases": t.phases,
-        "days": t.days.iter().map(|d| json!({
-            "dayId": d.day_id,
-            "day": d.day,
-            "phase": d.phase,
-            "title": d.title,
-            "subtitle": d.subtitle,
-            "estimatedTime": d.estimated_time,
-            "isCapstone": d.is_capstone,
-            "steps": d.steps.len(),
-            "hasConceptMap": d.concept_map.present,
-        })).collect::<Vec<_>>(),
-    })).collect::<Vec<_>>()))
+    Json(json!(app
+        .manifest
+        .tracks
+        .iter()
+        .map(|t| json!({
+            "trackId": t.track_id,
+            "tech": t.tech,
+            "accent": t.accent,
+            "phases": t.phases,
+            "days": t.days.iter().map(|d| json!({
+                "dayId": d.day_id,
+                "day": d.day,
+                "phase": d.phase,
+                "title": d.title,
+                "subtitle": d.subtitle,
+                "estimatedTime": d.estimated_time,
+                "isCapstone": d.is_capstone,
+                "steps": d.steps.len(),
+                "hasConceptMap": d.concept_map.present,
+            })).collect::<Vec<_>>(),
+        }))
+        .collect::<Vec<_>>()))
 }
 
-async fn track_detail(AxPath(track_id): AxPath<String>, State(app): State<Shared>) -> impl IntoResponse {
+async fn track_detail(
+    AxPath(track_id): AxPath<String>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     match app.manifest.track(&track_id) {
         Some(t) => Json(serde_json::to_value(t).unwrap()).into_response(),
-        None => (StatusCode::NOT_FOUND, Json(json!({"error": "unknown track"}))).into_response(),
+        None => (
+            StatusCode::NOT_FOUND,
+            Json(json!({"error": "unknown track"})),
+        )
+            .into_response(),
     }
 }
 
-async fn day_detail(AxPath((track_id, dnum)): AxPath<(String, u8)>, State(app): State<Shared>) -> impl IntoResponse {
+async fn day_detail(
+    AxPath((track_id, dnum)): AxPath<(String, u8)>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     let day_id = format!("{}/d{:03}", track_id, dnum);
     match app.manifest.day(&day_id) {
         Some(d) => {
@@ -219,7 +284,11 @@ async fn day_detail(AxPath((track_id, dnum)): AxPath<(String, u8)>, State(app): 
             }))
             .into_response()
         }
-        None => (StatusCode::NOT_FOUND, Json(json!({"error": format!("unknown day {day_id}")}))).into_response(),
+        None => (
+            StatusCode::NOT_FOUND,
+            Json(json!({"error": format!("unknown day {day_id}")})),
+        )
+            .into_response(),
     }
 }
 
@@ -237,14 +306,28 @@ struct SetProgress {
     fidelity: Option<String>,
 }
 
-async fn progress_set(State(app): State<Shared>, Json(body): Json<SetProgress>) -> impl IntoResponse {
+async fn progress_set(
+    State(app): State<Shared>,
+    Json(body): Json<SetProgress>,
+) -> impl IntoResponse {
     if app.manifest.day(&body.day_id).is_none() {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": format!("unknown day {}", body.day_id)}))).into_response();
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error": format!("unknown day {}", body.day_id)})),
+        )
+            .into_response();
     }
     let Some(state) = ProgressState::parse(&body.state) else {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": format!("invalid state {}", body.state)}))).into_response();
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error": format!("invalid state {}", body.state)})),
+        )
+            .into_response();
     };
-    match app.store.set_progress(&body.day_id, &state, body.fidelity.as_deref()) {
+    match app
+        .store
+        .set_progress(&body.day_id, &state, body.fidelity.as_deref())
+    {
         Ok(()) => Json(json!({"ok": true})).into_response(),
         Err(e) => err500(e.to_string()),
     }
@@ -258,13 +341,19 @@ struct SetStep {
 }
 
 async fn step_set(State(app): State<Shared>, Json(body): Json<SetStep>) -> impl IntoResponse {
-    match app.store.set_step_done(&body.day_id, &body.step_id, body.done, None) {
+    match app
+        .store
+        .set_step_done(&body.day_id, &body.step_id, body.done, None)
+    {
         Ok(()) => Json(json!({"ok": true})).into_response(),
         Err(e) => err500(e.to_string()),
     }
 }
 
-async fn note_get(AxPath((track_id, dnum)): AxPath<(String, u8)>, State(app): State<Shared>) -> impl IntoResponse {
+async fn note_get(
+    AxPath((track_id, dnum)): AxPath<(String, u8)>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     let day_id = format!("{}/d{:03}", track_id, dnum);
     match app.store.get_note(&day_id) {
         Ok(n) => Json(json!({"dayId": day_id, "body": n})).into_response(),
@@ -289,7 +378,10 @@ async fn note_put(
     }
 }
 
-async fn evidence_get(AxPath((track_id, dnum)): AxPath<(String, u8)>, State(app): State<Shared>) -> impl IntoResponse {
+async fn evidence_get(
+    AxPath((track_id, dnum)): AxPath<(String, u8)>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     let day_id = format!("{}/d{:03}", track_id, dnum);
     match app.store.evidence_for_day(&day_id) {
         Ok(e) => Json(serde_json::to_value(e).unwrap()).into_response(),
@@ -310,7 +402,10 @@ async fn evidence_add(
     Json(body): Json<EvidenceBody>,
 ) -> impl IntoResponse {
     let day_id = format!("{}/d{:03}", track_id, dnum);
-    match app.store.add_evidence(&day_id, body.step_id.as_deref(), &body.kind, &body.payload) {
+    match app
+        .store
+        .add_evidence(&day_id, body.step_id.as_deref(), &body.kind, &body.payload)
+    {
         Ok(id) => {
             if let Some(step) = &body.step_id {
                 let _ = app.store.set_step_done(&day_id, step, true, Some(&id));
@@ -328,7 +423,10 @@ async fn export_state(State(app): State<Shared>) -> impl IntoResponse {
     }
 }
 
-async fn import_state(State(app): State<Shared>, Json(doc): Json<serde_json::Value>) -> impl IntoResponse {
+async fn import_state(
+    State(app): State<Shared>,
+    Json(doc): Json<serde_json::Value>,
+) -> impl IntoResponse {
     match app.store.import(&doc) {
         Ok(n) => Json(json!({"imported": n})).into_response(),
         Err(e) => err500(e.to_string()),
@@ -337,9 +435,16 @@ async fn import_state(State(app): State<Shared>, Json(doc): Json<serde_json::Val
 
 /// Import the original browser pages' localStorage state. Body maps track
 /// slugs (or the raw localStorage keys) to their parsed JSON documents.
-async fn import_browser(State(app): State<Shared>, Json(doc): Json<serde_json::Value>) -> impl IntoResponse {
+async fn import_browser(
+    State(app): State<Shared>,
+    Json(doc): Json<serde_json::Value>,
+) -> impl IntoResponse {
     let Some(map) = doc.as_object() else {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected {slugOrKey: localStorageDoc}"}))).into_response();
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error": "expected {slugOrKey: localStorageDoc}"})),
+        )
+            .into_response();
     };
     let mut total = 0u64;
     let mut tracks = Vec::new();
@@ -349,10 +454,17 @@ async fn import_browser(State(app): State<Shared>, Json(doc): Json<serde_json::V
             .and_then(|k| k.strip_suffix("-v1"))
             .unwrap_or(key);
         if app.manifest.track(slug).is_none() {
-            return (StatusCode::BAD_REQUEST, Json(json!({"error": format!("unknown track {slug:?}")}))).into_response();
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({"error": format!("unknown track {slug:?}")})),
+            )
+                .into_response();
         }
         match app.store.import_browser(slug, val) {
-            Ok(n) => { total += n; tracks.push(json!({"trackId": slug, "records": n})); }
+            Ok(n) => {
+                total += n;
+                tracks.push(json!({"trackId": slug, "records": n}));
+            }
             Err(e) => return err500(e.to_string()),
         }
     }
@@ -401,7 +513,10 @@ async fn ollama_models() -> impl IntoResponse {
     }
 }
 
-async fn health_history(AxPath(component): AxPath<String>, State(app): State<Shared>) -> impl IntoResponse {
+async fn health_history(
+    AxPath(component): AxPath<String>,
+    State(app): State<Shared>,
+) -> impl IntoResponse {
     match app.store.health_history(&component, 50) {
         Ok(h) => Json(serde_json::to_value(h).unwrap()).into_response(),
         Err(e) => err500(e.to_string()),

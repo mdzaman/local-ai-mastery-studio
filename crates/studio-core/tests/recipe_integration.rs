@@ -2,9 +2,9 @@
 //! load, pass the Rust integrity check byte-for-byte, satisfy one-to-one step
 //! coverage, and match the curriculum manifest's source hashes.
 
+use std::path::PathBuf;
 use studio_core::curriculum::Manifest;
 use studio_core::labs::LabRecipe;
-use std::path::PathBuf;
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -42,8 +42,11 @@ fn recipes_match_current_curriculum_source_hashes() {
     let m = Manifest::load(&repo().join("curriculum/manifests/curriculum.manifest.json")).unwrap();
     for p in all_recipe_paths() {
         let r = LabRecipe::load(&p).unwrap();
-        let day = m.day(&r.lab_id).unwrap_or_else(|| panic!("{}: unknown day", r.lab_id));
-        r.verify_source(&day.source_hash).unwrap_or_else(|e| panic!("{e}"));
+        let day = m
+            .day(&r.lab_id)
+            .unwrap_or_else(|| panic!("{}: unknown day", r.lab_id));
+        r.verify_source(&day.source_hash)
+            .unwrap_or_else(|e| panic!("{e}"));
     }
 }
 

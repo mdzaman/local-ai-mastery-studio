@@ -11,9 +11,9 @@ pub mod inventory;
 pub mod process;
 pub mod secrets;
 
+pub mod linux;
 #[cfg(target_os = "macos")]
 pub mod macos;
-pub mod linux;
 pub mod windows;
 
 use serde::{Deserialize, Serialize};

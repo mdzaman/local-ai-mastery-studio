@@ -18,7 +18,9 @@ pub struct OllamaProvider {
 
 impl Default for OllamaProvider {
     fn default() -> Self {
-        Self { base_url: OLLAMA_BASE.to_string() }
+        Self {
+            base_url: OLLAMA_BASE.to_string(),
+        }
     }
 }
 
@@ -61,7 +63,12 @@ fn api_check<T: serde::de::DeserializeOwned>(base: &str, path: &str) -> Result<T
 }
 
 impl OllamaProvider {
-    fn report(&self, status: ComponentStatus, version: Option<String>, checks: Vec<CheckResult>) -> ComponentReport {
+    fn report(
+        &self,
+        status: ComponentStatus,
+        version: Option<String>,
+        checks: Vec<CheckResult>,
+    ) -> ComponentReport {
         ComponentReport {
             component_id: "ollama".into(),
             display_name: "Ollama".into(),
@@ -180,7 +187,11 @@ impl ComponentProvider for OllamaProvider {
                             detail: if models.is_empty() {
                                 "no models installed yet".into()
                             } else {
-                                models.iter().map(|(n, s)| format!("{} ({:.1} GB)", n, *s as f64 / 1e9)).collect::<Vec<_>>().join(", ")
+                                models
+                                    .iter()
+                                    .map(|(n, s)| format!("{} ({:.1} GB)", n, *s as f64 / 1e9))
+                                    .collect::<Vec<_>>()
+                                    .join(", ")
                             },
                             duration_ms: 0,
                         });
@@ -195,7 +206,11 @@ impl ComponentProvider for OllamaProvider {
                             detail: e,
                             duration_ms: 0,
                         });
-                        self.report(ComponentStatus::InstalledButUnhealthy, Some(v.version), checks)
+                        self.report(
+                            ComponentStatus::InstalledButUnhealthy,
+                            Some(v.version),
+                            checks,
+                        )
                     }
                 }
             }
@@ -235,7 +250,10 @@ impl ComponentProvider for OllamaProvider {
                 title: format!("Download smoke-test model {SMOKE_MODEL} (~0.4 GB)"),
                 command_preview: format!("POST {}/api/pull {{name: {SMOKE_MODEL}}}", self.base_url),
                 passed: pulled.is_ok(),
-                detail: pulled.clone().err().unwrap_or_else(|| "downloaded and verified by Ollama's digest check".into()),
+                detail: pulled
+                    .clone()
+                    .err()
+                    .unwrap_or_else(|| "downloaded and verified by Ollama's digest check".into()),
                 duration_ms: started.elapsed().as_millis(),
             });
             if pulled.is_err() {
@@ -248,9 +266,16 @@ impl ComponentProvider for OllamaProvider {
                 checks.push(CheckResult {
                     check_id: "ollama.generate".into(),
                     title: "Real generation request".into(),
-                    command_preview: format!("POST {}/api/generate model={SMOKE_MODEL}", self.base_url),
+                    command_preview: format!(
+                        "POST {}/api/generate model={SMOKE_MODEL}",
+                        self.base_url
+                    ),
                     passed: !text.trim().is_empty(),
-                    detail: format!("{} ms end-to-end; reply: {:?}", ms, text.trim().chars().take(80).collect::<String>()),
+                    detail: format!(
+                        "{} ms end-to-end; reply: {:?}",
+                        ms,
+                        text.trim().chars().take(80).collect::<String>()
+                    ),
                     duration_ms: ms,
                 });
             }
@@ -258,7 +283,10 @@ impl ComponentProvider for OllamaProvider {
                 checks.push(CheckResult {
                     check_id: "ollama.generate".into(),
                     title: "Real generation request".into(),
-                    command_preview: format!("POST {}/api/generate model={SMOKE_MODEL}", self.base_url),
+                    command_preview: format!(
+                        "POST {}/api/generate model={SMOKE_MODEL}",
+                        self.base_url
+                    ),
                     passed: false,
                     detail: e,
                     duration_ms: 0,
@@ -269,7 +297,10 @@ impl ComponentProvider for OllamaProvider {
         checks.push(CheckResult {
             check_id: "ollama.removal-option".into(),
             title: "Smoke model removal".into(),
-            command_preview: format!("DELETE {}/api/delete {{name: {SMOKE_MODEL}}}", self.base_url),
+            command_preview: format!(
+                "DELETE {}/api/delete {{name: {SMOKE_MODEL}}}",
+                self.base_url
+            ),
             passed: true,
             detail: "kept for future verifications; remove any time from the Models screen".into(),
             duration_ms: 0,
@@ -277,7 +308,11 @@ impl ComponentProvider for OllamaProvider {
 
         let all = checks.iter().all(|c| c.passed);
         self.report(
-            if all { ComponentStatus::Healthy } else { ComponentStatus::InstalledButUnhealthy },
+            if all {
+                ComponentStatus::Healthy
+            } else {
+                ComponentStatus::InstalledButUnhealthy
+            },
             base.version,
             checks,
         )

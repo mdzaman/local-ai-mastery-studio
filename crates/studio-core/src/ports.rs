@@ -107,7 +107,10 @@ pub fn resolve(store: &StateStore, policy: &PortPolicy) -> anyhow::Result<Resolv
     }
     anyhow::bail!(
         "no free port for {} in {}..={} (preferred {} also taken)",
-        policy.service_id, policy.range.0, policy.range.1, policy.preferred
+        policy.service_id,
+        policy.range.0,
+        policy.range.1,
+        policy.preferred
     );
 }
 
@@ -119,7 +122,11 @@ mod tests {
     fn resolves_preferred_when_free() {
         let store = StateStore::open_in_memory().unwrap();
         // Pick a quiet high port for the test.
-        let policy = PortPolicy { service_id: "t1".into(), preferred: 47311, range: (47312, 47320) };
+        let policy = PortPolicy {
+            service_id: "t1".into(),
+            preferred: 47311,
+            range: (47312, 47320),
+        };
         let r = resolve(&store, &policy).unwrap();
         assert_eq!(r.port, 47311);
         assert!(r.is_preferred);
@@ -129,7 +136,11 @@ mod tests {
     fn falls_back_when_preferred_taken() {
         let store = StateStore::open_in_memory().unwrap();
         let holder = TcpListener::bind("127.0.0.1:47321").unwrap();
-        let policy = PortPolicy { service_id: "t2".into(), preferred: 47321, range: (47322, 47330) };
+        let policy = PortPolicy {
+            service_id: "t2".into(),
+            preferred: 47321,
+            range: (47322, 47330),
+        };
         let r = resolve(&store, &policy).unwrap();
         assert_ne!(r.port, 47321);
         assert!(!r.is_preferred);
@@ -140,7 +151,11 @@ mod tests {
     #[test]
     fn reuses_lease_across_calls() {
         let store = StateStore::open_in_memory().unwrap();
-        let policy = PortPolicy { service_id: "t3".into(), preferred: 47331, range: (47332, 47340) };
+        let policy = PortPolicy {
+            service_id: "t3".into(),
+            preferred: 47331,
+            range: (47332, 47340),
+        };
         let a = resolve(&store, &policy).unwrap();
         let b = resolve(&store, &policy).unwrap();
         assert_eq!(a.port, b.port);

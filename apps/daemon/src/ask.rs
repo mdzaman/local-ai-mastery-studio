@@ -55,7 +55,13 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
             if let Ok(evidence) = app.store.evidence_for_day(day_id) {
                 let failures: Vec<_> = evidence
                     .iter()
-                    .filter(|e| e.payload.get("exitCode").and_then(|c| c.as_i64()).map(|c| c != 0).unwrap_or(false))
+                    .filter(|e| {
+                        e.payload
+                            .get("exitCode")
+                            .and_then(|c| c.as_i64())
+                            .map(|c| c != 0)
+                            .unwrap_or(false)
+                    })
                     .collect();
                 if evidence.is_empty() {
                     answer = format!("No evidence has been captured for {day_id} yet — the lab has not executed anything. Open the Lab Workspace and run the first action; failures will be recorded here with their transcripts.");
@@ -64,7 +70,9 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
                 } else {
                     answer = format!("{} of {} recorded executions failed for {day_id}. The most recent failure's transcript is in the grounding below — the stderr usually names the missing piece.", failures.len(), evidence.len());
                     for f in failures.iter().rev().take(2) {
-                        grounding.push(json!({"kind": "evidence", "stepId": f.step_id, "payload": f.payload}));
+                        grounding.push(
+                            json!({"kind": "evidence", "stepId": f.step_id, "payload": f.payload}),
+                        );
                     }
                 }
             }
@@ -73,25 +81,40 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
         }
     }
     // --- intent: which model fits this machine? ---
-    else if q.contains("model") && (q.contains("fit") || q.contains("run") || q.contains("which") || q.contains("recommend")) {
+    else if q.contains("model")
+        && (q.contains("fit")
+            || q.contains("run")
+            || q.contains("which")
+            || q.contains("recommend"))
+    {
         let adapter = studio_platform::current_adapter();
         if let Ok(snap) = adapter.inventory().snapshot() {
             let mem = snap.hardware.total_memory_bytes;
             let gb = mem as f64 / 1e9;
-            let rec = if gb >= 48.0 { "qwen2.5:32b-class models run well; 70B at Q4 is tight but possible" }
-                else if gb >= 24.0 { "7B-14B models at Q4 run well (qwen2.5:7b, llama3.1:8b); 32B is tight; 70B+ does not fit" }
-                else if gb >= 16.0 { "7B-8B at Q4 runs well; 14B is tight; anything larger does not fit" }
-                else { "stay at 3B and below; 7B will be tight to unusable" };
+            let rec = if gb >= 48.0 {
+                "qwen2.5:32b-class models run well; 70B at Q4 is tight but possible"
+            } else if gb >= 24.0 {
+                "7B-14B models at Q4 run well (qwen2.5:7b, llama3.1:8b); 32B is tight; 70B+ does not fit"
+            } else if gb >= 16.0 {
+                "7B-8B at Q4 runs well; 14B is tight; anything larger does not fit"
+            } else {
+                "stay at 3B and below; 7B will be tight to unusable"
+            };
             answer = format!(
                 "This machine is a {} with {:.0} GB unified memory. Rule of thumb Studio uses: weights ≈ params × bits/8, runtime ≈ weights × 1.25, and only ~65% of memory is safely usable. So: {}. The Models screen computes the exact verdict per model before any download.",
                 snap.hardware.chip, gb, rec
             );
-            grounding.push(json!({"kind": "inventory", "chip": snap.hardware.chip, "totalMemoryBytes": mem}));
+            grounding.push(
+                json!({"kind": "inventory", "chip": snap.hardware.chip, "totalMemoryBytes": mem}),
+            );
             proposals.push(json!({"action": "open_screen", "screen": "/models", "label": "Open the hardware-fit calculator"}));
         }
     }
     // --- intent: what does component X do / how to repair ---
-    else if let Some((id, text)) = COMPONENT_EXPLAINERS.iter().find(|(id, _)| q.contains(id) || body.context.as_deref() == Some(*id)) {
+    else if let Some((id, text)) = COMPONENT_EXPLAINERS
+        .iter()
+        .find(|(id, _)| q.contains(id) || body.context.as_deref() == Some(*id))
+    {
         answer = text.to_string();
         if let Ok(h) = app.store.health_history(id, 1) {
             if let Some(latest) = h.first() {
@@ -111,7 +134,13 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
         let progress = app.store.all_progress().unwrap_or_default();
         let done: std::collections::HashSet<_> = progress
             .iter()
-            .filter(|p| matches!(p.state, studio_core::state::ProgressState::Complete | studio_core::state::ProgressState::Mastered))
+            .filter(|p| {
+                matches!(
+                    p.state,
+                    studio_core::state::ProgressState::Complete
+                        | studio_core::state::ProgressState::Mastered
+                )
+            })
             .map(|p| p.day_id.clone())
             .collect();
         let mut next = Vec::new();
@@ -124,7 +153,11 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
         answer = if next.is_empty() {
             "Every one of the 180 days is complete or mastered. The remaining work is the open-source contribution and teaching artefacts from each track's Day 90.".into()
         } else {
-            format!("{} of 180 days are complete. Next up:\n- {}", done.len(), next.join("\n- "))
+            format!(
+                "{} of 180 days are complete. Next up:\n- {}",
+                done.len(),
+                next.join("\n- ")
+            )
         };
     }
     // --- intent: which objective does this action support ---
@@ -132,8 +165,14 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
         if let Some(d) = app.manifest.day(day_id) {
             answer = format!(
                 "You're on {} Day {} — \"{}\". Its objectives:\n{}",
-                d.track_id, d.day, d.title,
-                d.objectives.iter().map(|o| format!("- {}", o.text)).collect::<Vec<_>>().join("\n")
+                d.track_id,
+                d.day,
+                d.title,
+                d.objectives
+                    .iter()
+                    .map(|o| format!("- {}", o.text))
+                    .collect::<Vec<_>>()
+                    .join("\n")
             );
             grounding.push(json!({"kind": "curriculum", "dayId": d.day_id}));
         }
@@ -168,5 +207,12 @@ pub async fn ask(State(app): State<super::Shared>, Json(body): Json<AskBody>) ->
     .await
     .unwrap_or((None, None));
 
-    Json(AskAnswer { answer, grounding, proposals, narration, narration_model }).into_response()
+    Json(AskAnswer {
+        answer,
+        grounding,
+        proposals,
+        narration,
+        narration_model,
+    })
+    .into_response()
 }

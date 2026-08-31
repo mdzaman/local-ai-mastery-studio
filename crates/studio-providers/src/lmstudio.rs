@@ -13,7 +13,9 @@ pub struct LmStudioProvider {
 
 impl Default for LmStudioProvider {
     fn default() -> Self {
-        Self { base_url: LMSTUDIO_BASE.to_string() }
+        Self {
+            base_url: LMSTUDIO_BASE.to_string(),
+        }
     }
 }
 
@@ -22,7 +24,8 @@ fn guidance() -> InstallGuidance {
         steps: vec![
             "Download LM Studio for Apple Silicon from the official page.".into(),
             "Drag it to Applications and open it once so macOS registers it.".into(),
-            "In LM Studio, enable the local server (Developer tab) — it binds 127.0.0.1:1234.".into(),
+            "In LM Studio, enable the local server (Developer tab) — it binds 127.0.0.1:1234."
+                .into(),
             "Optionally run the one-time CLI bootstrap so `lms` is available.".into(),
             "Return here and press Verify.".into(),
         ],
@@ -32,7 +35,12 @@ fn guidance() -> InstallGuidance {
 }
 
 impl LmStudioProvider {
-    fn report(&self, status: ComponentStatus, version: Option<String>, checks: Vec<CheckResult>) -> ComponentReport {
+    fn report(
+        &self,
+        status: ComponentStatus,
+        version: Option<String>,
+        checks: Vec<CheckResult>,
+    ) -> ComponentReport {
         ComponentReport {
             component_id: "lmstudio".into(),
             display_name: "LM Studio".into(),
@@ -54,7 +62,11 @@ impl LmStudioProvider {
             .map_err(|e| e.to_string())?;
         Ok(v.get("data")
             .and_then(|d| d.as_array())
-            .map(|a| a.iter().filter_map(|m| m.get("id").and_then(|i| i.as_str()).map(String::from)).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|m| m.get("id").and_then(|i| i.as_str()).map(String::from))
+                    .collect()
+            })
             .unwrap_or_default())
     }
 
@@ -70,7 +82,10 @@ impl LmStudioProvider {
             .map_err(|e| e.to_string())?
             .into_json()
             .map_err(|e| e.to_string())?;
-        let text = v["choices"][0]["message"]["content"].as_str().unwrap_or("").to_string();
+        let text = v["choices"][0]["message"]["content"]
+            .as_str()
+            .unwrap_or("")
+            .to_string();
         Ok((text, started.elapsed().as_millis()))
     }
 }
@@ -92,7 +107,11 @@ impl ComponentProvider for LmStudioProvider {
             title: "Application detection".into(),
             command_preview: String::new(),
             passed: app,
-            detail: if app { "/Applications/LM Studio.app".into() } else { "not found in /Applications".into() },
+            detail: if app {
+                "/Applications/LM Studio.app".into()
+            } else {
+                "not found in /Applications".into()
+            },
             duration_ms: 0,
         });
 
@@ -102,12 +121,18 @@ impl ComponentProvider for LmStudioProvider {
             title: "lms CLI bootstrap".into(),
             command_preview: String::new(),
             passed: lms.is_some(),
-            detail: lms.clone().unwrap_or_else(|| "lms not bootstrapped (optional; run it from LM Studio's settings)".into()),
+            detail: lms.clone().unwrap_or_else(|| {
+                "lms not bootstrapped (optional; run it from LM Studio's settings)".into()
+            }),
             duration_ms: 0,
         });
 
         if !app && lms.is_none() {
-            return self.report(ComponentStatus::NotDetected, checks_version(&checks), checks);
+            return self.report(
+                ComponentStatus::NotDetected,
+                checks_version(&checks),
+                checks,
+            );
         }
 
         match self.server_models() {
@@ -117,7 +142,11 @@ impl ComponentProvider for LmStudioProvider {
                     title: "Local server health".into(),
                     command_preview: format!("GET {}/v1/models", self.base_url),
                     passed: true,
-                    detail: if models.is_empty() { "server up, no model loaded".into() } else { models.join(", ") },
+                    detail: if models.is_empty() {
+                        "server up, no model loaded".into()
+                    } else {
+                        models.join(", ")
+                    },
                     duration_ms: 0,
                 });
                 self.report(ComponentStatus::Healthy, None, checks)
@@ -128,7 +157,9 @@ impl ComponentProvider for LmStudioProvider {
                     title: "Local server health".into(),
                     command_preview: format!("GET {}/v1/models", self.base_url),
                     passed: false,
-                    detail: format!("server not responding ({e}) — enable it in LM Studio's Developer tab"),
+                    detail: format!(
+                        "server not responding ({e}) — enable it in LM Studio's Developer tab"
+                    ),
                     duration_ms: 0,
                 });
                 self.report(ComponentStatus::InstalledButStopped, None, checks)
@@ -151,7 +182,11 @@ impl ComponentProvider for LmStudioProvider {
                         title: format!("Real generation via {model}"),
                         command_preview: format!("POST {}/v1/chat/completions", self.base_url),
                         passed: !text.trim().is_empty(),
-                        detail: format!("{} ms; reply: {:?}", ms, text.trim().chars().take(80).collect::<String>()),
+                        detail: format!(
+                            "{} ms; reply: {:?}",
+                            ms,
+                            text.trim().chars().take(80).collect::<String>()
+                        ),
                         duration_ms: ms,
                     }),
                     Err(e) => checks.push(CheckResult {
@@ -169,13 +204,18 @@ impl ComponentProvider for LmStudioProvider {
                 title: "Real generation".into(),
                 command_preview: format!("POST {}/v1/chat/completions", self.base_url),
                 passed: false,
-                detail: "no model loaded in the server — load one in LM Studio, then re-verify".into(),
+                detail: "no model loaded in the server — load one in LM Studio, then re-verify"
+                    .into(),
                 duration_ms: 0,
             }),
         }
         let all = checks.iter().all(|c| c.passed);
         self.report(
-            if all { ComponentStatus::Healthy } else { ComponentStatus::InstalledButUnhealthy },
+            if all {
+                ComponentStatus::Healthy
+            } else {
+                ComponentStatus::InstalledButUnhealthy
+            },
             base.version,
             checks,
         )

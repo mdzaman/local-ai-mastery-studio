@@ -23,5 +23,7 @@ pub fn all_providers() -> Vec<Box<dyn ComponentProvider>> {
 }
 
 pub fn provider(component_id: &str) -> Option<Box<dyn ComponentProvider>> {
-    all_providers().into_iter().find(|p| p.component_id() == component_id)
+    all_providers()
+        .into_iter()
+        .find(|p| p.component_id() == component_id)
 }

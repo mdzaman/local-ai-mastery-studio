@@ -30,7 +30,11 @@ fn check(id: &str, title: &str, spec: &CommandSpec) -> (CheckResult, Option<Stri
             let passed = tr.success();
             let detail = if passed {
                 let s = tr.stdout.trim();
-                if s.len() > 400 { format!("{}…", &s[..400]) } else { s.to_string() }
+                if s.len() > 400 {
+                    format!("{}…", &s[..400])
+                } else {
+                    s.to_string()
+                }
             } else {
                 format!("exit {:?}: {}", tr.exit_code, tr.stderr.trim())
             };
@@ -66,7 +70,12 @@ impl DockerProvider {
         binary_allowlist("docker")
     }
 
-    fn report(&self, status: ComponentStatus, version: Option<String>, checks: Vec<CheckResult>) -> ComponentReport {
+    fn report(
+        &self,
+        status: ComponentStatus,
+        version: Option<String>,
+        checks: Vec<CheckResult>,
+    ) -> ComponentReport {
         ComponentReport {
             component_id: "docker".into(),
             display_name: "Docker Desktop".into(),
@@ -94,7 +103,11 @@ impl ComponentProvider for DockerProvider {
         };
         let mut checks = Vec::new();
 
-        let (c_ver, ver) = check("docker.version", "CLI version", &CommandSpec::new(&bin, &["--version"]));
+        let (c_ver, ver) = check(
+            "docker.version",
+            "CLI version",
+            &CommandSpec::new(&bin, &["--version"]),
+        );
         checks.push(c_ver);
         if ver.is_none() {
             return self.report(ComponentStatus::InstalledButUnhealthy, None, checks);
@@ -121,10 +134,17 @@ impl ComponentProvider for DockerProvider {
         let bin = self.bin().expect("healthy implies binary");
         let mut checks = base.checks.clone();
 
-        let (c, _) = check("docker.compose.version", "Compose v2 version", &CommandSpec::new(&bin, &["compose", "version", "--short"]));
+        let (c, _) = check(
+            "docker.compose.version",
+            "Compose v2 version",
+            &CommandSpec::new(&bin, &["compose", "version", "--short"]),
+        );
         checks.push(c);
 
-        let mut hello = CommandSpec::new(&bin, &["run", "--rm", "--platform", "linux/arm64", "hello-world"]);
+        let mut hello = CommandSpec::new(
+            &bin,
+            &["run", "--rm", "--platform", "linux/arm64", "hello-world"],
+        );
         hello.timeout_secs = 180;
         let (c, _) = check("docker.run.hello", "hello-world container executes", &hello);
         checks.push(c);
@@ -135,13 +155,37 @@ impl ComponentProvider for DockerProvider {
         let token = format!("studio-{}", chrono::Utc::now().timestamp());
         let _ = std::fs::write(probe_dir.join("probe.txt"), &token);
         let mount = format!("{}:/probe:ro", probe_dir.display());
-        let mut bind = CommandSpec::new(&bin, &["run", "--rm", "-v", &mount, "alpine:3.20", "cat", "/probe/probe.txt"]);
+        let mut bind = CommandSpec::new(
+            &bin,
+            &[
+                "run",
+                "--rm",
+                "-v",
+                &mount,
+                "alpine:3.20",
+                "cat",
+                "/probe/probe.txt",
+            ],
+        );
         bind.timeout_secs = 180;
         let preview = bind.preview();
         let bind_result = run(&bind);
         let (passed, detail, dur) = match &bind_result {
-            Ok(tr) if tr.success() && tr.stdout.contains(&token) => (true, "host file visible inside container".to_string(), tr.duration_ms),
-            Ok(tr) => (false, format!("exit {:?}: {} {}", tr.exit_code, tr.stdout.trim(), tr.stderr.trim()), tr.duration_ms),
+            Ok(tr) if tr.success() && tr.stdout.contains(&token) => (
+                true,
+                "host file visible inside container".to_string(),
+                tr.duration_ms,
+            ),
+            Ok(tr) => (
+                false,
+                format!(
+                    "exit {:?}: {} {}",
+                    tr.exit_code,
+                    tr.stdout.trim(),
+                    tr.stderr.trim()
+                ),
+                tr.duration_ms,
+            ),
             Err(e) => (false, e.to_string(), 0),
         };
         checks.push(CheckResult {
@@ -163,18 +207,49 @@ impl ComponentProvider for DockerProvider {
         let pmap = format!("127.0.0.1:{}:80", port);
         let mut serve = CommandSpec::new(
             &bin,
-            &["run", "--rm", "-d", "--name", "studio-verify-web", "-p", &pmap, "nginx:alpine"],
+            &[
+                "run",
+                "--rm",
+                "-d",
+                "--name",
+                "studio-verify-web",
+                "-p",
+                &pmap,
+                "nginx:alpine",
+            ],
         );
         serve.timeout_secs = 180;
         let serve_res = run(&serve);
         let (passed, detail) = match serve_res {
             Ok(tr) if tr.success() => {
                 std::thread::sleep(std::time::Duration::from_millis(1500));
-                let curl = CommandSpec::new("/usr/bin/curl", &["-sf", "-o", "/dev/null", "-w", "%{http_code}", &format!("http://127.0.0.1:{}/", port)]);
-                let ok = run(&curl).map(|t| t.success() && t.stdout.trim() == "200").unwrap_or(false);
-                (ok, if ok { format!("HTTP 200 from 127.0.0.1:{}", port) } else { "container started but port probe failed".into() })
+                let curl = CommandSpec::new(
+                    "/usr/bin/curl",
+                    &[
+                        "-sf",
+                        "-o",
+                        "/dev/null",
+                        "-w",
+                        "%{http_code}",
+                        &format!("http://127.0.0.1:{}/", port),
+                    ],
+                );
+                let ok = run(&curl)
+                    .map(|t| t.success() && t.stdout.trim() == "200")
+                    .unwrap_or(false);
+                (
+                    ok,
+                    if ok {
+                        format!("HTTP 200 from 127.0.0.1:{}", port)
+                    } else {
+                        "container started but port probe failed".into()
+                    },
+                )
             }
-            Ok(tr) => (false, format!("exit {:?}: {}", tr.exit_code, tr.stderr.trim())),
+            Ok(tr) => (
+                false,
+                format!("exit {:?}: {}", tr.exit_code, tr.stderr.trim()),
+            ),
             Err(e) => (false, e.to_string()),
         };
         checks.push(CheckResult {
@@ -205,7 +280,10 @@ impl ComponentProvider for DockerProvider {
         let (c, _) = check(
             "docker.resources",
             "VM resource configuration",
-            &CommandSpec::new(&bin, &["info", "--format", "cpus={{.NCPU}} mem={{.MemTotal}}"]),
+            &CommandSpec::new(
+                &bin,
+                &["info", "--format", "cpus={{.NCPU}} mem={{.MemTotal}}"],
+            ),
         );
         checks.push(c);
 
@@ -224,7 +302,11 @@ impl ComponentProvider for DockerProvider {
         });
 
         let all_passed = checks.iter().all(|c| c.passed);
-        let status = if all_passed { ComponentStatus::Healthy } else { ComponentStatus::InstalledButUnhealthy };
+        let status = if all_passed {
+            ComponentStatus::Healthy
+        } else {
+            ComponentStatus::InstalledButUnhealthy
+        };
         self.report(status, base.version, checks)
     }
 }
