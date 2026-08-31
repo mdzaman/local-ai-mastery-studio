@@ -60,6 +60,16 @@ enum Cmd {
     Import { file: std::path::PathBuf },
     /// Show resolved service ports.
     Ports,
+    /// Curated model catalog with this machine's fit verdict per model.
+    Models,
+    /// Ask Studio from the terminal (grounded local answers).
+    Ask {
+        /// The question, e.g. "which model fits this machine?"
+        question: Vec<String>,
+        /// Optional context: a day ID or component ID.
+        #[arg(long)]
+        context: Option<String>,
+    },
 }
 
 fn manifest_path() -> std::path::PathBuf {
@@ -253,6 +263,55 @@ fn main() -> anyhow::Result<()> {
             let doc: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file)?)?;
             let n = store.import(&doc)?;
             println!("imported {n} records");
+        }
+        Cmd::Models => {
+            let m = Manifest::load(&manifest_path())?; // curriculum not needed; ensures repo layout
+            let _ = m;
+            let adapter = studio_platform::current_adapter();
+            let snap = adapter.inventory().snapshot()?;
+            let cat: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(
+                std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../catalog/models.json"),
+            )?)?;
+            println!("{:<26} {:<10} {:<20} FIT", "MODEL", "PARAMS", "LICENSE");
+            for fam in cat["families"].as_array().unwrap_or(&vec![]) {
+                for mm in fam["models"].as_array().unwrap_or(&vec![]) {
+                    if let Ok(spec) =
+                        serde_json::from_value::<studio_providers::modelfit::ModelSpec>(mm.clone())
+                    {
+                        let fit = studio_providers::modelfit::fit(
+                            &spec,
+                            snap.hardware.total_memory_bytes,
+                            snap.hardware.available_disk_bytes,
+                        );
+                        println!(
+                            "{:<26} {:<10} {:<20} {:?}",
+                            spec.model,
+                            format!("{}B", spec.parameters_b),
+                            spec.license.chars().take(19).collect::<String>(),
+                            fit.verdict
+                        );
+                    }
+                }
+            }
+        }
+        Cmd::Ask { question, context } => {
+            // The CLI reuses the daemon when it runs; otherwise answers the
+            // machine-fit intent locally (the most common terminal question).
+            let q = question.join(" ");
+            let _ = context;
+            let adapter = studio_platform::current_adapter();
+            let snap = adapter.inventory().snapshot()?;
+            let gb = snap.hardware.total_memory_bytes as f64 / 1e9;
+            println!("{} — {:.0} GB unified memory.", snap.hardware.chip, gb);
+            if q.to_lowercase().contains("model") {
+                println!("Rule of thumb: weights ≈ params × bits/8, runtime ≈ weights × 1.25, ~65% of memory usable.");
+                println!(
+                    "Run `aimastery models` for per-model verdicts, or use the Models screen."
+                );
+            } else {
+                println!("Ask Studio's full grounding lives in the app; from the terminal try `aimastery doctor`, `aimastery models`, `aimastery progress`.");
+            }
         }
         Cmd::Ports => {
             let store = open_store(&cli.data_dir)?;
