@@ -19,8 +19,9 @@ cd apps/desktop && npx tauri build --bundles app,dmg   # tauri signs when the id
 xcrun notarytool submit target/release/bundle/dmg/*.dmg --keychain-profile studio-notary --wait
 xcrun stapler staple target/release/bundle/dmg/*.dmg
 ```
-An unsigned build runs locally (right-click → Open) but MUST NOT be published
-as a release asset: the V1 gate requires signed + notarized.
+An unsigned build runs locally (right-click → Open). Unsigned DMGs may ship
+only as **pre-releases**, clearly labelled unsigned with Gatekeeper
+instructions; the stable V1 release gate requires signed + notarized.
 
 ## Publish
 1. `shasum -a 256` every artifact into `checksums.txt`.
