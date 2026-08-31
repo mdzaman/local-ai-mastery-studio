@@ -23,6 +23,7 @@ export default function Home() {
   const tracks = useApi(() => api.tracks());
   const progress = useApi(() => api.progress());
   const inventory = useApi(() => api.inventory());
+  const labs = useApi(() => api.labs());
   // Doctor is slow (~2–5 s of live detection) — fetched lazily with its own skeleton.
   const doctor = useApi(() => api.doctor());
 
@@ -161,7 +162,30 @@ export default function Home() {
           </Card>
         </div>
 
-        <div className="grid cols-2">
+        <div className="grid cols-3">
+          <Card title="Labs">
+            {labs.loading ? (
+              <Skeleton count={2} height={16} />
+            ) : labs.error ? (
+              <p className="metric-label" style={{ margin: 0 }}>
+                Lab engine warming up.
+              </p>
+            ) : (
+              <>
+                <div className="row" style={{ marginBottom: 8 }}>
+                  <span className="metric num">
+                    {labs.data?.recipes.length ?? 0}
+                  </span>
+                  <span className="metric-label">runnable lab recipes</span>
+                </div>
+                <p className="metric-label" style={{ margin: 0 }}>
+                  Every day has a recipe with verified completion.{" "}
+                  <Link to="/labs">Browse labs →</Link>
+                </p>
+              </>
+            )}
+          </Card>
+
           <Card title="Recommended next">
             {tracks.loading || progress.loading ? (
               <Skeleton count={3} height={16} />

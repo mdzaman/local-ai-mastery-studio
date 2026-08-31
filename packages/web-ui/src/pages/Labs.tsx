@@ -1,15 +1,16 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api";
+import { api, LabIndexEntry } from "../api";
 import { useApi } from "../hooks";
 import { Card, ErrorBox, PageHead, Skeleton } from "../ui";
 
 export default function Labs() {
   const labs = useApi(() => api.labs());
+  const summary = useApi(() => api.curriculumSummary());
 
   const byTrack = useMemo(() => {
-    const map = new Map<string, NonNullable<typeof labs.data>>();
-    for (const lab of labs.data ?? []) {
+    const map = new Map<string, LabIndexEntry[]>();
+    for (const lab of labs.data?.recipes ?? []) {
       const list = map.get(lab.trackId) ?? [];
       list.push(lab);
       map.set(lab.trackId, list);
@@ -18,11 +19,14 @@ export default function Labs() {
     return map;
   }, [labs.data]);
 
+  const trackMeta = (trackId: string) =>
+    summary.data?.tracks.find((t) => t.trackId === trackId);
+
   return (
     <>
       <PageHead
         title="Labs"
-        lead="Declarative lab recipes with verified completion and honest fidelity modes."
+        lead="Declarative lab recipes with verified completion and honest fidelity modes. Open a lab from its day workspace."
       />
       {labs.loading ? (
         <div className="grid cols-3">
@@ -37,49 +41,79 @@ export default function Labs() {
           <div className="empty-state">
             <h3>Lab engine warming up</h3>
             <p>
-              The lab runtime is part of Milestone 4 and is still being wired
-              into the daemon. Lab recipes will appear here — grouped by track
-              and day, each with its fidelity modes — as soon as the engine
-              comes online.
+              The lab runtime is still being wired into the daemon. Recipes
+              will appear here as soon as the engine comes online.
             </p>
           </div>
         ) : (
           <ErrorBox error={labs.error} onRetry={labs.reload} />
         )
-      ) : (labs.data ?? []).length === 0 ? (
+      ) : (labs.data?.recipes ?? []).length === 0 ? (
         <div className="empty-state">
           <h3>No labs published yet</h3>
           <p>The lab index is empty. Check back after the next update.</p>
         </div>
       ) : (
-        <div className="stack" style={{ gap: 20 }}>
-          {[...byTrack.entries()].map(([trackId, list]) => (
-            <section key={trackId}>
-              <h2 style={{ fontSize: 14, margin: "0 0 10px" }}>{trackId}</h2>
-              <div className="grid cols-3">
-                {(list ?? []).map((lab) => (
-                  <Card key={lab.labId}>
-                    <div className="metric-label num" style={{ marginBottom: 4 }}>
-                      Day {lab.day}
-                    </div>
-                    <div style={{ fontWeight: 550, marginBottom: 8 }}>
-                      <Link to={`/tracks/${lab.trackId}/day/${lab.day}`}>
-                        {lab.title}
-                      </Link>
-                    </div>
-                    <div className="row wrap" style={{ gap: 6 }}>
-                      {lab.fidelityModes.map((mode) => (
-                        <span key={mode} className="chip teal">
-                          {mode}
-                        </span>
-                      ))}
-                      {lab.security && <span className="chip">{lab.security}</span>}
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="stack" style={{ gap: 22 }}>
+          <p className="metric-label" style={{ margin: 0 }}>
+            {labs.data?.recipes.length} recipes · index generated{" "}
+            {labs.data?.generated}
+          </p>
+          {[...byTrack.entries()].map(([trackId, list]) => {
+            const meta = trackMeta(trackId);
+            return (
+              <section key={trackId}>
+                <div className="row" style={{ marginBottom: 10 }}>
+                  {meta && (
+                    <span
+                      aria-hidden
+                      style={{
+                        width: 9,
+                        height: 9,
+                        borderRadius: "50%",
+                        background: meta.accent,
+                      }}
+                    />
+                  )}
+                  <h2 style={{ fontSize: 14, margin: 0 }}>
+                    {meta?.tech ?? trackId}
+                  </h2>
+                  <span className="metric-label num">{list.length} labs</span>
+                </div>
+                <div className="grid cols-3">
+                  {list.map((lab) => (
+                    <Card key={lab.labId}>
+                      <div className="row" style={{ marginBottom: 4 }}>
+                        <span className="metric-label num">Day {lab.day}</span>
+                        {lab.isCapstone && (
+                          <span className="capstone-badge">Capstone</span>
+                        )}
+                        <span className="spacer" />
+                        <span className="chip">{lab.security}</span>
+                      </div>
+                      <div style={{ fontWeight: 550, marginBottom: 8 }}>
+                        <Link to={`/tracks/${lab.trackId}/day/${lab.day}`}>
+                          {lab.title}
+                        </Link>
+                      </div>
+                      <div className="row wrap" style={{ gap: 6 }}>
+                        {lab.fidelityModes.map((mode) => (
+                          <span key={mode} className="chip teal">
+                            {mode}
+                          </span>
+                        ))}
+                        {lab.requires.components.map((c) => (
+                          <span key={c} className="chip blue">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
     </>

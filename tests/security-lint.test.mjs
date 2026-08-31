@@ -59,7 +59,8 @@ test('terminal module spawns only the user login shell (ADR 0011)', () => {
 test('jupyter supervision uses only the allowlisted uv binary with constant argv', () => {
   const src = fs.readFileSync(path.join(REPO, 'apps/daemon/src/tools_api.rs'), 'utf8');
   assert.ok(src.includes('binary_allowlist("uv")'), 'jupyter must resolve uv through the allowlist');
-  assert.ok(src.includes('"run", "--with", "jupyterlab", "jupyter-lab"'), 'argv must be the jupyter constant');
+  const flat = src.replace(/\s+/g, ' ');
+  assert.ok(flat.includes('"run", "--with", "jupyterlab", "jupyter-lab"'), 'argv must be the jupyter constant');
 });
 
 test('no shell interpolation anywhere in Rust sources', () => {
