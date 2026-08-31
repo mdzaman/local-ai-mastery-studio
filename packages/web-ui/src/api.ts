@@ -676,8 +676,131 @@ export const api = {
       body: JSON.stringify(spec),
     }),
 
-  labs: () => request<LabIndexEntry[]>("/api/labs"),
+  labs: () => request<LabsIndex>("/api/labs"),
+  labRecipe: (trackId: string, dayNumber: number) =>
+    request<LabRecipe>(`/api/labs/${encodeURIComponent(trackId)}/${dayNumber}`),
+
+  workspace: (trackId: string, dayNumber: number) =>
+    request<WorkspaceInfo>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/workspace`,
+    ),
+  prepareWorkspace: (trackId: string, dayNumber: number) =>
+    request<{ ok: boolean; path: string; venvCommand: string }>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/workspace`,
+      { method: "POST" },
+    ),
+  readWorkspaceFile: (trackId: string, dayNumber: number, path: string) =>
+    request<{ path: string; content: string }>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/files?path=${encodeURIComponent(path)}`,
+    ),
+  writeWorkspaceFile: (
+    trackId: string,
+    dayNumber: number,
+    path: string,
+    content: string,
+  ) =>
+    request<{ ok: boolean }>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/files`,
+      { method: "PUT", body: JSON.stringify({ path, content }) },
+    ),
+
+  startRun: (trackId: string, dayNumber: number, fidelity: LabFidelity) =>
+    request<LabRun>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/runs`,
+      { method: "POST", body: JSON.stringify({ fidelity }) },
+    ),
+  advanceRun: (runId: string, phase: LabPhase, acknowledge?: boolean) =>
+    request<LabRun>(`/api/runs/${encodeURIComponent(runId)}/advance`, {
+      method: "POST",
+      body: JSON.stringify({
+        phase,
+        ...(acknowledge !== undefined ? { acknowledge } : {}),
+      }),
+    }),
+  executeAction: (runId: string, actionId: string, body: unknown) =>
+    request<ActionResult>(
+      `/api/runs/${encodeURIComponent(runId)}/actions/${encodeURIComponent(actionId)}/execute`,
+      { method: "POST", body: JSON.stringify(body ?? {}) },
+    ),
+  submitBuildArtifact: (runId: string, reference: string, description?: string) =>
+    request<{ ok: boolean; evidenceId?: string; run?: LabRun }>(
+      `/api/runs/${encodeURIComponent(runId)}/build-artifact`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          reference,
+          ...(description ? { description } : {}),
+        }),
+      },
+    ),
+
+  stacks: () => request<Stack[]>("/api/stacks"),
+  stackUp: (stackId: string) =>
+    request<unknown>(`/api/stacks/${encodeURIComponent(stackId)}/up`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
+  stackDown: (stackId: string, removeVolumes: boolean) =>
+    request<unknown>(`/api/stacks/${encodeURIComponent(stackId)}/down`, {
+      method: "POST",
+      body: JSON.stringify({ remove_volumes: removeVolumes }),
+    }),
+  stackLogs: (stackId: string, service?: string, tail = 200) =>
+    request<{ logs: string }>(
+      `/api/stacks/${encodeURIComponent(stackId)}/logs?tail=${tail}${
+        service ? `&service=${encodeURIComponent(service)}` : ""
+      }`,
+    ),
+
+  jupyterList: () => request<JupyterInstance[]>("/api/jupyter"),
+  jupyterStart: (trackId: string, dayNumber: number) =>
+    request<JupyterStart>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/jupyter/start`,
+      { method: "POST" },
+    ),
+  jupyterStop: (trackId: string, dayNumber: number) =>
+    request<{ ok: boolean }>(
+      `/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/jupyter/stop`,
+      { method: "POST" },
+    ),
+
+  modelCatalog: () => request<Catalog>("/api/models/catalog"),
+  pullModel: (model: string, licenseAccepted: boolean, acceptTightFit = false) =>
+    request<PullResult>("/api/models/pull", {
+      method: "POST",
+      body: JSON.stringify({
+        model,
+        license_accepted: licenseAccepted,
+        accept_tight_fit: acceptTightFit,
+      }),
+    }),
+  deleteModel: (model: string) =>
+    request<unknown>(`/api/models/ollama/${encodeURIComponent(model)}`, {
+      method: "DELETE",
+    }),
+
+  audit: (limit = 100) => request<AuditEntry[]>(`/api/audit?limit=${limit}`),
+  securityPosture: () => request<SecurityPosture>("/api/security/posture"),
+  allEvidence: () => request<EvidenceRecord[]>("/api/evidence"),
+
+  ask: (question: string, context?: string) =>
+    request<AskResponse>("/api/ask", {
+      method: "POST",
+      body: JSON.stringify({ question, ...(context ? { context } : {}) }),
+    }),
+
+  importBrowser: (payload: Record<string, unknown>) =>
+    request<BrowserImportResult>("/api/import/browser", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };
+
+/** ws:// or wss:// URL for the lab terminal PTY bridge. */
+export function terminalWsUrl(trackId: string, dayNumber: number): string {
+  const proto = window.location.protocol === "https:" ? "wss" : "ws";
+  return `${proto}://${window.location.host}/api/labs/${encodeURIComponent(trackId)}/${dayNumber}/terminal`;
+}
 
 // ---------------------------------------------------------------- helpers
 
