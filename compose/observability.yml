@@ -1,0 +1,18 @@
+# Observability stack: OpenTelemetry Collector + Arize Phoenix.
+# Langfuse ships as a separate stack (it needs its own Postgres migration path).
+name: studio-observability
+
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.116.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_OTEL:-4317}:4317"
+      - "127.0.0.1:${STUDIO_PORT_OTEL_HTTP:-4318}:4318"
+
+  phoenix:
+    image: arizephoenix/phoenix:version-7.9.0
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_PHOENIX:-6006}:6006"

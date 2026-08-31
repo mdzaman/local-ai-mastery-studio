@@ -1,0 +1,57 @@
+# Local AI Mastery Studio — core supporting services (ADR 0003).
+# Started by Studio with ports resolved by the port broker; every binding is
+# loopback-only (ADR 0009). Do not add model runtimes here: inference is
+# host-native on macOS.
+name: studio-core-services
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${STUDIO_PG_PASSWORD:?set by Studio from Keychain}
+      POSTGRES_DB: studio
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_POSTGRES:-15432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_REDIS:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_QDRANT:-6333}:6333"
+      - "127.0.0.1:${STUDIO_PORT_QDRANT_GRPC:-6334}:6334"
+    volumes:
+      - qdrantdata:/qdrant/storage
+
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: studio
+      MINIO_ROOT_PASSWORD: ${STUDIO_MINIO_PASSWORD:?set by Studio from Keychain}
+    ports:
+      - "127.0.0.1:${STUDIO_PORT_MINIO:-19000}:9000"
+      - "127.0.0.1:${STUDIO_PORT_MINIO_CONSOLE:-19050}:9001"
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  qdrantdata:
+  miniodata:

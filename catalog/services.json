@@ -1,0 +1,7 @@
+{
+  "catalogVersion": 1,
+  "stacks": [
+    {"stackId": "core-services", "file": "compose/core-services.yml", "services": ["postgres", "redis", "qdrant", "minio"], "description": "Postgres+pgvector, Redis, Qdrant, MinIO — the retrieval and state backbone for Phases 3-6 labs."},
+    {"stackId": "observability", "file": "compose/observability.yml", "services": ["otel-collector", "phoenix"], "description": "OpenTelemetry Collector and Arize Phoenix for the evaluation and observability phases."}
+  ]
+}

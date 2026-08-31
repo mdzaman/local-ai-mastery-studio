@@ -1,0 +1,67 @@
+{
+  "$comment": "Model catalog for Local AI Mastery Studio. Every entry carries the fields the hardware-fit calculator needs; verdicts are computed per machine at selection time, never assumed. Weights are downloaded from their authoritative source after the license is shown — never redistributed with Studio.",
+  "catalogVersion": 1,
+  "families": [
+    {
+      "family": "Kimi",
+      "vendor": "Moonshot AI",
+      "note": "Kimi is a model family, not a desktop dependency. K2 is a 1T-parameter MoE (32B active): it does not run on consumer Macs and Studio will say so rather than pretend. The smaller VL/distill variants are the honest local option.",
+      "models": [
+        {
+          "family": "Kimi", "model": "Kimi-K2-Instruct", "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+          "license": "Modified MIT", "parametersB": 1000, "activeParametersB": 32,
+          "quantization": "Q4_K_M (GGUF)", "bitsPerWeight": 4.5, "downloadBytes": 621000000000,
+          "contextLength": 131072, "compatibleRuntimes": ["llama.cpp (multi-node)", "vllm (cluster)"],
+          "verifiedMacProfile": null,
+          "expectation": "does_not_fit_consumer_hardware",
+          "smokeTestPrompt": "Reply with exactly: STUDIO OK"
+        },
+        {
+          "family": "Kimi", "model": "Kimi-VL-A3B-Instruct", "source": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+          "license": "MIT", "parametersB": 16, "activeParametersB": 3,
+          "quantization": "Q4_K_M (GGUF)", "bitsPerWeight": 4.5, "downloadBytes": 10500000000,
+          "contextLength": 131072, "compatibleRuntimes": ["llama.cpp", "mlx-lm", "lmstudio"],
+          "verifiedMacProfile": "apple_silicon_16gb_plus",
+          "smokeTestPrompt": "Reply with exactly: STUDIO OK"
+        }
+      ]
+    },
+    {
+      "family": "Qwen",
+      "vendor": "Alibaba",
+      "models": [
+        {
+          "family": "Qwen", "model": "qwen2.5:0.5b", "source": "https://ollama.com/library/qwen2.5",
+          "license": "Apache-2.0", "parametersB": 0.5, "activeParametersB": null,
+          "quantization": "Q4_K_M", "bitsPerWeight": 4.5, "downloadBytes": 398000000,
+          "contextLength": 32768, "compatibleRuntimes": ["ollama"],
+          "verifiedMacProfile": "any_apple_silicon",
+          "role": "smoke_test",
+          "smokeTestPrompt": "Reply with exactly: STUDIO OK"
+        },
+        {
+          "family": "Qwen", "model": "qwen2.5:7b", "source": "https://ollama.com/library/qwen2.5",
+          "license": "Apache-2.0", "parametersB": 7.6, "activeParametersB": null,
+          "quantization": "Q4_K_M", "bitsPerWeight": 4.5, "downloadBytes": 4700000000,
+          "contextLength": 131072, "compatibleRuntimes": ["ollama", "lmstudio", "llama.cpp", "mlx-lm"],
+          "verifiedMacProfile": "apple_silicon_16gb_plus",
+          "smokeTestPrompt": "Reply with exactly: STUDIO OK"
+        }
+      ]
+    },
+    {
+      "family": "Llama",
+      "vendor": "Meta",
+      "models": [
+        {
+          "family": "Llama", "model": "llama3.1:8b", "source": "https://ollama.com/library/llama3.1",
+          "license": "Llama 3.1 Community License", "parametersB": 8, "activeParametersB": null,
+          "quantization": "Q4_K_M", "bitsPerWeight": 4.5, "downloadBytes": 4900000000,
+          "contextLength": 131072, "compatibleRuntimes": ["ollama", "lmstudio", "llama.cpp", "mlx-lm"],
+          "verifiedMacProfile": "apple_silicon_16gb_plus",
+          "smokeTestPrompt": "Reply with exactly: STUDIO OK"
+        }
+      ]
+    }
+  ]
+}
