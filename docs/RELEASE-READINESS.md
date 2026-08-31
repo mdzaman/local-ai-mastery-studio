@@ -14,7 +14,11 @@ exercised on real hardware in this tree, not asserted.
 | LM Studio detect/guide/verify | ✅ verified to its honest state | app absent on test Mac → reported `installed_but_stopped` with lms CLI found; generation check requires a loaded model |
 | Model catalog hardware-fit checks | ✅ verified | fit API blocks Kimi-K2 on 24 GB with arithmetic shown |
 | Kimi workflow never claims false compatibility | ✅ verified | catalog marks K2 `does_not_fit_consumer_hardware`; fit verdicts computed per machine |
-| Labs run/stop/resume/reset/clean | ✅ core verified | 12-phase lifecycle live E2E; illegal transitions 409; reset/cleanup ops defined in recipes, reset UI pending |
+| Labs run/stop/resume/reset/clean | ✅ verified | 12-phase lifecycle live E2E twice (genai d001 scaled, arch d003 FULL fidelity incl. real tool-calling); illegal transitions 409 |
+| Service catalog manage/verify | ✅ verified | core-services up via API: Keychain-generated secrets → psql auth on Postgres16+pgvector; logs; teardown |
+| Workspace terminal | ✅ verified | ADR 0011 PTY: user's own shell, venv on PATH, live WS roundtrip |
+| JupyterLab per workspace | ✅ verified | token-authed on broker port; 403 unauthed; lifecycle tracked |
+| Model pulls gated by license + fit + smoke test | ✅ verified | 428 without license; Kimi-K2 blocked; installed only after real generation |
 | Progress and notes survive restart and upgrade | ✅ verified | SQLite WAL + migration backups + downgrade guard (tested) |
 | Original browser progress imports | ✅ verified | localStorage doc → 3 records live |
 | Offline mode after caching | ✅ by construction | all assets local; only model downloads and external readings need network |
@@ -32,8 +36,11 @@ exercised on real hardware in this tree, not asserted.
   slice (GenAI Day 1). The remaining days run through the same five handlers
   with learner-authored code — which is what the curriculum intends ("build it
   yourself") — but Studio does not pretend to auto-complete them.
-- **Monaco/xterm/Jupyter panes**: workspace editing goes through the file API
-  and the browser UI; embedded editor/terminal/notebook panes are post-V1
-  (see ROADMAP).
+- **Editor/terminal panes**: shipped via CodeMirror + xterm.js in the Day
+  Workspace (Monaco swapped for CodeMirror: same job, 10x lighter, no CDN).
 - **Repair actions**: Verify identifies the failing layer with commands shown;
   automated Repair flows beyond restart guidance are post-V1.
+- **Full-fidelity curated scripts**: shipped for the two vertical-slice days;
+  remaining days scaffold honest failing templates by design (the curriculum's
+  point is that the learner writes them). The template mechanism
+  (labs/templates/) is how curated days accrete.

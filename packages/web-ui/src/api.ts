@@ -332,13 +332,285 @@ export interface FitReport {
 
 // ---------------------------------------------------------------- labs
 
+export type LabFidelity = "full" | "scaled" | "simulation";
+
+export interface LabRequires {
+  components: string[];
+  models: string[];
+  services: string[];
+  network: string;
+}
+
+/** entry in GET /api/labs → recipes[] (security is a plain string here) */
 export interface LabIndexEntry {
   labId: string;
   trackId: string;
   day: number;
+  phase: number;
   title: string;
-  fidelityModes: string[];
-  security: string | null;
+  isCapstone: boolean;
+  fidelityModes: LabFidelity[];
+  security: string;
+  requires: LabRequires;
+}
+
+export interface LabsIndex {
+  generated: string;
+  recipes: LabIndexEntry[];
+}
+
+export type LabHandler =
+  | "author_artifact"
+  | "workspace_exec"
+  | "acknowledge_reading"
+  | "collect_external_evidence"
+  | "guided_verify";
+
+export interface LabAction {
+  actionId: string;
+  handler: LabHandler;
+  mutates: boolean;
+  requiresConfirmation: boolean;
+  args: {
+    stepId?: string;
+    instruction?: string;
+    scriptPath?: string;
+    artifactPath?: string;
+    resources?: unknown;
+    timeoutSecs?: number;
+  };
+}
+
+export interface LabSourceStep {
+  stepId: string;
+  index: number;
+  text: string;
+  actionType: StepActionType;
+  implements: string[];
+}
+
+export interface LabValidator {
+  validatorId: string;
+  kind: string;
+  spec: {
+    actionId?: string;
+    stepId?: string;
+    artifactPath?: string;
+    buildId?: string;
+    description?: string;
+  };
+}
+
+/** GET /api/labs/{track}/{n} (security is an object here, unlike the index) */
+export interface LabRecipe {
+  schemaVersion: number;
+  labId: string;
+  trackId: string;
+  day: number;
+  phase: number;
+  title: string;
+  fidelityModes: LabFidelity[];
+  sourceSteps: LabSourceStep[];
+  actions: LabAction[];
+  validation: LabValidator[];
+  requires: LabRequires;
+  security: { classification: string; notes: string | null };
+  evidence: string[];
+  platforms: string[];
+  integrity: string;
+  sourceHash: string;
+}
+
+export interface WorkspaceInfo {
+  exists: boolean;
+  venv: boolean;
+  path: string;
+  files: string[];
+}
+
+export type LabPhase =
+  | "preflight"
+  | "explain"
+  | "preview"
+  | "prepare"
+  | "run"
+  | "observe"
+  | "validate"
+  | "capture_evidence"
+  | "reflect"
+  | "complete"
+  | "clean_up"
+  | "reset_or_rerun";
+
+export const LAB_PHASES: LabPhase[] = [
+  "preflight",
+  "explain",
+  "preview",
+  "prepare",
+  "run",
+  "observe",
+  "validate",
+  "capture_evidence",
+  "reflect",
+  "complete",
+  "clean_up",
+  "reset_or_rerun",
+];
+
+export interface LabRun {
+  runId: string;
+  labId: string;
+  fidelity: LabFidelity;
+  phase: LabPhase;
+  stepsAccounted: string[];
+  validatorsPassed: string[];
+  evidenceIds: string[];
+  userAcknowledged: boolean;
+}
+
+export interface ActionResult {
+  ok: boolean;
+  evidenceId: string;
+  run: LabRun;
+}
+
+// ---------------------------------------------------------------- stacks / jupyter
+
+export interface StackServiceStatus {
+  service: string | null;
+  state: string | null;
+  health: string | null;
+  ports: unknown;
+}
+
+export interface StackStatus {
+  state: "up" | "down" | "docker_unavailable" | "error";
+  services?: StackServiceStatus[];
+  detail?: string;
+}
+
+export interface Stack {
+  stackId: string;
+  description: string;
+  services: string[];
+  status: StackStatus;
+}
+
+export interface JupyterInstance {
+  workspace: string;
+  port: number;
+  url: string;
+}
+
+export interface JupyterStart {
+  ok: boolean;
+  url: string;
+  port: number;
+  note?: string;
+  alreadyRunning?: boolean;
+}
+
+// ---------------------------------------------------------------- catalog
+
+export interface CatalogEntry {
+  family: string;
+  model: string;
+  source: string;
+  license: string;
+  parametersB: number;
+  activeParametersB?: number | null;
+  quantization: string;
+  bitsPerWeight: number;
+  downloadBytes: number;
+  contextLength: number;
+  compatibleRuntimes: string[];
+  expectation?: string | null;
+  smokeTestPrompt?: string;
+  verifiedMacProfile?: string | null;
+}
+
+export interface CatalogModel {
+  entry: CatalogEntry;
+  fit: FitReport;
+  installed: boolean;
+}
+
+export interface CatalogFamily {
+  family: string;
+  vendor: string;
+  note?: string | null;
+  models: CatalogModel[];
+}
+
+export interface Catalog {
+  families: CatalogFamily[];
+  machine: {
+    chip: string;
+    totalMemoryBytes: number;
+    availableDiskBytes: number;
+  };
+}
+
+export interface PullResult {
+  ok: boolean;
+  model: string;
+  downloadMs: number;
+  smokeTest: { reply: string; latencyMs: number };
+  fit: FitReport;
+}
+
+// ---------------------------------------------------------------- observability / security / ask
+
+/** snake_case */
+export interface AuditEntry {
+  actor: string;
+  action: string;
+  payload: unknown;
+  occurred_at: string;
+}
+
+export interface SecurityPosture {
+  commandBoundary: {
+    arbitraryShellFromApi: boolean;
+    typedCommands: boolean;
+    terminalPolicy: string;
+    binaryAllowlist: string[];
+  };
+  network: {
+    daemonBinding: string;
+    composeBindings: string;
+    lanExposure: string;
+  };
+  secrets: { store: string; inState: boolean; inLogs: boolean };
+  recipes: { integrity: string; sourceDrift: string };
+  managedStacks: string[];
+  portLeases: Array<{ service: string; port: number }>;
+}
+
+export interface AskProposal {
+  action: "verify_component" | "open_screen" | string;
+  label?: string;
+  componentId?: string;
+  screen?: string;
+  commandPreview?: string;
+}
+
+export interface AskGrounding {
+  kind?: string;
+  [key: string]: unknown;
+}
+
+export interface AskResponse {
+  answer: string;
+  grounding: AskGrounding[];
+  proposals: AskProposal[];
+  narration: string | null;
+  narration_model: string | null;
+}
+
+export interface BrowserImportResult {
+  imported: number;
+  tracks: Array<{ trackId: string; records: number }>;
 }
 
 // ---------------------------------------------------------------- endpoints
