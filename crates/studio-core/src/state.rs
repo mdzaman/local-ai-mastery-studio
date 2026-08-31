@@ -806,3 +806,49 @@ mod upgrade_tests {
         assert!(e.to_string().contains("newer version"), "got: {e}");
     }
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AuditRecord {
+    pub actor: String,
+    pub action: String,
+    pub payload: serde_json::Value,
+    pub occurred_at: String,
+}
+
+impl StateStore {
+    pub fn audit_recent(&self, limit: u32) -> anyhow::Result<Vec<AuditRecord>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT actor, action, payload_json, occurred_at FROM audit_log ORDER BY id DESC LIMIT ?1",
+        )?;
+        let rows = stmt.query_map(params![limit], |row| {
+            let payload: String = row.get(2)?;
+            Ok(AuditRecord {
+                actor: row.get(0)?,
+                action: row.get(1)?,
+                payload: serde_json::from_str(&payload).unwrap_or(serde_json::Value::Null),
+                occurred_at: row.get(3)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<_, _>>()?)
+    }
+
+    pub fn evidence_all(&self, limit: u32) -> anyhow::Result<Vec<EvidenceRecord>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT evidence_id, day_id, step_id, kind, payload_json, created_at FROM evidence ORDER BY created_at DESC LIMIT ?1",
+        )?;
+        let rows = stmt.query_map(params![limit], |row| {
+            let payload: String = row.get(4)?;
+            Ok(EvidenceRecord {
+                evidence_id: row.get(0)?,
+                day_id: row.get(1)?,
+                step_id: row.get(2)?,
+                kind: row.get(3)?,
+                payload: serde_json::from_str(&payload).unwrap_or(serde_json::Value::Null),
+                created_at: row.get(5)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<_, _>>()?)
+    }
+}

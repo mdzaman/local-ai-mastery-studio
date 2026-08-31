@@ -27,7 +27,12 @@ function rustFiles(dir) {
 const ALLOWED_COMMAND_NEW = new Set([
   'crates/studio-platform/src/process.rs', // the one process primitive
   'apps/desktop/src-tauri/src/main.rs',    // daemon supervision only
+  'apps/daemon/src/tools_api.rs',          // JupyterLab supervision (constant argv, allowlisted uv binary)
 ]);
+
+// ADR 0011: the terminal module may use the PTY API, but must only ever spawn
+// the user's own login shell and must not accept a program from the client.
+const TERMINAL_FILE = 'apps/daemon/src/terminal.rs';
 
 test('Command::new appears only in the process primitive and the shell supervisor', () => {
   const violations = [];
@@ -41,9 +46,28 @@ test('Command::new appears only in the process primitive and the shell superviso
   assert.deepEqual(violations, [], `process creation outside the allowlisted seam:\n${violations.join('\n')}`);
 });
 
+test('terminal module spawns only the user login shell (ADR 0011)', () => {
+  const src = fs.readFileSync(path.join(REPO, TERMINAL_FILE), 'utf8');
+  assert.ok(src.includes('std::env::var("SHELL")'), 'must resolve the user\'s own shell');
+  assert.ok(src.includes('CommandBuilder::new(&shell)'), 'must spawn exactly that shell');
+  // The WS protocol must not let the client name a program or command.
+  for (const bad of ['"program"', '"command"', 'v["cmd"]', 'CommandBuilder::new(&msg', 'CommandBuilder::new(&data']) {
+    assert.ok(!src.includes(bad), `terminal protocol must not carry ${bad}`);
+  }
+});
+
+test('jupyter supervision uses only the allowlisted uv binary with constant argv', () => {
+  const src = fs.readFileSync(path.join(REPO, 'apps/daemon/src/tools_api.rs'), 'utf8');
+  assert.ok(src.includes('binary_allowlist("uv")'), 'jupyter must resolve uv through the allowlist');
+  assert.ok(src.includes('"run", "--with", "jupyterlab", "jupyter-lab"'), 'argv must be the jupyter constant');
+});
+
 test('no shell interpolation anywhere in Rust sources', () => {
   const violations = [];
   for (const f of [...rustFiles(path.join(REPO, 'crates')), ...rustFiles(path.join(REPO, 'apps'))]) {
+    // The terminal module's /bin/zsh fallback is the ADR 0011 exception,
+    // asserted by its own dedicated test above.
+    if (path.relative(REPO, f) === TERMINAL_FILE) continue;
     const src = fs.readFileSync(f, 'utf8');
     for (const pat of ['"sh"', '"/bin/sh"', '"bash"', '"/bin/bash"', '"zsh"', '"-c"']) {
       // "-c" alone is fine as e.g. a python arg; flag only shell binaries + -c pairs.

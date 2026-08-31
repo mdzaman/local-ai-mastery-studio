@@ -145,6 +145,7 @@ pub async fn prepare_workspace(AxPath((track, day)): AxPath<(String, u8)>) -> im
             };
             let ctx = CommandContext {
                 workspaces_root: workspaces_root(),
+                resources_root: repo_relative(""),
                 dry_run: false,
             };
             let out = cmd.execute(&ctx).map_err(|e| e.to_string())?;
@@ -492,6 +493,7 @@ pub async fn execute_action(
                 };
                 let ctx = CommandContext {
                     workspaces_root: workspaces_root(),
+                    resources_root: repo_relative(""),
                     dry_run: false,
                 };
                 cmd.execute(&ctx)

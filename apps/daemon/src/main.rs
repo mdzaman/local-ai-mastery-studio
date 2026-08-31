@@ -18,11 +18,16 @@ use tower_http::services::ServeDir;
 
 mod ask;
 mod labs_api;
+mod models_api;
+mod services_api;
+mod terminal;
+mod tools_api;
 
 pub struct App {
     pub store: StateStore,
     pub manifest: Manifest,
     pub labs: labs_api::LabState,
+    pub jupyter: tools_api::JupyterState,
     pub started_at: chrono::DateTime<chrono::Utc>,
 }
 
@@ -62,6 +67,7 @@ async fn main() -> anyhow::Result<()> {
         store,
         manifest,
         labs: labs_api::LabState::new(),
+        jupyter: tools_api::JupyterState::new(),
         started_at: chrono::Utc::now(),
     });
 
@@ -112,6 +118,32 @@ async fn main() -> anyhow::Result<()> {
             "/api/runs/:run_id/build-artifact",
             post(labs_api::submit_build),
         )
+        .route("/api/stacks", get(services_api::list_stacks))
+        .route("/api/stacks/:stack_id/up", post(services_api::stack_up))
+        .route("/api/stacks/:stack_id/down", post(services_api::stack_down))
+        .route("/api/stacks/:stack_id/logs", get(services_api::stack_logs))
+        .route("/api/models/catalog", get(models_api::list_catalog))
+        .route("/api/models/pull", post(models_api::pull_model))
+        .route(
+            "/api/models/ollama/:model",
+            axum::routing::delete(models_api::delete_model),
+        )
+        .route(
+            "/api/labs/:track_id/:dnum/terminal",
+            get(terminal::terminal_ws),
+        )
+        .route(
+            "/api/labs/:track_id/:dnum/jupyter/start",
+            post(tools_api::jupyter_start),
+        )
+        .route(
+            "/api/labs/:track_id/:dnum/jupyter/stop",
+            post(tools_api::jupyter_stop),
+        )
+        .route("/api/jupyter", get(tools_api::jupyter_status))
+        .route("/api/audit", get(tools_api::audit_log))
+        .route("/api/evidence", get(tools_api::all_evidence))
+        .route("/api/security/posture", get(tools_api::security_posture))
         .fallback_service(ServeDir::new(ui_dir).append_index_html_on_directories(true))
         .with_state(app);
 

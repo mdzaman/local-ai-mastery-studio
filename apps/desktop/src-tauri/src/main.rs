@@ -72,7 +72,7 @@ fn main() {
     tauri::Builder::default()
         .manage(DaemonHandle(Mutex::new(Some(child))))
         .setup(move |app| {
-            WebviewWindowBuilder::new(
+            let window = WebviewWindowBuilder::new(
                 app,
                 "main",
                 WebviewUrl::External(url.parse().expect("daemon url")),
@@ -80,7 +80,14 @@ fn main() {
             .title("Local AI Mastery Studio")
             .inner_size(1440.0, 920.0)
             .min_inner_size(1024.0, 700.0)
+            .visible(true)
+            .focused(true)
+            .center()
             .build()?;
+            // Belt and braces: some launch paths (LaunchServices, spaces) can
+            // leave a new window unfocused or off the active display.
+            window.show()?;
+            window.set_focus()?;
             Ok(())
         })
         .on_window_event(|window, event| {

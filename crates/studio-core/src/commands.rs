@@ -108,6 +108,42 @@ pub enum StudioCommand {
         args: Vec<String>,
         timeout_secs: u64,
     },
+    /// Compose stack lifecycle. `stack_id` resolves through the stack
+    /// allowlist to a repo-managed compose file; env carries broker-resolved
+    /// ports and Keychain-sourced secrets.
+    ComposeUp {
+        stack_id: String,
+        env: Vec<(String, String)>,
+    },
+    ComposeDown {
+        stack_id: String,
+        env: Vec<(String, String)>,
+        remove_volumes: bool,
+    },
+    ComposePs {
+        stack_id: String,
+        env: Vec<(String, String)>,
+    },
+    ComposeLogs {
+        stack_id: String,
+        env: Vec<(String, String)>,
+        service: String,
+        tail: u32,
+    },
+}
+
+/// Compose stacks Studio may manage. Anything else is refused.
+pub const STACK_ALLOWLIST: &[(&str, &str)] = &[
+    ("core-services", "compose/core-services.yml"),
+    ("observability", "compose/observability.yml"),
+];
+
+fn stack_file(stack_id: &str) -> Result<&'static str, CommandError> {
+    STACK_ALLOWLIST
+        .iter()
+        .find(|(id, _)| *id == stack_id)
+        .map(|(_, f)| *f)
+        .ok_or_else(|| CommandError::StackNotAllowed(stack_id.to_string()))
 }
 
 /// Official installer URLs surfaced by OpenOfficialUrl. Only these may be
@@ -134,6 +170,8 @@ pub enum CommandError {
     PathEscapes(String),
     #[error("only https git URLs are allowed, got {0:?}")]
     GitUrlNotHttps(String),
+    #[error("compose stack {0:?} is not in the stack allowlist")]
+    StackNotAllowed(String),
     #[error(transparent)]
     Platform(#[from] studio_platform::PlatformError),
     #[error(transparent)]
@@ -150,6 +188,8 @@ fn safe_join(root: &std::path::Path, rel: &str) -> Result<std::path::PathBuf, Co
 
 pub struct CommandContext {
     pub workspaces_root: std::path::PathBuf,
+    /// Repository / bundled-resources root where compose files live.
+    pub resources_root: std::path::PathBuf,
     /// When true, render the preview and return without executing.
     pub dry_run: bool,
 }
@@ -241,6 +281,72 @@ impl StudioCommand {
                 s.timeout_secs = (*timeout_secs).clamp(1, 3600);
                 s
             }
+            Self::ComposeUp { stack_id, env } => {
+                let file = ctx.resources_root.join(stack_file(stack_id)?);
+                let mut s = CommandSpec::new(need("docker")?, &["compose", "-f"]);
+                s.args.push(file.to_string_lossy().into_owned());
+                for a in ["up", "-d", "--wait"] {
+                    s.args.push(a.into());
+                }
+                s.env = env.clone();
+                s.timeout_secs = 600;
+                s
+            }
+            Self::ComposeDown {
+                stack_id,
+                env,
+                remove_volumes,
+            } => {
+                let file = ctx.resources_root.join(stack_file(stack_id)?);
+                let mut s = CommandSpec::new(need("docker")?, &["compose", "-f"]);
+                s.args.push(file.to_string_lossy().into_owned());
+                s.args.push("down".into());
+                if *remove_volumes {
+                    s.args.push("-v".into());
+                }
+                s.env = env.clone();
+                s.timeout_secs = 300;
+                s
+            }
+            Self::ComposePs { stack_id, env } => {
+                let file = ctx.resources_root.join(stack_file(stack_id)?);
+                let mut s = CommandSpec::new(need("docker")?, &["compose", "-f"]);
+                s.args.push(file.to_string_lossy().into_owned());
+                for a in ["ps", "--format", "json"] {
+                    s.args.push(a.into());
+                }
+                s.env = env.clone();
+                s.timeout_secs = 60;
+                s
+            }
+            Self::ComposeLogs {
+                stack_id,
+                env,
+                service,
+                tail,
+            } => {
+                let file = ctx.resources_root.join(stack_file(stack_id)?);
+                // Compose validates service names against the file; still
+                // refuse anything shell-ish outright.
+                if !service
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+                {
+                    return Err(CommandError::StackNotAllowed(format!(
+                        "bad service name {service:?}"
+                    )));
+                }
+                let mut s = CommandSpec::new(need("docker")?, &["compose", "-f"]);
+                s.args.push(file.to_string_lossy().into_owned());
+                for a in ["logs", "--no-color", "--tail"] {
+                    s.args.push(a.into());
+                }
+                s.args.push((*tail).min(2000).to_string());
+                s.args.push(service.clone());
+                s.env = env.clone();
+                s.timeout_secs = 60;
+                s
+            }
         })
     }
 
@@ -268,6 +374,7 @@ mod tests {
     fn ctx() -> CommandContext {
         CommandContext {
             workspaces_root: std::path::PathBuf::from("/tmp/studio-test-ws"),
+            resources_root: std::path::PathBuf::from("/tmp/studio-test-res"),
             dry_run: true,
         }
     }
