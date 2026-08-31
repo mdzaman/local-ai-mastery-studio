@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d014",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 14,
+  "phase": 1,
+  "title": "Unit economics: tokens, latency and cost per task",
+  "sourceHash": "5edddaec487e64547d30fd1d6a7a7c7153d7e7c1f0c4febfb9a9f945e25b24f5",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d014/s1",
+      "index": 1,
+      "text": "Add token accounting to every model call in your runtime, split into input, output and (if available) cached tokens.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d014/s2",
+      "index": 2,
+      "text": "Run the golden set and compute cost per completed task, p50 and p95 latency.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d014/s3",
+      "index": 3,
+      "text": "Chart tokens per turn across a five-turn run and identify what grows — usually the re-sent history.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d014/s4",
+      "index": 4,
+      "text": "Implement a budget ceiling that stops the loop and returns a partial result with a clear reason.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d014/s5",
+      "index": 5,
+      "text": "Estimate the monthly cost at 1,000 and 100,000 tasks; write both numbers in DECISIONS.md.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d014/s1",
+        "instruction": "Add token accounting to every model call in your runtime, split into input, output and (if available) cached tokens.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d014/s2",
+        "instruction": "Run the golden set and compute cost per completed task, p50 and p95 latency.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d014/s3",
+        "instruction": "Chart tokens per turn across a five-turn run and identify what grows — usually the re-sent history.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d014/s4",
+        "instruction": "Implement a budget ceiling that stops the loop and returns a partial result with a clear reason.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d014/s5",
+        "instruction": "Estimate the monthly cost at 1,000 and 100,000 tasks; write both numbers in DECISIONS.md.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d014/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d014/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d014/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d014/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d014/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d014/build",
+        "description": "Cost and latency instrumentation in your runtime plus a one-page economics note: cost per completed task, p50/p95 latency, the growth curve of tokens per turn, and projected monthly cost at two volumes.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "969a52582a96a20a58f4c0f5ba380f87aefc15709de770282425c407b2366bb3"
+}

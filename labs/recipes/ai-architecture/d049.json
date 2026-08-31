@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d049",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 49,
+  "phase": 4,
+  "title": "MCP authorization and enterprise hardening",
+  "sourceHash": "4dcdd5e719e88a501b9a072fd298b33399a8c73308c9105160f75c850249c578",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d049/s1",
+      "index": 1,
+      "text": "Add authentication to your server and validate issuer and audience on every request.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d049/s2",
+      "index": 2,
+      "text": "Define per-tool scopes and enforce them; a caller with read scope must be rejected from any write tool.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d049/s3",
+      "index": 3,
+      "text": "Give the server its own downstream credentials scoped narrowly — never the caller's broad credentials.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d049/s4",
+      "index": 4,
+      "text": "Write a confused-deputy test: a low-privilege caller must not be able to reach a high-privilege downstream action.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d049/s5",
+      "index": 5,
+      "text": "Log every protocol-boundary decision with caller identity, tool, scope check and outcome.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d049/s1",
+        "instruction": "Add authentication to your server and validate issuer and audience on every request.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d049/s2",
+        "instruction": "Define per-tool scopes and enforce them; a caller with read scope must be rejected from any write tool.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d049/s3",
+        "instruction": "Give the server its own downstream credentials scoped narrowly — never the caller's broad credentials.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d049/s4",
+        "instruction": "Write a confused-deputy test: a low-privilege caller must not be able to reach a high-privilege downstream action.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d049/s5",
+        "instruction": "Log every protocol-boundary decision with caller identity, tool, scope check and outcome.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d049/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d049/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d049/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d049/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d049/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d049/build",
+        "description": "An authenticated MCP server with issuer and audience validation, per-tool scopes, narrowly scoped downstream credentials, protocol-boundary audit logging, and a passing confused-deputy test.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "f518e0c0fb7a03e22b5ded3bc8f94eb56e17804c4a2f7e1e5c82dbeb8467be70"
+}

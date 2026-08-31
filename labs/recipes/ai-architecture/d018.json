@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d018",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 18,
+  "phase": 2,
+  "title": "Prompt engineering as an engineering process",
+  "sourceHash": "2b561291584941229cb97844d129dd6a7e837740c48b8cbb7d830f27d6e5a2b4",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d018/s1",
+      "index": 1,
+      "text": "Split your golden set into a tuning set and a holdout set you will not look at until the end.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d018/s2",
+      "index": 2,
+      "text": "Score your current prompt; save prompt text and score together under a version ID.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d018/s3",
+      "index": 3,
+      "text": "Read ten failing transcripts before changing anything and write down the pattern you see.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d018/s4",
+      "index": 4,
+      "text": "Make one targeted change, rescore, and keep it only if the tuning score rises and no regression appears.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d018/s5",
+      "index": 5,
+      "text": "Repeat twice more, then score the holdout once and compare — record the generalisation gap.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d018/s1",
+        "instruction": "Split your golden set into a tuning set and a holdout set you will not look at until the end.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d018/s2",
+        "instruction": "Score your current prompt; save prompt text and score together under a version ID.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d018/s3",
+        "instruction": "Read ten failing transcripts before changing anything and write down the pattern you see.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d018/s4",
+        "instruction": "Make one targeted change, rescore, and keep it only if the tuning score rises and no regression appears.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d018/s5",
+        "instruction": "Repeat twice more, then score the holdout once and compare — record the generalisation gap.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d018/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d018/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d018/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d018/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d018/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d018/build",
+        "description": "A prompts/ directory with at least four scored, versioned prompt iterations, the failure notes that drove each change, and a measured tuning-vs-holdout generalisation gap.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "fb9ccb66da298f001cd78f29fe1add2a950e28ca4dffc7d96c8db8a213a8606e"
+}

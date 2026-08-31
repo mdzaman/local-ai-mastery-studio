@@ -1,0 +1,202 @@
+{
+  "labId": "genai-systems-engineering/d028",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 28,
+  "phase": 2,
+  "title": "SGLang, prefix caching and structured output at throughput",
+  "sourceHash": "c2a14c0ee4e775512ef9286241e78bdb180b669536534422220330f628942558",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d028/s1",
+      "index": 1,
+      "text": "Serve the same model with SGLang and replay your load test from yesterday.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d028/s2",
+      "index": 2,
+      "text": "Construct a workload with 80% shared prefix and compare SGLang vs vLLM throughput.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d028/s3",
+      "index": 3,
+      "text": "Enable JSON-schema-constrained output at the server; measure parse rate and throughput cost.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d028/s4",
+      "index": 4,
+      "text": "Write down your real traffic's prefix overlap - estimate it from logged prompts.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d028/s5",
+      "index": 5,
+      "text": "Produce a one-page engine recommendation with your numbers, not general advice.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d028/s1",
+        "instruction": "Serve the same model with SGLang and replay your load test from yesterday."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d028/s2",
+        "instruction": "Construct a workload with 80% shared prefix and compare SGLang vs vLLM throughput.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d028/s3",
+        "instruction": "Enable JSON-schema-constrained output at the server; measure parse rate and throughput cost."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d028/s4",
+        "instruction": "Write down your real traffic's prefix overlap - estimate it from logged prompts.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d028/s5",
+        "instruction": "Produce a one-page engine recommendation with your numbers, not general advice.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d028/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d028/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d028/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d028/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d028/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d028/build",
+        "description": "A serving-engine decision memo: measured throughput for both engines on a high-prefix-overlap workload, parse rates under constrained decoding, and a justified choice.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "post_state_probe",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "b38c7d23d19f14f82d4372d71a78e9f3f7372760207270f4b7646d5eebb05b33"
+}

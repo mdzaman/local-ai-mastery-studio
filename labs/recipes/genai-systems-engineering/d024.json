@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d024",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 24,
+  "phase": 2,
+  "title": "Context engineering: the token budget as architecture",
+  "sourceHash": "af6b4a311fecf96532104dc9f3b75361927f56270247d6ffc8d973f63e401bd9",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d024/s1",
+      "index": 1,
+      "text": "Take one existing prompt and produce a budget table: component, tokens, percentage of window.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d024/s2",
+      "index": 2,
+      "text": "Cut the largest non-essential component by half and re-run your frozen test set.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d024/s3",
+      "index": 3,
+      "text": "Convert one pre-loaded document into a just-in-time fetch by ID; measure token savings.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d024/s4",
+      "index": 4,
+      "text": "Reduce an over-broad tool list to the 3 tools the task needs; measure any quality change.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d024/s5",
+      "index": 5,
+      "text": "Write your team's context budget policy: default allocations and when to break them.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d024/s1",
+        "instruction": "Take one existing prompt and produce a budget table: component, tokens, percentage of window.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d024/s2",
+        "instruction": "Cut the largest non-essential component by half and re-run your frozen test set.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d024/s3",
+        "instruction": "Convert one pre-loaded document into a just-in-time fetch by ID; measure token savings.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d024/s4",
+        "instruction": "Reduce an over-broad tool list to the 3 tools the task needs; measure any quality change.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d024/s5",
+        "instruction": "Write your team's context budget policy: default allocations and when to break them.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d024/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d024/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d024/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d024/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d024/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d024/build",
+        "description": "A context budget table for one real system, before and after optimisation, with measured token savings and the effect on your frozen test-set score.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "47200dbf1ffda621e92876839310f6de2b86f3b0212949d94068514ecb5d4eed"
+}

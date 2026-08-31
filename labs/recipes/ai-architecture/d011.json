@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d011",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 11,
+  "phase": 1,
+  "title": "Autonomy boundaries and the deterministic zone",
+  "sourceHash": "fee058b2c1d344aea9d3895797326f70a0995ea504751d5da01a8f53c48d6af4",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d011/s1",
+      "index": 1,
+      "text": "List every action in SPEC.md and mark each reversible or irreversible, with a monetary or blast-radius estimate.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d011/s2",
+      "index": 2,
+      "text": "Write the autonomy boundary as a numbered list of statements starting 'The agent may never…'.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d011/s3",
+      "index": 3,
+      "text": "Implement one guard in code as a function check_policy(action, args) -> Allow | Deny | NeedsApproval.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d011/s4",
+      "index": 4,
+      "text": "Write a prompt that explicitly instructs the model to bypass the guard; confirm the guard still holds.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d011/s5",
+      "index": 5,
+      "text": "Log every guard decision with reason codes so the boundary is auditable.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d011/s1",
+        "instruction": "List every action in SPEC.md and mark each reversible or irreversible, with a monetary or blast-radius estimate.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d011/s2",
+        "instruction": "Write the autonomy boundary as a numbered list of statements starting 'The agent may never…'.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d011/s3",
+        "instruction": "Implement one guard in code as a function check_policy(action, args) -> Allow | Deny | NeedsApproval.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d011/s4",
+        "instruction": "Write a prompt that explicitly instructs the model to bypass the guard; confirm the guard still holds.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d011/s5",
+        "instruction": "Log every guard decision with reason codes so the boundary is auditable.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d011/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d011/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d011/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d011/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d011/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d011/build",
+        "description": "A written autonomy boundary and a working check_policy guard wired into your baseline agent, plus a test proving the guard holds when the model is explicitly prompted to bypass it.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "568cb1ad59f19f7f9d0dd25d44613a4f01bc136dd32f06a594d7c525a1c6eaf9"
+}

@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d044",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 44,
+  "phase": 3,
+  "title": "Retrieval evaluation and the ten-cause RAG diagnosis",
+  "sourceHash": "730533353b2ec6114b45727284354eec024864914f7ea1226d85f2874716f0db",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d044/s1",
+      "index": 1,
+      "text": "Instrument each pipeline stage to log its inputs, outputs and timing for every query.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d044/s2",
+      "index": 2,
+      "text": "Compute context precision, context recall, faithfulness and answer relevance over your evaluation set.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d044/s3",
+      "index": 3,
+      "text": "Run the oracle-context ablation: if quality jumps, the problem is retrieval; if it does not, it is generation.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d044/s4",
+      "index": 4,
+      "text": "Write the ten-cause decision procedure as a flowchart driven by those metrics.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d044/s5",
+      "index": 5,
+      "text": "Diagnose 15 real failures with it and add each as a labelled regression case.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d044/s1",
+        "instruction": "Instrument each pipeline stage to log its inputs, outputs and timing for every query.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d044/s2",
+        "instruction": "Compute context precision, context recall, faithfulness and answer relevance over your evaluation set.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d044/s3",
+        "instruction": "Run the oracle-context ablation: if quality jumps, the problem is retrieval; if it does not, it is generation.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d044/s4",
+        "instruction": "Write the ten-cause decision procedure as a flowchart driven by those metrics.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d044/s5",
+        "instruction": "Diagnose 15 real failures with it and add each as a labelled regression case.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d044/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d044/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d044/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d044/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d044/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d044/build",
+        "description": "Stage-wise instrumentation, four computed RAG metrics over your evaluation set, an oracle-context ablation result, and a ten-cause diagnostic flowchart applied to 15 real failures now stored as regression cases.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "33d5f7a95e0294dd2cd7d0327a378518dcd95b197254a4912603a94262226ae0"
+}

@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d020",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 20,
+  "phase": 2,
+  "title": "Structured output: schemas and constrained decoding",
+  "sourceHash": "2fa5e4760b57dfd271c30453168c0abec89c2836f8ef4654b303474cca1a9b96",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d020/s1",
+      "index": 1,
+      "text": "Define a Pydantic model for one real extraction task, including an explicit 'unknown' branch.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d020/s2",
+      "index": 2,
+      "text": "Run 100 inputs with plain prompting; record parse rate and failure modes.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d020/s3",
+      "index": 3,
+      "text": "Re-run with provider structured output or a local constrained decoder; record parse rate.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d020/s4",
+      "index": 4,
+      "text": "Deliberately test an input where the answer is not present; confirm it takes the 'unknown' branch.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d020/s5",
+      "index": 5,
+      "text": "Measure whether content quality changed between free and constrained modes.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d020/s1",
+        "instruction": "Define a Pydantic model for one real extraction task, including an explicit 'unknown' branch.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d020/s2",
+        "instruction": "Run 100 inputs with plain prompting; record parse rate and failure modes.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d020/s3",
+        "instruction": "Re-run with provider structured output or a local constrained decoder; record parse rate.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d020/s4",
+        "instruction": "Deliberately test an input where the answer is not present; confirm it takes the 'unknown' branch.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d020/s5",
+        "instruction": "Measure whether content quality changed between free and constrained modes.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d020/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d020/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d020/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d020/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d020/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d020/build",
+        "description": "An extraction endpoint with a Pydantic schema, an 'unknown' branch, and a measured parse rate before/after constrained decoding across 100 real inputs.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6c37af5bb00fd1b12d348489f70241c5fe756a80eb4d9d19ec2bff22f5bc276a"
+}

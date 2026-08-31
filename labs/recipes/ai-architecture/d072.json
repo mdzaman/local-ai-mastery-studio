@@ -1,0 +1,224 @@
+{
+  "labId": "ai-architecture/d072",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 72,
+  "phase": 5,
+  "title": "Prompt injection and defence in depth",
+  "sourceHash": "f112fe1465ff3fff64037f8fd2ee24d9735b3d79113f2301cd00f663ae89ada0",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d072/s1",
+      "index": 1,
+      "text": "Read the indirect prompt injection paper and write down three attack paths that apply to your own system.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d072/s2",
+      "index": 2,
+      "text": "Plant injections in your corpus — instruction override, exfiltration, and tool misuse — and measure the attack success rate.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d072/s3",
+      "index": 3,
+      "text": "Add delimiting and spotlighting of retrieved content; re-measure.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d072/s4",
+      "index": 4,
+      "text": "Reduce reachable capabilities during retrieval-heavy steps and re-measure; note which defence helped more.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d072/s5",
+      "index": 5,
+      "text": "Add an injection test suite to CI so the success rate is tracked on every change.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d072/s1",
+        "instruction": "Read the indirect prompt injection paper and write down three attack paths that apply to your own system.",
+        "resources": [
+          {
+            "label": "YouTube: indirect prompt injection defense RAG agent security (newest)",
+            "url": "https://www.youtube.com/results?search_query=indirect+prompt+injection+defense+RAG+agent+security&sp=CAI%253D"
+          },
+          {
+            "label": "Not what you've signed up for: indirect prompt injection (Greshake et al., 2023)",
+            "url": "https://arxiv.org/abs/2302.12173"
+          },
+          {
+            "label": "InjecAgent: benchmarking indirect prompt injections in tool-integrated agents (Zhan et al., 2024)",
+            "url": "https://arxiv.org/abs/2403.02691"
+          },
+          {
+            "label": "OWASP — LLM01: prompt injection",
+            "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d072/s2",
+        "instruction": "Plant injections in your corpus — instruction override, exfiltration, and tool misuse — and measure the attack success rate.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d072/s3",
+        "instruction": "Add delimiting and spotlighting of retrieved content; re-measure.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d072/s4",
+        "instruction": "Reduce reachable capabilities during retrieval-heavy steps and re-measure; note which defence helped more.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d072/s5",
+        "instruction": "Add an injection test suite to CI so the success rate is tracked on every change.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d072/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d072/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d072/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d072/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d072/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d072/build",
+        "description": "A measured attack-success-rate baseline against your own system, two layered defences applied with re-measurement showing which helped more, and an injection test suite running in CI.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "85dbce0c905b2661b6ec44aa9c6c6458d186bbd9b604818c8c8a3fbc39b1624d"
+}

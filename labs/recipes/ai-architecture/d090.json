@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d090",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 90,
+  "phase": 6,
+  "title": "Teach it & keep improving",
+  "sourceHash": "7ab976bdd6c675446e1c6fa850bedffad5d47e62d283f1f17179ea335956cc38",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d090/s1",
+      "index": 1,
+      "text": "Publish a teaching artefact: a written architecture deep-dive, a talk, or a workshop on one layer you know best.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d090/s2",
+      "index": 2,
+      "text": "Publish the portfolio: five capstones with a shared README stating measured claims and honest limits.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d090/s3",
+      "index": 3,
+      "text": "Open one real pull request or issue on an open-source project in your stack — docs count.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d090/s4",
+      "index": 4,
+      "text": "Set up your currency loop: subscribe to the MCP and A2A specification changelogs, one provider's deprecations page, and one arXiv topic feed; put a monthly review in your calendar.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d090/s5",
+      "index": 5,
+      "text": "Write your next 90 days: three specific capabilities you will deepen, each with a measurable target.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d090/s1",
+        "instruction": "Publish a teaching artefact: a written architecture deep-dive, a talk, or a workshop on one layer you know best."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d090/s2",
+        "instruction": "Publish the portfolio: five capstones with a shared README stating measured claims and honest limits."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d090/s3",
+        "instruction": "Open one real pull request or issue on an open-source project in your stack — docs count."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d090/s4",
+        "instruction": "Set up your currency loop: subscribe to the MCP and A2A specification changelogs, one provider's deprecations page, and one arXiv topic feed; put a monthly review in your calendar."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d090/s5",
+        "instruction": "Write your next 90 days: three specific capabilities you will deepen, each with a measurable target.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d090/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d090/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d090/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d090/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d090/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d090/build",
+        "description": "A published teaching artefact, a portfolio README linking five measured capstones with honest limits, one merged or open contribution to a project in your stack, a configured currency loop with a monthly calendar review, and a written next-90-days plan with three measurable targets.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "ai-architecture/d090/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "user_supplied_url_or_upload",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "61b1377561e70c78e6435ff570b6033799c8079beb647c66349263bf0721672d"
+}

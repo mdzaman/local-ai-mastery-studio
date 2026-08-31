@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d027",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 27,
+  "phase": 2,
+  "title": "Model routing and graceful fallback",
+  "sourceHash": "5177ecb10a00a24cb334cd6bbb729fb61fa740e2ea24fa9cbc27259c9713e400",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d027/s1",
+      "index": 1,
+      "text": "Implement a router that classifies each request into a task signature and selects a tier.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d027/s2",
+      "index": 2,
+      "text": "Add a cascade: cheap tier first, escalate when the structured confidence field falls below your threshold.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d027/s3",
+      "index": 3,
+      "text": "Build a fallback chain triggered by 429s, timeouts and 5xx, with a degraded-mode marker on the response.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d027/s4",
+      "index": 4,
+      "text": "Measure router accuracy over the golden set and record where it routes wrongly.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d027/s5",
+      "index": 5,
+      "text": "Compute total cost with and without routing to prove or disprove the saving.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d027/s1",
+        "instruction": "Implement a router that classifies each request into a task signature and selects a tier.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d027/s2",
+        "instruction": "Add a cascade: cheap tier first, escalate when the structured confidence field falls below your threshold.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d027/s3",
+        "instruction": "Build a fallback chain triggered by 429s, timeouts and 5xx, with a degraded-mode marker on the response.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d027/s4",
+        "instruction": "Measure router accuracy over the golden set and record where it routes wrongly.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d027/s5",
+        "instruction": "Compute total cost with and without routing to prove or disprove the saving.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d027/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d027/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d027/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d027/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d027/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d027/build",
+        "description": "A working router with cascade escalation and a cross-provider fallback chain, plus measured router accuracy and a proven (or disproven) cost saving versus always using the top tier.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "5ff11067f3eb5d6a946f5fde894ec620200212791fef44981036778e6f66a20b"
+}

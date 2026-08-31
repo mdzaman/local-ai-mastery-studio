@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d047",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 47,
+  "phase": 4,
+  "title": "Build an MCP server: two read-only tools",
+  "sourceHash": "710d5a4eff57a78697f4a7c9c5d4dab5677b93c4fae146ef21210f9cc2f8e1f6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d047/s1",
+      "index": 1,
+      "text": "Implement an MCP server exposing two read-only tools over stdio using an official SDK.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d047/s2",
+      "index": 2,
+      "text": "Add accurate annotations marking both tools read-only, and correct schemas with parameter descriptions.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d047/s3",
+      "index": 3,
+      "text": "Test every tool through the inspector before connecting any agent.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d047/s4",
+      "index": 4,
+      "text": "Point your Phase 2 agent at the server and rerun the golden set; compare the score to direct function calls.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d047/s5",
+      "index": 5,
+      "text": "Measure the latency overhead the protocol adds and record it.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d047/s1",
+        "instruction": "Implement an MCP server exposing two read-only tools over stdio using an official SDK.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d047/s2",
+        "instruction": "Add accurate annotations marking both tools read-only, and correct schemas with parameter descriptions.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d047/s3",
+        "instruction": "Test every tool through the inspector before connecting any agent.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d047/s4",
+        "instruction": "Point your Phase 2 agent at the server and rerun the golden set; compare the score to direct function calls.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d047/s5",
+        "instruction": "Measure the latency overhead the protocol adds and record it.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d047/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d047/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d047/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d047/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d047/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d047/build",
+        "description": "A working MCP server with two annotated read-only tools, verified through the inspector, consumed by your Phase 2 agent, with a golden-set score comparison and a measured protocol latency overhead.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "aba0f0fb89a4ff1af032d8e85122d3d2bc4aba695cbfc3f09ed72d7418c1c364"
+}

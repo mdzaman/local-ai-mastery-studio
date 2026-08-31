@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d090",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 90,
+  "phase": 6,
+  "title": "Teach it and keep improving",
+  "sourceHash": "0c60fd70820bc7d2532d76e714e8f42beba295b6f30afdead5a77cb18e7e9274",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d090/s1",
+      "index": 1,
+      "text": "Write a technical post or talk teaching one hard thing you learned (injection defence, reranking, KV cache).",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d090/s2",
+      "index": 2,
+      "text": "Publish your six capstone repos with a portfolio index README linking them.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d090/s3",
+      "index": 3,
+      "text": "Open one pull request to an open-source project you used: a doc fix, a test, a benchmark.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d090/s4",
+      "index": 4,
+      "text": "Join one community (MCP discussions, an OWASP working group, r/Rag) and answer three questions.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d090/s5",
+      "index": 5,
+      "text": "Write your ongoing cadence: weekly paper, monthly rebuild of one component, quarterly re-red-team.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d090/s1",
+        "instruction": "Write a technical post or talk teaching one hard thing you learned (injection defence, reranking, KV cache).",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d090/s2",
+        "instruction": "Publish your six capstone repos with a portfolio index README linking them."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d090/s3",
+        "instruction": "Open one pull request to an open-source project you used: a doc fix, a test, a benchmark."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d090/s4",
+        "instruction": "Join one community (MCP discussions, an OWASP working group, r/Rag) and answer three questions."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d090/s5",
+        "instruction": "Write your ongoing cadence: weekly paper, monthly rebuild of one component, quarterly re-red-team.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d090/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d090/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d090/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d090/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d090/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d090/build",
+        "description": "A published teaching artifact, a portfolio index linking all six capstones, one merged or open pull request to a project you used, and a written weekly/monthly/quarterly practice cadence.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "genai-systems-engineering/d090/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "user_supplied_url_or_upload"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "65ee9afd7c7605e09398403f34e44310e71c21e24435e031009d13bf92e29b39"
+}

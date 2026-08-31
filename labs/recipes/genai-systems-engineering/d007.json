@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d007",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 7,
+  "phase": 1,
+  "title": "Build a tiny GPT and train it",
+  "sourceHash": "253c729a877cc30a9bf4ced14b38b97ca51589296cebf1ea16fc0650d657c0a9",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d007/s1",
+      "index": 1,
+      "text": "Clone nanoGPT and read model.py line by line against your own block implementation.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d007/s2",
+      "index": 2,
+      "text": "Train the char-level Shakespeare config to completion on CPU or a free GPU.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d007/s3",
+      "index": 3,
+      "text": "Plot train and validation loss; find and mark the epoch where they diverge.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d007/s4",
+      "index": 4,
+      "text": "Generate 200 tokens at three checkpoints (early, mid, final) and paste them side by side.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d007/s5",
+      "index": 5,
+      "text": "Swap in your own text file (your notes, docs, anything) and retrain.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d007/s1",
+        "instruction": "Clone nanoGPT and read model.py line by line against your own block implementation.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d007/s2",
+        "instruction": "Train the char-level Shakespeare config to completion on CPU or a free GPU.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d007/s3",
+        "instruction": "Plot train and validation loss; find and mark the epoch where they diverge.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d007/s4",
+        "instruction": "Generate 200 tokens at three checkpoints (early, mid, final) and paste them side by side.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d007/s5",
+        "instruction": "Swap in your own text file (your notes, docs, anything) and retrain.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d007/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d007/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d007/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d007/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d007/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d007/build",
+        "description": "A trained tiny GPT on your own corpus, committed with the loss curve, three sample generations at different checkpoints, and a README explaining what the model learned and what it obviously did not.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "80465a7a95d1f9b491e38d1504659379c75324984c2393449db75b16d76fe0c3"
+}

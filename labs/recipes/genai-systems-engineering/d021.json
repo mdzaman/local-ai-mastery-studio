@@ -1,0 +1,208 @@
+{
+  "labId": "genai-systems-engineering/d021",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 21,
+  "phase": 2,
+  "title": "Prompt experiments: treat prompts like code",
+  "sourceHash": "011d7a09591d76ebe9da9312b4fe18d5bbe5dc6f7945bf0b2a9978f99a5220d7",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d021/s1",
+      "index": 1,
+      "text": "Freeze a 50-item test set for one real task, with expected outputs or rubric.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d021/s2",
+      "index": 2,
+      "text": "Build run_experiment(prompt_version, model, params) that writes results to JSONL.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d021/s3",
+      "index": 3,
+      "text": "Run 3 prompt versions x 3 repeats; report mean and standard deviation per version.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d021/s4",
+      "index": 4,
+      "text": "Log everything into Langfuse (self-hosted or free tier) and inspect the traces.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d021/s5",
+      "index": 5,
+      "text": "Write the rule your team will follow: no prompt merges without an experiment ID.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d021/s1",
+        "instruction": "Freeze a 50-item test set for one real task, with expected outputs or rubric.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d021/s2",
+        "instruction": "Build run_experiment(prompt_version, model, params) that writes results to JSONL.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d021/s3",
+        "instruction": "Run 3 prompt versions x 3 repeats; report mean and standard deviation per version.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d021/s4",
+        "instruction": "Log everything into Langfuse (self-hosted or free tier) and inspect the traces.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d021/s5",
+        "instruction": "Write the rule your team will follow: no prompt merges without an experiment ID.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d021/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d021/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d021/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d021/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d021/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d021/build",
+        "description": "An experiments/ harness that runs a prompt version over a frozen test set, records mean and variance, and logs traces - with results for three versions committed.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [
+      "langfuse"
+    ],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "5e878124b4ba24a014a67f783767c3b556ce78580fcdb321dfa78e87904a5e42"
+}

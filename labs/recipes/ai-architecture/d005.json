@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d005",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 5,
+  "phase": 1,
+  "title": "HTTP, JSON and JSON Schema: the contract layer",
+  "sourceHash": "c2ed937b8a03a7c8890fd0ad2df6c28b2aee03b8a89813957bbc7442c60b8c04",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d005/s1",
+      "index": 1,
+      "text": "Write JSON Schemas by hand for three tools: a lookup, a search with filters, and a create action with an enum field.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d005/s2",
+      "index": 2,
+      "text": "Convert each to a Pydantic model and generate the schema from the model instead; compare the two by diffing them.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d005/s3",
+      "index": 3,
+      "text": "Deliberately send malformed arguments to your validator and confirm every failure mode produces a clear, actionable error string.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d005/s4",
+      "index": 4,
+      "text": "Write a tiny HTTP client wrapper with a timeout, exponential backoff and Retry-After handling; test it against a deliberately failing endpoint.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d005/s5",
+      "index": 5,
+      "text": "Stream one model response and observe how the JSON arrives in fragments; note what you cannot validate mid-stream.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d005/s1",
+        "instruction": "Write JSON Schemas by hand for three tools: a lookup, a search with filters, and a create action with an enum field.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d005/s2",
+        "instruction": "Convert each to a Pydantic model and generate the schema from the model instead; compare the two by diffing them.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d005/s3",
+        "instruction": "Deliberately send malformed arguments to your validator and confirm every failure mode produces a clear, actionable error string.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d005/s4",
+        "instruction": "Write a tiny HTTP client wrapper with a timeout, exponential backoff and Retry-After handling; test it against a deliberately failing endpoint.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d005/s5",
+        "instruction": "Stream one model response and observe how the JSON arrives in fragments; note what you cannot validate mid-stream.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d005/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d005/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d005/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d005/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d005/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d005/build",
+        "description": "A reusable tools/schemas.py with three Pydantic-defined tool contracts, a validator that turns every failure into an actionable message, and an HTTP wrapper with timeout, backoff and rate-limit handling. Prove it with a test that forces each failure path.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "1b90ff21226ff3017a5233ba57a357935ef8ae6e50611a73ca4da3baf13508f8"
+}

@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d053",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 53,
+  "phase": 4,
+  "title": "Agentic RAG: adaptive retrieval, Self-RAG, CRAG",
+  "sourceHash": "8e3d0fb2b62df1e9763dc470d3c75eb3009acc36d82cac7415d2e406dcb64689",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d053/s1",
+      "index": 1,
+      "text": "Add a complexity router: no-retrieval / single-hop / multi-hop, over your 30 gold questions.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d053/s2",
+      "index": 2,
+      "text": "Measure cost and accuracy vs always-retrieve; quantify the savings on easy queries.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d053/s3",
+      "index": 3,
+      "text": "Implement a retrieval grader and a corrective fallback to web or a second index.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d053/s4",
+      "index": 4,
+      "text": "Add a self-critique step that checks whether the answer is supported; cap at 2 retries.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d053/s5",
+      "index": 5,
+      "text": "Report accuracy, mean cost and p95 latency for fixed vs agentic RAG.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d053/s1",
+        "instruction": "Add a complexity router: no-retrieval / single-hop / multi-hop, over your 30 gold questions.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d053/s2",
+        "instruction": "Measure cost and accuracy vs always-retrieve; quantify the savings on easy queries.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d053/s3",
+        "instruction": "Implement a retrieval grader and a corrective fallback to web or a second index.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d053/s4",
+        "instruction": "Add a self-critique step that checks whether the answer is supported; cap at 2 retries.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d053/s5",
+        "instruction": "Report accuracy, mean cost and p95 latency for fixed vs agentic RAG.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d053/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d053/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d053/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d053/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d053/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d053/build",
+        "description": "An agentic RAG service with a complexity router, retrieval grader and capped self-correction, reported against fixed RAG on accuracy, mean cost and p95 latency.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "2115da37364c11f5f3c0af88224680b220d99fe8c30f1d30b5f03e229e1039a5"
+}

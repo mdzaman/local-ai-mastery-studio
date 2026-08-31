@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d040",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 40,
+  "phase": 3,
+  "title": "Reranking with cross-encoders and late interaction",
+  "sourceHash": "40361277e4e84fe255d258f47cd204d8358f7f5baa83e948a5abb35f3643bb48",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d040/s1",
+      "index": 1,
+      "text": "Add a reranking stage over your hybrid candidate pool.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d040/s2",
+      "index": 2,
+      "text": "Measure nDCG@10 and MRR before and after reranking on your query set.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d040/s3",
+      "index": 3,
+      "text": "Sweep rerank depth (20, 50, 100, 200) and chart quality against p95 latency.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d040/s4",
+      "index": 4,
+      "text": "Find queries where reranking makes results worse and characterise them.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d040/s5",
+      "index": 5,
+      "text": "Decide and document a rerank depth, with the trade-off stated in numbers.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d040/s1",
+        "instruction": "Add a reranking stage over your hybrid candidate pool.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d040/s2",
+        "instruction": "Measure nDCG@10 and MRR before and after reranking on your query set.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d040/s3",
+        "instruction": "Sweep rerank depth (20, 50, 100, 200) and chart quality against p95 latency.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d040/s4",
+        "instruction": "Find queries where reranking makes results worse and characterise them.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d040/s5",
+        "instruction": "Decide and document a rerank depth, with the trade-off stated in numbers.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d040/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d040/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d040/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d040/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d040/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d040/build",
+        "description": "A reranking stage with measured nDCG@10 and MRR before/after, a depth-vs-latency sweep chart, a documented depth decision, and a characterisation of the queries reranking hurts.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a21b8d55296d408870e3ede6fec850dd1eb3644be4733f8e66a1edd077e01666"
+}

@@ -1,0 +1,217 @@
+{
+  "labId": "genai-systems-engineering/d087",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 87,
+  "phase": 6,
+  "title": "Governance: NIST AI RMF, ISO/IEC 42001, EU AI Act",
+  "sourceHash": "279aa93fe2510a6def1f187327f3e52ab44ffe9fb744a47d6da74e84f79100eb",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d087/s1",
+      "index": 1,
+      "text": "Classify your system under the EU AI Act's risk tiers and write the justification.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d087/s2",
+      "index": 2,
+      "text": "Check the current obligation dates on a primary source - they moved in 2026, so verify.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d087/s3",
+      "index": 3,
+      "text": "Map your existing artifacts (evals, traces, threat model, audit log) to NIST RMF functions.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d087/s4",
+      "index": 4,
+      "text": "Identify your three biggest documentation gaps.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d087/s5",
+      "index": 5,
+      "text": "Draft a one-page AI system card: purpose, data, limits, evaluation, oversight.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d087/s1",
+        "instruction": "Classify your system under the EU AI Act's risk tiers and write the justification.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d087/s2",
+        "instruction": "Check the current obligation dates on a primary source - they moved in 2026, so verify.",
+        "resources": [
+          {
+            "label": "YouTube: AI governance frameworks compared (newest)",
+            "url": "https://www.youtube.com/results?search_query=EU+AI+Act+NIST+AI+RMF+ISO+42001+compliance+2026+explained&sp=CAI%253D"
+          },
+          {
+            "label": "NIST AI Risk Management Framework (AI RMF 1.0 + GenAI Profile)",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          },
+          {
+            "label": "EU AI Act - full text and implementation timeline",
+            "url": "https://artificialintelligenceact.eu"
+          },
+          {
+            "label": "OWASP GenAI Security Project - home",
+            "url": "https://genai.owasp.org/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d087/s3",
+        "instruction": "Map your existing artifacts (evals, traces, threat model, audit log) to NIST RMF functions.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d087/s4",
+        "instruction": "Identify your three biggest documentation gaps.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d087/s5",
+        "instruction": "Draft a one-page AI system card: purpose, data, limits, evaluation, oversight.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d087/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d087/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d087/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d087/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d087/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d087/build",
+        "description": "An AI system card plus a mapping table from your existing engineering artifacts to NIST AI RMF functions, with three named documentation gaps and their owners.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "acknowledgement_with_source_ref"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "7073a66c5761cd191df1f4eec50a76e7a0be1d5c19bc32d2b48d2e84b153eaa5"
+}

@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d077",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 77,
+  "phase": 6,
+  "title": "Datasets: curation, chat templates, loss masking",
+  "sourceHash": "15a1dbffce73b11b2a2490e6fdc6a38320eb760a17eb444dc8a1dbf317e1bbc2",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d077/s1",
+      "index": 1,
+      "text": "Build 500 high-quality examples for one narrow task from real system traces.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d077/s2",
+      "index": 2,
+      "text": "Apply the target model's chat template and inspect the raw tokenized string.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d077/s3",
+      "index": 3,
+      "text": "Implement loss masking and verify prompt tokens are excluded.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d077/s4",
+      "index": 4,
+      "text": "Deduplicate and decontaminate against your golden set; report overlaps found.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d077/s5",
+      "index": 5,
+      "text": "Split 80/10/10 and write a datasheet: source, filtering, known biases.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d077/s1",
+        "instruction": "Build 500 high-quality examples for one narrow task from real system traces.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d077/s2",
+        "instruction": "Apply the target model's chat template and inspect the raw tokenized string.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d077/s3",
+        "instruction": "Implement loss masking and verify prompt tokens are excluded.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d077/s4",
+        "instruction": "Deduplicate and decontaminate against your golden set; report overlaps found.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d077/s5",
+        "instruction": "Split 80/10/10 and write a datasheet: source, filtering, known biases.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d077/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d077/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d077/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d077/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d077/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d077/build",
+        "description": "A 500-example fine-tuning dataset with the correct chat template, verified loss masking, a decontamination report against your golden set, and a datasheet.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6cd89df5d46843a026973a2620cedef2daa409eab954612b6eefa6336471eb9a"
+}

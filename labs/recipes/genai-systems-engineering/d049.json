@@ -1,0 +1,208 @@
+{
+  "labId": "genai-systems-engineering/d049",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 49,
+  "phase": 4,
+  "title": "LangGraph: state machines, checkpoints, durability",
+  "sourceHash": "c23e7941ac999569026d3b5b340b4fb3cefb5b2601fd89763b3442cbb110e5ae",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d049/s1",
+      "index": 1,
+      "text": "Port your Day 48 agent to LangGraph with the same tools and budget guards.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d049/s2",
+      "index": 2,
+      "text": "Add a checkpointer and kill the process mid-run; resume and confirm it continues.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d049/s3",
+      "index": 3,
+      "text": "Add a conditional edge that routes to a retry node on tool failure.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d049/s4",
+      "index": 4,
+      "text": "Add a human-approval interrupt before the write tool; test approve and reject paths.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d049/s5",
+      "index": 5,
+      "text": "Render the graph and include the diagram in your repo.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d049/s1",
+        "instruction": "Port your Day 48 agent to LangGraph with the same tools and budget guards.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d049/s2",
+        "instruction": "Add a checkpointer and kill the process mid-run; resume and confirm it continues.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d049/s3",
+        "instruction": "Add a conditional edge that routes to a retry node on tool failure.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d049/s4",
+        "instruction": "Add a human-approval interrupt before the write tool; test approve and reject paths.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d049/s5",
+        "instruction": "Render the graph and include the diagram in your repo.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d049/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d049/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d049/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d049/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d049/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d049/build",
+        "description": "Your agent as a LangGraph graph with a checkpointer, a proven mid-run resume, a retry edge, a human-approval interrupt on writes, and a rendered graph diagram.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "057adaad13d3dd9d9b408d28052419cfceb2b9354d675c66d4343be76ffd07e4"
+}

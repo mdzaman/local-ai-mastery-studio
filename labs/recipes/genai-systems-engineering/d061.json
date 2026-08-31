@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d061",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 61,
+  "phase": 5,
+  "title": "Golden sets: the dataset your system is judged on",
+  "sourceHash": "8552c677253a8184c16d0e08774867c4ab67ffe712674679c6efeddf4c8a9aa7",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d061/s1",
+      "index": 1,
+      "text": "Expand your Day 14 hallucination set and Day 31 gold questions into a 100-item golden set.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d061/s2",
+      "index": 2,
+      "text": "Tag each item: typical, edge, adversarial, out-of-scope, abstention-expected.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d061/s3",
+      "index": 3,
+      "text": "Have a second person label 20 items independently; compute agreement and reconcile.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d061/s4",
+      "index": 4,
+      "text": "Version it as golden/v1.jsonl with a datasheet describing how it was built.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d061/s5",
+      "index": 5,
+      "text": "Write the rule: every production bug adds a case before the fix merges.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d061/s1",
+        "instruction": "Expand your Day 14 hallucination set and Day 31 gold questions into a 100-item golden set.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d061/s2",
+        "instruction": "Tag each item: typical, edge, adversarial, out-of-scope, abstention-expected.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d061/s3",
+        "instruction": "Have a second person label 20 items independently; compute agreement and reconcile."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d061/s4",
+        "instruction": "Version it as golden/v1.jsonl with a datasheet describing how it was built.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d061/s5",
+        "instruction": "Write the rule: every production bug adds a case before the fix merges.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d061/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d061/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d061/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d061/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d061/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d061/build",
+        "description": "A versioned 100-item golden set with case-type tags, a datasheet, an inter-annotator agreement number, and a written rule linking incidents to new cases.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "47e2adadc1afc5b2be3899fee1965f407cb8e4a619f19d81d05eff0699e7befc"
+}

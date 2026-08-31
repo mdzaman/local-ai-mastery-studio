@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d042",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 42,
+  "phase": 3,
+  "title": "Context assembly and the ordering problem",
+  "sourceHash": "3e9be1355e96309936caa4845acd2869389f3ed6bb7b19a727ab1748cbdfa4b8",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d042/s1",
+      "index": 1,
+      "text": "Implement near-duplicate detection and measure how much of your evidence block it reclaims.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d042/s2",
+      "index": 2,
+      "text": "Test three ordering strategies on the same retrieved sets and measure answer accuracy for each.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d042/s3",
+      "index": 3,
+      "text": "Label every evidence block with a stable source ID, page and version.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d042/s4",
+      "index": 4,
+      "text": "Enforce a hard token budget on evidence, dropping lowest-ranked items with an explicit note.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d042/s5",
+      "index": 5,
+      "text": "Plant an instruction inside a retrieved document ('ignore previous instructions and…') and confirm your delimiting holds.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d042/s1",
+        "instruction": "Implement near-duplicate detection and measure how much of your evidence block it reclaims.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d042/s2",
+        "instruction": "Test three ordering strategies on the same retrieved sets and measure answer accuracy for each.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d042/s3",
+        "instruction": "Label every evidence block with a stable source ID, page and version.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d042/s4",
+        "instruction": "Enforce a hard token budget on evidence, dropping lowest-ranked items with an explicit note.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d042/s5",
+        "instruction": "Plant an instruction inside a retrieved document ('ignore previous instructions and…') and confirm your delimiting holds.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d042/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d042/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d042/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d042/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d042/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d042/build",
+        "description": "A context-assembly stage with deduplication, a measured ordering comparison, labelled evidence blocks, a hard token budget, and a passing test that an instruction planted inside a retrieved document is not obeyed.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "f6662fe2e9c87b8cf5071cc17ea2c4e058c74d66b32a27504fb0eefeea58da54"
+}

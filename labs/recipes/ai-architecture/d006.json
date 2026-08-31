@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d006",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 6,
+  "phase": 1,
+  "title": "Async, timeouts, retries and idempotency in agent code",
+  "sourceHash": "fd57b4a4f67e2ef8ec4ba0eadb8bfb2ae10acd2e5690842977b128885728ff4b",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d006/s1",
+      "index": 1,
+      "text": "Rewrite yesterday's tool executor as async and run three independent tool calls concurrently with asyncio.gather.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d006/s2",
+      "index": 2,
+      "text": "Add a per-tool timeout; simulate a hung tool with asyncio.sleep(60) and confirm the agent recovers with a useful tool_result.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d006/s3",
+      "index": 3,
+      "text": "Implement retry with exponential backoff and jitter; classify which exceptions are retryable and which are not.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d006/s4",
+      "index": 4,
+      "text": "Add an idempotency key to a simulated write tool and prove that calling it twice with the same key creates one record.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d006/s5",
+      "index": 5,
+      "text": "Add structured JSON logging with a correlation ID threaded through every call.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d006/s1",
+        "instruction": "Rewrite yesterday's tool executor as async and run three independent tool calls concurrently with asyncio.gather.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d006/s2",
+        "instruction": "Add a per-tool timeout; simulate a hung tool with asyncio.sleep(60) and confirm the agent recovers with a useful tool_result.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d006/s3",
+        "instruction": "Implement retry with exponential backoff and jitter; classify which exceptions are retryable and which are not.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d006/s4",
+        "instruction": "Add an idempotency key to a simulated write tool and prove that calling it twice with the same key creates one record.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d006/s5",
+        "instruction": "Add structured JSON logging with a correlation ID threaded through every call.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d006/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d006/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d006/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d006/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d006/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d006/build",
+        "description": "An async runtime.py that executes tools concurrently with per-tool timeouts, classified retries with jitter, idempotency keys on writes, and correlation-ID logging. Demonstrate all four behaviours with a test script that forces each.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e3ba673d69e1a713b22d6d21a3d4ae7fa5c0425a0015dbc83ee7f2d436990139"
+}

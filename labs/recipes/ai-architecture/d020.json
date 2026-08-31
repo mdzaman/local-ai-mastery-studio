@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d020",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 20,
+  "phase": 2,
+  "title": "Structured outputs II: schema design under pressure",
+  "sourceHash": "036aaf4249fefaeb2df07b7508651cf6d4d99cd4f3b5ba5102df95a046e46551",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d020/s1",
+      "index": 1,
+      "text": "Extend your extraction schema with nullable fields, an unknown enum member and a version field.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d020/s2",
+      "index": 2,
+      "text": "Model one genuinely branching outcome as a discriminated union and update the consumer to handle every arm.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d020/s3",
+      "index": 3,
+      "text": "Implement retry-then-escalate and instrument how often each path fires over the golden set.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d020/s4",
+      "index": 4,
+      "text": "Introduce a breaking schema change deliberately and observe exactly what fails downstream; then do it non-breakingly.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d020/s5",
+      "index": 5,
+      "text": "Add a test that fails if any enum value lacks a downstream branch.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d020/s1",
+        "instruction": "Extend your extraction schema with nullable fields, an unknown enum member and a version field.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d020/s2",
+        "instruction": "Model one genuinely branching outcome as a discriminated union and update the consumer to handle every arm.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d020/s3",
+        "instruction": "Implement retry-then-escalate and instrument how often each path fires over the golden set.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d020/s4",
+        "instruction": "Introduce a breaking schema change deliberately and observe exactly what fails downstream; then do it non-breakingly.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d020/s5",
+        "instruction": "Add a test that fails if any enum value lacks a downstream branch.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d020/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d020/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d020/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d020/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d020/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d020/build",
+        "description": "A versioned, uncertainty-aware output schema with a discriminated union, an exhaustiveness test, and instrumented retry/escalate rates measured over your golden set.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "0d2a9d43f807daf737d6d781eef4dd6c4d36c3e689bccf1d220eb27175491ad8"
+}

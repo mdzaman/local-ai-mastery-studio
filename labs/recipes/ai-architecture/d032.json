@@ -1,0 +1,222 @@
+{
+  "labId": "ai-architecture/d032",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 32,
+  "phase": 3,
+  "title": "The RAG paper: parametric and non-parametric memory",
+  "sourceHash": "129947946e548ba8b4ec6848bc15e052dadb42ed163d4420cad936d2d85b060b",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d032/s1",
+      "index": 1,
+      "text": "Read the RAG paper's abstract, method and results sections and take structured notes on the retriever/generator split.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d032/s2",
+      "index": 2,
+      "text": "Draw the thirteen-stage production pipeline (sources → parsing → cleaning → chunking → metadata → embedding → query understanding → retrieval → filtering → reranking → assembly → generation → citations) and annotate what can fail at each.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d032/s3",
+      "index": 3,
+      "text": "Write a one-paragraph answer to 'when is retrieval the wrong control?' — think fine-tuning, deterministic lookup, structured query.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d032/s4",
+      "index": 4,
+      "text": "Identify which stages your current system has and which are missing entirely.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d032/s5",
+      "index": 5,
+      "text": "Pick the corpus you will use for the rest of this phase: at least 100 real documents from your domain.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d032/s1",
+        "instruction": "Read the RAG paper's abstract, method and results sections and take structured notes on the retriever/generator split.",
+        "resources": [
+          {
+            "label": "YouTube: retrieval augmented generation explained paper walkthrough (newest)",
+            "url": "https://www.youtube.com/results?search_query=retrieval+augmented+generation+explained+paper+walkthrough&sp=CAI%253D"
+          },
+          {
+            "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)",
+            "url": "https://arxiv.org/abs/2005.11401"
+          },
+          {
+            "label": "Introduction to Information Retrieval — Manning, Raghavan & Schütze (free online)",
+            "url": "https://nlp.stanford.edu/IR-book/"
+          },
+          {
+            "label": "Ragas — RAG evaluation concepts",
+            "url": "https://docs.ragas.io/en/stable/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d032/s2",
+        "instruction": "Draw the thirteen-stage production pipeline (sources → parsing → cleaning → chunking → metadata → embedding → query understanding → retrieval → filtering → reranking → assembly → generation → citations) and annotate what can fail at each.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d032/s3",
+        "instruction": "Write a one-paragraph answer to 'when is retrieval the wrong control?' — think fine-tuning, deterministic lookup, structured query.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d032/s4",
+        "instruction": "Identify which stages your current system has and which are missing entirely.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d032/s5",
+        "instruction": "Pick the corpus you will use for the rest of this phase: at least 100 real documents from your domain.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d032/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d032/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d032/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d032/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d032/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d032/build",
+        "description": "Structured notes on the RAG paper, an annotated thirteen-stage pipeline diagram marking what your system currently has, and a chosen corpus of 100+ real documents committed to the project.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "4bbfa686c983068b6b2d8f062dd0fc39277d44cb9c458d84a1118ff73d62e8d6"
+}

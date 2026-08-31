@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d033",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 33,
+  "phase": 3,
+  "title": "Ingestion: sources, parsing and cleaning",
+  "sourceHash": "33cd8b5269c0b6df46dbe4d3c86bdaed979c9ac269b5728a9d11777d61cf07c0",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d033/s1",
+      "index": 1,
+      "text": "Parse 20 documents of your hardest type and read ten of the outputs end to end — actually read them.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d033/s2",
+      "index": 2,
+      "text": "List every defect you find (broken tables, repeated headers, merged columns, dropped footnotes).",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d033/s3",
+      "index": 3,
+      "text": "Try a second parser on the same documents and diff the outputs; keep the better one per document type.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d033/s4",
+      "index": 4,
+      "text": "Implement cleaning rules for the top three defects and re-inspect.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d033/s5",
+      "index": 5,
+      "text": "Capture provenance for every parsed unit: source ID, page, section heading, version, ingested-at.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d033/s1",
+        "instruction": "Parse 20 documents of your hardest type and read ten of the outputs end to end — actually read them.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d033/s2",
+        "instruction": "List every defect you find (broken tables, repeated headers, merged columns, dropped footnotes).",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d033/s3",
+        "instruction": "Try a second parser on the same documents and diff the outputs; keep the better one per document type.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d033/s4",
+        "instruction": "Implement cleaning rules for the top three defects and re-inspect.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d033/s5",
+        "instruction": "Capture provenance for every parsed unit: source ID, page, section heading, version, ingested-at.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d033/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d033/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d033/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d033/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d033/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d033/build",
+        "description": "An ingestion pipeline with per-type parser selection, documented cleaning rules for your top three defects, full provenance capture, and a written defect inventory from actually reading ten parsed outputs.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "0e40f266e47c20cfb0da6e48b9597eacae578905546fa6be5b729060827fce7a"
+}

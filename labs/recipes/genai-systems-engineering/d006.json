@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d006",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 6,
+  "phase": 1,
+  "title": "The decoder block: residuals, norms, FFN, logits",
+  "sourceHash": "6d4340c6edbfdb117ef154de4d4ed01d608763151846e47d397eb133b7efe4a3",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d006/s1",
+      "index": 1,
+      "text": "Draw the full decoder block on paper from memory. Check it against minGPT afterwards.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d006/s2",
+      "index": 2,
+      "text": "Implement a Block class in PyTorch: pre-norm, MHA, residual, pre-norm, FFN, residual.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d006/s3",
+      "index": 3,
+      "text": "Print the tensor shape at every stage for a batch of 2 sequences of length 16.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d006/s4",
+      "index": 4,
+      "text": "Count parameters per component and produce a pie chart of where the weights actually live.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d006/s5",
+      "index": 5,
+      "text": "Swap LayerNorm for RMSNorm and confirm shapes and forward pass still work.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d006/s1",
+        "instruction": "Draw the full decoder block on paper from memory. Check it against minGPT afterwards.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d006/s2",
+        "instruction": "Implement a Block class in PyTorch: pre-norm, MHA, residual, pre-norm, FFN, residual.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d006/s3",
+        "instruction": "Print the tensor shape at every stage for a batch of 2 sequences of length 16.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d006/s4",
+        "instruction": "Count parameters per component and produce a pie chart of where the weights actually live.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d006/s5",
+        "instruction": "Swap LayerNorm for RMSNorm and confirm shapes and forward pass still work.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d006/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d006/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d006/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d006/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d006/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d006/build",
+        "description": "block.py with a working decoder block plus a printed shape trace and a parameter-count breakdown chart you can explain in an interview.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "660ae3770fb4d1c2f521591e8a5b181bcd0f08d7261e02af2c0076bdda78cd68"
+}

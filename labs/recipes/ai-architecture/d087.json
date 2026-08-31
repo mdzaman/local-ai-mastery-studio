@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d087",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 87,
+  "phase": 6,
+  "title": "Framework selection without framework lock-in",
+  "sourceHash": "89d0ca6d3f965c1385c61524cbf17a5d65b3462d89f2865c16e393d2f7ee90a3",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d087/s1",
+      "index": 1,
+      "text": "Write the escalation ladder and place every component of your system on it — note anything sitting too high.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d087/s2",
+      "index": 2,
+      "text": "Check the licence of every framework and tool in your stack and record it; flag any with usage restrictions.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d087/s3",
+      "index": 3,
+      "text": "For your two most deeply embedded frameworks, estimate the migration cost in engineer-days.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d087/s4",
+      "index": 4,
+      "text": "Where a component sits above its needed rung, try lowering it and measure whether anything is lost.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d087/s5",
+      "index": 5,
+      "text": "Update DECISIONS.md with your final stack, its licences and the rationale per category.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d087/s1",
+        "instruction": "Write the escalation ladder and place every component of your system on it — note anything sitting too high.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d087/s2",
+        "instruction": "Check the licence of every framework and tool in your stack and record it; flag any with usage restrictions.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d087/s3",
+        "instruction": "For your two most deeply embedded frameworks, estimate the migration cost in engineer-days.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d087/s4",
+        "instruction": "Where a component sits above its needed rung, try lowering it and measure whether anything is lost.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d087/s5",
+        "instruction": "Update DECISIONS.md with your final stack, its licences and the rationale per category.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d087/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d087/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d087/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d087/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d087/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d087/build",
+        "description": "Your full stack placed on the escalation ladder with licences recorded, migration-cost estimates for the two deepest dependencies, at least one component successfully lowered a rung, and a final rationale in DECISIONS.md.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "4bf9fca960476c33d554cb689f26e9455d83d14357f22dd150034123cfbd4837"
+}

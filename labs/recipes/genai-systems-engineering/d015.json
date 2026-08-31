@@ -1,0 +1,216 @@
+{
+  "labId": "genai-systems-engineering/d015",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 15,
+  "phase": 1,
+  "title": "CAPSTONE (Phase 1) - Mini-GPT + an inference cost model",
+  "sourceHash": "b8c5ada41a5bd6d9f176dcfabaeca47e9ef54d01af9e6aa3c44d96997e4ed84e",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d015/s1",
+      "index": 1,
+      "text": "Create a public repo llm-foundations with your attention, block, and training code.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d015/s2",
+      "index": 2,
+      "text": "Include the trained tiny GPT checkpoint, loss curve, and three sample generations.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d015/s3",
+      "index": 3,
+      "text": "Add the KV-cache calculator and the needle-in-a-haystack results as reports/.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d015/s4",
+      "index": 4,
+      "text": "Write a README: what it is, how to run it, three things you learned, two known limitations.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d015/s5",
+      "index": 5,
+      "text": "Run one ablation (e.g. remove RoPE, or halve heads) and report the loss delta.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d015/s1",
+        "instruction": "Create a public repo llm-foundations with your attention, block, and training code.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d015/s2",
+        "instruction": "Include the trained tiny GPT checkpoint, loss curve, and three sample generations.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d015/s3",
+        "instruction": "Add the KV-cache calculator and the needle-in-a-haystack results as reports/.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d015/s4",
+        "instruction": "Write a README: what it is, how to run it, three things you learned, two known limitations.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d015/s5",
+        "instruction": "Run one ablation (e.g. remove RoPE, or halve heads) and report the loss delta.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d015/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d015/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d015/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d015/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d015/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d015/build",
+        "description": "A public llm-foundations repo: from-scratch attention, a trained mini-GPT, a KV-cache/cost calculator, a needle-in-haystack report, and a README with one ablation result.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "genai-systems-engineering/d015/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "0c42269a26538c8732366dae35d83aebc3b15807846022fed38e03b88d5082ba"
+}

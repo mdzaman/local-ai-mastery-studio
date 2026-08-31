@@ -1,0 +1,215 @@
+{
+  "labId": "ai-architecture/d030",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 30,
+  "phase": 2,
+  "title": "CAPSTONE (Phase 2) — the tool-using support agent with approvals",
+  "sourceHash": "2965ec8e2e197dff1af1ead7f74745ad3b988ecb1da3bc232ccc1262674137b7",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d030/s1",
+      "index": 1,
+      "text": "Build the four tools over a realistic fake dataset with at least 200 records.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d030/s2",
+      "index": 2,
+      "text": "Wire routing, schema validation, hardened tool execution, approval gate and tool tracing together.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d030/s3",
+      "index": 3,
+      "text": "Expand the golden set to 100+ cases covering all four tools, refusals and adversarial inputs.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d030/s4",
+      "index": 4,
+      "text": "Report per-class scores, cost per task, p95 latency, and the delta versus your Phase 1 baseline.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d030/s5",
+      "index": 5,
+      "text": "Publish with a README, an architecture diagram and a four-scenario demo recording.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d030/s1",
+        "instruction": "Build the four tools over a realistic fake dataset with at least 200 records.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d030/s2",
+        "instruction": "Wire routing, schema validation, hardened tool execution, approval gate and tool tracing together.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d030/s3",
+        "instruction": "Expand the golden set to 100+ cases covering all four tools, refusals and adversarial inputs.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d030/s4",
+        "instruction": "Report per-class scores, cost per task, p95 latency, and the delta versus your Phase 1 baseline.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d030/s5",
+        "instruction": "Publish with a README, an architecture diagram and a four-scenario demo recording."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d030/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d030/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d030/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d030/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d030/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d030/build",
+        "description": "A published, routed, approval-gated support agent with four tools, a 100+ case evaluation reporting per-class scores and unit economics, two-provider portability, and a measured improvement over the Phase 1 baseline. Tag it phase2-capstone.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "ai-architecture/d030/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "3497cd25ae391d03b72df4ba4f723f93d0ce9ed59fc778c85410aadf1528bcea"
+}

@@ -1,0 +1,222 @@
+{
+  "labId": "genai-systems-engineering/d010",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 10,
+  "phase": 1,
+  "title": "The KV cache: why inference memory grows",
+  "sourceHash": "b36f68198de4c712e4478ba65cb25cbb30e1bd49d5ff77fdca095d275d830ae7",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d010/s1",
+      "index": 1,
+      "text": "Write the KV-cache size formula and compute it for a 7B model at 8k context, batch 1.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d010/s2",
+      "index": 2,
+      "text": "Recompute for batch 32; compare against a 40GB and an 80GB GPU budget.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d010/s3",
+      "index": 3,
+      "text": "Recompute assuming GQA with 8 K/V heads instead of 32; record the saving.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d010/s4",
+      "index": 4,
+      "text": "Read the PagedAttention paper's motivation section and note the fragmentation numbers.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d010/s5",
+      "index": 5,
+      "text": "Enable and disable prefix caching in a local server on a shared system prompt; measure TTFT delta.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d010/s1",
+        "instruction": "Write the KV-cache size formula and compute it for a 7B model at 8k context, batch 1.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d010/s2",
+        "instruction": "Recompute for batch 32; compare against a 40GB and an 80GB GPU budget.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d010/s3",
+        "instruction": "Recompute assuming GQA with 8 K/V heads instead of 32; record the saving.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d010/s4",
+        "instruction": "Read the PagedAttention paper's motivation section and note the fragmentation numbers.",
+        "resources": [
+          {
+            "label": "YouTube: the KV cache and PagedAttention (newest)",
+            "url": "https://www.youtube.com/results?search_query=KV+cache+explained+LLM+inference+memory+paged+attention&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - Efficient Memory Management for LLM Serving / PagedAttention (Kwon et al., 2023)",
+            "url": "https://arxiv.org/abs/2309.06180"
+          },
+          {
+            "label": "vLLM docs - PagedAttention, continuous batching",
+            "url": "https://docs.vllm.ai"
+          },
+          {
+            "label": "vllm-project/vllm - production serving (Apache-2.0)",
+            "url": "https://github.com/vllm-project/vllm"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d010/s5",
+        "instruction": "Enable and disable prefix caching in a local server on a shared system prompt; measure TTFT delta."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d010/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d010/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d010/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d010/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d010/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d010/build",
+        "description": "A spreadsheet or script that takes model config + batch + context and outputs KV-cache GB and max concurrency for a given GPU. Validate one row against a real vLLM run.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact",
+    "acknowledgement_with_source_ref",
+    "post_state_probe"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "20c72c5f4673f7804521768bec5fdfd8c337dd8824beaa83d979c5e6927f7ef3"
+}

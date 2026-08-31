@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d027",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 27,
+  "phase": 2,
+  "title": "Serving at scale: vLLM, PagedAttention, continuous batching",
+  "sourceHash": "51db3fd11bc2f605a1b4c2e3b07168230f14d78201573fdcbdb0048bb04b4e14",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d027/s1",
+      "index": 1,
+      "text": "Launch vLLM with an OpenAI-compatible server on any available GPU (cloud spot or Colab is fine).",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d027/s2",
+      "index": 2,
+      "text": "Load-test at 1, 8, 32 concurrent requests; record throughput and p50/p95.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d027/s3",
+      "index": 3,
+      "text": "Turn prefix caching on and off with a shared 1k-token system prompt; measure TTFT delta.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d027/s4",
+      "index": 4,
+      "text": "Reduce gpu-memory-utilization and observe when preemption starts appearing in logs.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d027/s5",
+      "index": 5,
+      "text": "Compare your measured max concurrency against your Day 10 calculator's prediction.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d027/s1",
+        "instruction": "Launch vLLM with an OpenAI-compatible server on any available GPU (cloud spot or Colab is fine)."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d027/s2",
+        "instruction": "Load-test at 1, 8, 32 concurrent requests; record throughput and p50/p95.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d027/s3",
+        "instruction": "Turn prefix caching on and off with a shared 1k-token system prompt; measure TTFT delta.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d027/s4",
+        "instruction": "Reduce gpu-memory-utilization and observe when preemption starts appearing in logs.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d027/s5",
+        "instruction": "Compare your measured max concurrency against your Day 10 calculator's prediction.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d027/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d027/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d027/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d027/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d027/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d027/build",
+        "description": "A load-test report: throughput and p50/p95 at three concurrency levels, prefix-caching delta, and a comparison of measured vs predicted max concurrency from your Day 10 model.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "post_state_probe",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "1a4a425e445f8164684b5a401fdf5b32495534547214eb970b6f279dafe6afef"
+}

@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d019",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 19,
+  "phase": 2,
+  "title": "System prompts, instructions and example design",
+  "sourceHash": "0176de5a5108fa54daa0eecd6925cd813781385bb855ee2ba639e822cbad3982",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d019/s1",
+      "index": 1,
+      "text": "Restructure your system prompt into labelled sections and delete every line that does not change behaviour.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d019/s2",
+      "index": 2,
+      "text": "Measure the token cost of the prompt and multiply by your projected monthly call volume.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d019/s3",
+      "index": 3,
+      "text": "Replace typical examples with three boundary examples drawn from real failures; rescore.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d019/s4",
+      "index": 4,
+      "text": "Add an explicit refusal contract and test five out-of-scope inputs against it.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d019/s5",
+      "index": 5,
+      "text": "Attempt to extract your own system prompt through the chat interface and note what leaks.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d019/s1",
+        "instruction": "Restructure your system prompt into labelled sections and delete every line that does not change behaviour.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d019/s2",
+        "instruction": "Measure the token cost of the prompt and multiply by your projected monthly call volume.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d019/s3",
+        "instruction": "Replace typical examples with three boundary examples drawn from real failures; rescore.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d019/s4",
+        "instruction": "Add an explicit refusal contract and test five out-of-scope inputs against it.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d019/s5",
+        "instruction": "Attempt to extract your own system prompt through the chat interface and note what leaks.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d019/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d019/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d019/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d019/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d019/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d019/build",
+        "description": "A restructured, shortened, sectioned system prompt with boundary examples and an explicit refusal contract — scored against the previous version, with the token-cost saving stated in real money.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "c0530d9097ee51f2cf7c67d9a8e7403f4fb0c5d1adc84e7e1830ac320c40d946"
+}

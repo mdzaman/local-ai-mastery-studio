@@ -1,0 +1,215 @@
+{
+  "labId": "ai-architecture/d015",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 15,
+  "phase": 1,
+  "title": "CAPSTONE (Phase 1) — the frameworkless structured analyst",
+  "sourceHash": "1089609912c1735c9578e42b2ddfa0a385e5746e144807d698a600dd95120f0c",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d015/s1",
+      "index": 1,
+      "text": "Assemble the repository: tools/, runtime/, evals/, runs/, DECISIONS.md, SPEC.md, README.md.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d015/s2",
+      "index": 2,
+      "text": "Run the full golden set and record score, cost per task and p50/p95 in the README.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d015/s3",
+      "index": 3,
+      "text": "Write a 600-word architecture note covering the four zones, the control table choices and the autonomy boundary.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d015/s4",
+      "index": 4,
+      "text": "Record a three-minute screen capture of the agent handling a happy path, an edge case and a refused out-of-scope case.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d015/s5",
+      "index": 5,
+      "text": "Publish it publicly (GitHub) and ask for critique in a practitioner community.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d015/s1",
+        "instruction": "Assemble the repository: tools/, runtime/, evals/, runs/, DECISIONS.md, SPEC.md, README.md.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d015/s2",
+        "instruction": "Run the full golden set and record score, cost per task and p50/p95 in the README.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d015/s3",
+        "instruction": "Write a 600-word architecture note covering the four zones, the control table choices and the autonomy boundary.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d015/s4",
+        "instruction": "Record a three-minute screen capture of the agent handling a happy path, an edge case and a refused out-of-scope case.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d015/s5",
+        "instruction": "Publish it publicly (GitHub) and ask for critique in a practitioner community."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d015/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d015/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d015/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d015/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d015/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d015/build",
+        "description": "A published repository containing the frameworkless structured analyst: three tools, policy guards, budget ceiling, cost/latency instrumentation, a scored golden set, an architecture note and a demo recording. Tag it phase1-capstone.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "ai-architecture/d015/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact",
+    "user_supplied_url_or_upload"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "14c93cfb40a4115096e1d2a3bd2f7ed9a8647d77ce1b93f138523f1afb9d32ca"
+}

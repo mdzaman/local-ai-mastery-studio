@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d003",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 3,
+  "phase": 1,
+  "title": "Embeddings: turning tokens into geometry",
+  "sourceHash": "87cfdd3e28e5a9911e712432c5145199ab51f4adc4cfd217de8af84d0fe3c0e5",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d003/s1",
+      "index": 1,
+      "text": "Embed 100 sentences from your own domain with a small open model via sentence-transformers.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d003/s2",
+      "index": 2,
+      "text": "Compute a cosine similarity matrix and print the 10 most and least similar pairs.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d003/s3",
+      "index": 3,
+      "text": "Find one pair with high cosine similarity that is semantically unrelated. Write down why it fooled the model.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d003/s4",
+      "index": 4,
+      "text": "Truncate embeddings to 256 and 128 dims and re-run the top-10; measure how much ordering changed.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d003/s5",
+      "index": 5,
+      "text": "Plot the vectors in 2D with UMAP or t-SNE and label three clusters by hand.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d003/s1",
+        "instruction": "Embed 100 sentences from your own domain with a small open model via sentence-transformers.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d003/s2",
+        "instruction": "Compute a cosine similarity matrix and print the 10 most and least similar pairs.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d003/s3",
+        "instruction": "Find one pair with high cosine similarity that is semantically unrelated. Write down why it fooled the model.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d003/s4",
+        "instruction": "Truncate embeddings to 256 and 128 dims and re-run the top-10; measure how much ordering changed.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d003/s5",
+        "instruction": "Plot the vectors in 2D with UMAP or t-SNE and label three clusters by hand.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d003/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d003/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d003/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d003/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d003/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d003/build",
+        "description": "A script that embeds your corpus, reports the 5 highest-similarity pairs that are actually unrelated, and a short note naming the failure mode you found.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "c23c96f9e58f533d3c64fff8f539a75fee0d9326e081982918f0ffad1d94e081"
+}

@@ -1,0 +1,217 @@
+{
+  "labId": "genai-systems-engineering/d071",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 71,
+  "phase": 5,
+  "title": "OWASP Top 10 for LLM Applications 2026",
+  "sourceHash": "03d9d8201a13bc2af8d552f9e5372b297fc0f715bd2f1658fd3a314fd2df4acd",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d071/s1",
+      "index": 1,
+      "text": "Read the 2026 list and write one sentence per category on how it applies to your system.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d071/s2",
+      "index": 2,
+      "text": "For each applicable risk, name your control and the test that proves it works.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d071/s3",
+      "index": 3,
+      "text": "Identify your top three unmitigated risks and write remediation tickets.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d071/s4",
+      "index": 4,
+      "text": "Map three risks to NIST AI RMF functions for a governance-friendly summary.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d071/s5",
+      "index": 5,
+      "text": "Circulate the threat model and get one person to challenge it.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d071/s1",
+        "instruction": "Read the 2026 list and write one sentence per category on how it applies to your system.",
+        "resources": [
+          {
+            "label": "YouTube: OWASP LLM Top 10 2026 (newest)",
+            "url": "https://www.youtube.com/results?search_query=OWASP+top+10+LLM+applications+2026+explained+changes&sp=CAI%253D"
+          },
+          {
+            "label": "OWASP Top 10 for LLM Applications 2026",
+            "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+          },
+          {
+            "label": "OWASP GenAI Security Project - home",
+            "url": "https://genai.owasp.org/"
+          },
+          {
+            "label": "NIST AI Risk Management Framework (AI RMF 1.0 + GenAI Profile)",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d071/s2",
+        "instruction": "For each applicable risk, name your control and the test that proves it works.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d071/s3",
+        "instruction": "Identify your top three unmitigated risks and write remediation tickets.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d071/s4",
+        "instruction": "Map three risks to NIST AI RMF functions for a governance-friendly summary.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d071/s5",
+        "instruction": "Circulate the threat model and get one person to challenge it."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d071/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d071/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d071/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d071/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d071/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d071/build",
+        "description": "A written threat model for your system against the 2026 OWASP LLM Top 10, with a named control and a proving test per applicable risk, and three remediation tickets.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "authored_artifact",
+    "user_supplied_url_or_upload"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "90eaf7333e737ed3b9301e0adcf138456a55e7b7799df44d9285791a1634c676"
+}

@@ -1,0 +1,222 @@
+{
+  "labId": "genai-systems-engineering/d082",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 82,
+  "phase": 6,
+  "title": "Preference alignment: RLHF and reward models",
+  "sourceHash": "92a10866a2ca0841f1494f90a314e374ba6c392b80170fc4d56a4af573b91a07",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d082/s1",
+      "index": 1,
+      "text": "Draw the three-stage InstructGPT pipeline from memory and check it against the paper.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d082/s2",
+      "index": 2,
+      "text": "Build 200 chosen/rejected pairs from your own system's outputs.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d082/s3",
+      "index": 3,
+      "text": "Train a small reward model with TRL's RewardTrainer and check pairwise accuracy.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d082/s4",
+      "index": 4,
+      "text": "Find an output your reward model scores highly that a human would reject.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d082/s5",
+      "index": 5,
+      "text": "Read the Constitutional AI abstract and note where model feedback replaces human labels.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d082/s1",
+        "instruction": "Draw the three-stage InstructGPT pipeline from memory and check it against the paper.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d082/s2",
+        "instruction": "Build 200 chosen/rejected pairs from your own system's outputs.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d082/s3",
+        "instruction": "Train a small reward model with TRL's RewardTrainer and check pairwise accuracy.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d082/s4",
+        "instruction": "Find an output your reward model scores highly that a human would reject.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d082/s5",
+        "instruction": "Read the Constitutional AI abstract and note where model feedback replaces human labels.",
+        "resources": [
+          {
+            "label": "YouTube: how RLHF works (newest)",
+            "url": "https://www.youtube.com/results?search_query=RLHF+explained+reward+model+InstructGPT+pipeline+2026&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - Training LMs to follow instructions with human feedback (Ouyang et al., 2022)",
+            "url": "https://arxiv.org/abs/2203.02155"
+          },
+          {
+            "label": "arXiv - Constitutional AI (Bai et al., 2022)",
+            "url": "https://arxiv.org/abs/2212.08073"
+          },
+          {
+            "label": "TRL docs - SFT, DPO, GRPO, reward trainers",
+            "url": "https://huggingface.co/docs/trl"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d082/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d082/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d082/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d082/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d082/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d082/build",
+        "description": "A 200-pair preference dataset, a trained small reward model with a reported pairwise accuracy, and one documented reward-hacking example you found yourself.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact",
+    "acknowledgement_with_source_ref"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "baef56beafcc77f460d72ad0d5a317459d2d553c04ffb6c8855de9a80e6f1599"
+}

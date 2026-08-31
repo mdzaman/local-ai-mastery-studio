@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d051",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 51,
+  "phase": 4,
+  "title": "Planning, reflection and bounded autonomy",
+  "sourceHash": "d90be1adacd9bcafad32dc877e5a39678fbb90293a37fa0374bea9e837afb7cd",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d051/s1",
+      "index": 1,
+      "text": "Take one agent task and also implement it as a fixed workflow with no autonomy.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d051/s2",
+      "index": 2,
+      "text": "Run both over 20 inputs; compare success rate, cost and variance.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d051/s3",
+      "index": 3,
+      "text": "Add a plan-then-execute variant where the plan is fixed before tool output is seen.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d051/s4",
+      "index": 4,
+      "text": "Add a reflection step and measure whether success improves enough to justify the tokens.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d051/s5",
+      "index": 5,
+      "text": "Write your autonomy decision rule: when your team will use a workflow instead of an agent.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d051/s1",
+        "instruction": "Take one agent task and also implement it as a fixed workflow with no autonomy.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d051/s2",
+        "instruction": "Run both over 20 inputs; compare success rate, cost and variance.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d051/s3",
+        "instruction": "Add a plan-then-execute variant where the plan is fixed before tool output is seen.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d051/s4",
+        "instruction": "Add a reflection step and measure whether success improves enough to justify the tokens.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d051/s5",
+        "instruction": "Write your autonomy decision rule: when your team will use a workflow instead of an agent.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d051/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d051/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d051/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d051/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d051/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d051/build",
+        "description": "A head-to-head report: workflow vs agent vs plan-then-execute on 20 real inputs, comparing success rate, cost and variance, ending in a written autonomy decision rule.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a9b70e38b8b75e7e70f569f07a9c8c0fb86d7d632e96cb6d22971855112e6130"
+}

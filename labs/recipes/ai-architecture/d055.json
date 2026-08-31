@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d055",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 55,
+  "phase": 4,
+  "title": "Workflow engines: workflows versus activities",
+  "sourceHash": "67a1f57d49166a9299391575185d49256f156beb3800e387be4cdab76bb4209f",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d055/s1",
+      "index": 1,
+      "text": "Run a workflow engine locally and port one multi-step agent process into workflow + activities.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d055/s2",
+      "index": 2,
+      "text": "Move every network call into an activity with an explicit retry policy; leave orchestration deterministic.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d055/s3",
+      "index": 3,
+      "text": "Kill a worker mid-run and confirm another picks the work up with no lost progress.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d055/s4",
+      "index": 4,
+      "text": "Implement one compensation step that undoes a completed action when a later step fails.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d055/s5",
+      "index": 5,
+      "text": "Write a decision note on whether your system genuinely needs this, with the criteria you used.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d055/s1",
+        "instruction": "Run a workflow engine locally and port one multi-step agent process into workflow + activities.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d055/s2",
+        "instruction": "Move every network call into an activity with an explicit retry policy; leave orchestration deterministic.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d055/s3",
+        "instruction": "Kill a worker mid-run and confirm another picks the work up with no lost progress.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d055/s4",
+        "instruction": "Implement one compensation step that undoes a completed action when a later step fails.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d055/s5",
+        "instruction": "Write a decision note on whether your system genuinely needs this, with the criteria you used.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d055/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d055/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d055/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d055/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d055/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d055/build",
+        "description": "One agent process ported to workflow + activities with per-activity retry policies, a demonstrated worker-kill recovery, one working compensation step, and a written justification for or against adopting a workflow engine.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "8e96a077247548e560b80795086ae21bb4daf4c344c9a1c2bf0047c5fbb047d3"
+}

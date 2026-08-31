@@ -1,0 +1,222 @@
+{
+  "labId": "ai-architecture/d059",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 59,
+  "phase": 4,
+  "title": "A2A: agent cards, delegation and interoperability",
+  "sourceHash": "28e5ef8552de202f2487c520c6b235e2ff08767120e6e9d606ae482e69936ce9",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d059/s1",
+      "index": 1,
+      "text": "Read the protocol overview and write down the three differences from MCP that matter to your architecture.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d059/s2",
+      "index": 2,
+      "text": "Publish an agent card for one of your specialists and validate it against the specification.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d059/s3",
+      "index": 3,
+      "text": "Expose that specialist as an A2A server and call it from your coordinator over the protocol.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d059/s4",
+      "index": 4,
+      "text": "Handle every task state, including failure and rejection, in the calling agent.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d059/s5",
+      "index": 5,
+      "text": "Compare local delegation and A2A delegation on latency, failure modes and what you can debug.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d059/s1",
+        "instruction": "Read the protocol overview and write down the three differences from MCP that matter to your architecture.",
+        "resources": [
+          {
+            "label": "YouTube: A2A agent2agent protocol tutorial agent card delegation (newest)",
+            "url": "https://www.youtube.com/results?search_query=A2A+agent2agent+protocol+tutorial+agent+card+delegation&sp=CAI%253D"
+          },
+          {
+            "label": "A2A — protocol documentation and specification",
+            "url": "https://a2a-protocol.org"
+          },
+          {
+            "label": "A2A — Linux Foundation project repository and SDKs",
+            "url": "https://github.com/a2aproject/A2A"
+          },
+          {
+            "label": "Linux Foundation — A2A adoption and production use at one year",
+            "url": "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d059/s2",
+        "instruction": "Publish an agent card for one of your specialists and validate it against the specification."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d059/s3",
+        "instruction": "Expose that specialist as an A2A server and call it from your coordinator over the protocol."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d059/s4",
+        "instruction": "Handle every task state, including failure and rejection, in the calling agent.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d059/s5",
+        "instruction": "Compare local delegation and A2A delegation on latency, failure modes and what you can debug.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d059/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d059/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d059/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d059/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d059/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d059/build",
+        "description": "One specialist published as an A2A server with a validated agent card, called remotely by your coordinator with full task-state handling, plus a measured comparison of local versus protocol delegation on latency and debuggability.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "user_supplied_url_or_upload",
+    "post_state_probe",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "8df3d7aa99d31dc585f713dba10c0406caef8d88708fe42cf6c0f2c7df6e3636"
+}

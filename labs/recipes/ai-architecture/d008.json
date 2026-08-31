@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d008",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 8,
+  "phase": 1,
+  "title": "Structured output: forcing the model into a schema",
+  "sourceHash": "719e096250cc419b72625cf313eb9743209d9d669d5c9d4d3a7904ea7663a161",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d008/s1",
+      "index": 1,
+      "text": "Design an extraction schema with intent (enum), priority (enum), entities (array), required_action, confidence (0–1) and an explicit unknown value.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d008/s2",
+      "index": 2,
+      "text": "Run 25 messy real-world inputs through it and record how many validate first try.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d008/s3",
+      "index": 3,
+      "text": "Add an escape hatch and rerun; measure how many fabricated answers become honest unknowns.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d008/s4",
+      "index": 4,
+      "text": "Write the failure path: on validation error, retry once with the error message appended, then fall back to human review.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d008/s5",
+      "index": 5,
+      "text": "Compare the same task done as a tool call and as structured output; write three sentences on when each is right.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d008/s1",
+        "instruction": "Design an extraction schema with intent (enum), priority (enum), entities (array), required_action, confidence (0–1) and an explicit unknown value.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d008/s2",
+        "instruction": "Run 25 messy real-world inputs through it and record how many validate first try.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d008/s3",
+        "instruction": "Add an escape hatch and rerun; measure how many fabricated answers become honest unknowns.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d008/s4",
+        "instruction": "Write the failure path: on validation error, retry once with the error message appended, then fall back to human review.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d008/s5",
+        "instruction": "Compare the same task done as a tool call and as structured output; write three sentences on when each is right.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d008/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d008/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d008/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d008/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d008/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d008/build",
+        "description": "A structured extractor that turns unstructured messages into validated objects, with a measured first-try validation rate over 25 real inputs and a documented retry-then-escalate failure path.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "2d2ef9d79f49cb215657a45dba926b821b54f352b1823095af26a9212e66f1de"
+}

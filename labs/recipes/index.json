@@ -1,0 +1,3983 @@
+{
+  "generated": 180,
+  "recipes": [
+    {
+      "labId": "genai-systems-engineering/d001",
+      "trackId": "genai-systems-engineering",
+      "day": 1,
+      "phase": 1,
+      "title": "What a language model actually is",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d002",
+      "trackId": "genai-systems-engineering",
+      "day": 2,
+      "phase": 1,
+      "title": "Tokenization: BPE, vocabularies and cost",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d003",
+      "trackId": "genai-systems-engineering",
+      "day": 3,
+      "phase": 1,
+      "title": "Embeddings: turning tokens into geometry",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d004",
+      "trackId": "genai-systems-engineering",
+      "day": 4,
+      "phase": 1,
+      "title": "Self-attention: queries, keys, values",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d005",
+      "trackId": "genai-systems-engineering",
+      "day": 5,
+      "phase": 1,
+      "title": "Multi-head attention, causal masking, position",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d006",
+      "trackId": "genai-systems-engineering",
+      "day": 6,
+      "phase": 1,
+      "title": "The decoder block: residuals, norms, FFN, logits",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d007",
+      "trackId": "genai-systems-engineering",
+      "day": 7,
+      "phase": 1,
+      "title": "Build a tiny GPT and train it",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d008",
+      "trackId": "genai-systems-engineering",
+      "day": 8,
+      "phase": 1,
+      "title": "Training vs inference: two different machines",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d009",
+      "trackId": "genai-systems-engineering",
+      "day": 9,
+      "phase": 1,
+      "title": "Sampling: temperature, top-p, top-k, determinism",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d010",
+      "trackId": "genai-systems-engineering",
+      "day": 10,
+      "phase": 1,
+      "title": "The KV cache: why inference memory grows",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d011",
+      "trackId": "genai-systems-engineering",
+      "day": 11,
+      "phase": 1,
+      "title": "Long context: what it costs and what it buys",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d012",
+      "trackId": "genai-systems-engineering",
+      "day": 12,
+      "phase": 1,
+      "title": "Effective context: lost in the middle and context rot",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d013",
+      "trackId": "genai-systems-engineering",
+      "day": 13,
+      "phase": 1,
+      "title": "Beyond attention: SSMs, MoE and honest architecture claims",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d014",
+      "trackId": "genai-systems-engineering",
+      "day": 14,
+      "phase": 1,
+      "title": "Hallucination: a taxonomy, not a bug",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d015",
+      "trackId": "genai-systems-engineering",
+      "day": 15,
+      "phase": 1,
+      "title": "CAPSTONE (Phase 1) - Mini-GPT + an inference cost model",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d016",
+      "trackId": "genai-systems-engineering",
+      "day": 16,
+      "phase": 2,
+      "title": "Zero-shot, few-shot and in-context learning",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d017",
+      "trackId": "genai-systems-engineering",
+      "day": 17,
+      "phase": 2,
+      "title": "System prompts, roles and instruction hierarchy",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d018",
+      "trackId": "genai-systems-engineering",
+      "day": 18,
+      "phase": 2,
+      "title": "Chain-of-thought and when reasoning actually helps",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d019",
+      "trackId": "genai-systems-engineering",
+      "day": 19,
+      "phase": 2,
+      "title": "Self-consistency, verification and bounded retries",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d020",
+      "trackId": "genai-systems-engineering",
+      "day": 20,
+      "phase": 2,
+      "title": "Structured output: schemas and constrained decoding",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d021",
+      "trackId": "genai-systems-engineering",
+      "day": 21,
+      "phase": 2,
+      "title": "Prompt experiments: treat prompts like code",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [
+          "langfuse"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d022",
+      "trackId": "genai-systems-engineering",
+      "day": 22,
+      "phase": 2,
+      "title": "DSPy: programming, not prompting",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d023",
+      "trackId": "genai-systems-engineering",
+      "day": 23,
+      "phase": 2,
+      "title": "GEPA and automatic prompt optimisation",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d024",
+      "trackId": "genai-systems-engineering",
+      "day": 24,
+      "phase": 2,
+      "title": "Context engineering: the token budget as architecture",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d025",
+      "trackId": "genai-systems-engineering",
+      "day": 25,
+      "phase": 2,
+      "title": "Compaction, note-taking and long-horizon sessions",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d026",
+      "trackId": "genai-systems-engineering",
+      "day": 26,
+      "phase": 2,
+      "title": "Running models locally: Ollama and llama.cpp",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "ollama"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d027",
+      "trackId": "genai-systems-engineering",
+      "day": 27,
+      "phase": 2,
+      "title": "Serving at scale: vLLM, PagedAttention, continuous batching",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d028",
+      "trackId": "genai-systems-engineering",
+      "day": 28,
+      "phase": 2,
+      "title": "SGLang, prefix caching and structured output at throughput",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d029",
+      "trackId": "genai-systems-engineering",
+      "day": 29,
+      "phase": 2,
+      "title": "Cost and latency engineering",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d030",
+      "trackId": "genai-systems-engineering",
+      "day": 30,
+      "phase": 2,
+      "title": "CAPSTONE (Phase 2) - Optimised assistant with a cost budget",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d031",
+      "trackId": "genai-systems-engineering",
+      "day": 31,
+      "phase": 3,
+      "title": "Why RAG exists: parametric vs retrieved knowledge",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d032",
+      "trackId": "genai-systems-engineering",
+      "day": 32,
+      "phase": 3,
+      "title": "Ingestion: parsing, structure, metadata, provenance",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d033",
+      "trackId": "genai-systems-engineering",
+      "day": 33,
+      "phase": 3,
+      "title": "Chunking strategies: fixed, recursive, semantic, structural",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d034",
+      "trackId": "genai-systems-engineering",
+      "day": 34,
+      "phase": 3,
+      "title": "Late chunking, contextual retrieval, parent-child windows",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d035",
+      "trackId": "genai-systems-engineering",
+      "day": 35,
+      "phase": 3,
+      "title": "Choosing an embedding model",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d036",
+      "trackId": "genai-systems-engineering",
+      "day": 36,
+      "phase": 3,
+      "title": "Vector stores: pgvector, Qdrant, Chroma, FAISS",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [
+          "postgres",
+          "qdrant"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d037",
+      "trackId": "genai-systems-engineering",
+      "day": 37,
+      "phase": 3,
+      "title": "ANN indexes: HNSW, IVF and the recall-latency triangle",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d038",
+      "trackId": "genai-systems-engineering",
+      "day": 38,
+      "phase": 3,
+      "title": "Lexical retrieval: BM25, SPLADE and why keywords still win",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [
+          "postgres"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d039",
+      "trackId": "genai-systems-engineering",
+      "day": 39,
+      "phase": 3,
+      "title": "Hybrid search and Reciprocal Rank Fusion",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d040",
+      "trackId": "genai-systems-engineering",
+      "day": 40,
+      "phase": 3,
+      "title": "Reranking: cross-encoders and late interaction",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d041",
+      "trackId": "genai-systems-engineering",
+      "day": 41,
+      "phase": 3,
+      "title": "Query understanding: rewriting, HyDE, multi-query, routing",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d042",
+      "trackId": "genai-systems-engineering",
+      "day": 42,
+      "phase": 3,
+      "title": "Context construction: dedupe, order, cite, authorize",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d043",
+      "trackId": "genai-systems-engineering",
+      "day": 43,
+      "phase": 3,
+      "title": "Hierarchical and graph retrieval: RAPTOR and GraphRAG",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d044",
+      "trackId": "genai-systems-engineering",
+      "day": 44,
+      "phase": 3,
+      "title": "Measuring retrieval separately from generation",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d045",
+      "trackId": "genai-systems-engineering",
+      "day": 45,
+      "phase": 3,
+      "title": "CAPSTONE (Phase 3) - Measured hybrid-RAG service with citations",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d046",
+      "trackId": "genai-systems-engineering",
+      "day": 46,
+      "phase": 4,
+      "title": "Tool calling: schemas, arguments, execution boundary",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d047",
+      "trackId": "genai-systems-engineering",
+      "day": 47,
+      "phase": 4,
+      "title": "The ReAct loop: reason, act, observe, repeat",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d048",
+      "trackId": "genai-systems-engineering",
+      "day": 48,
+      "phase": 4,
+      "title": "Build an agent loop from scratch - no framework",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d049",
+      "trackId": "genai-systems-engineering",
+      "day": 49,
+      "phase": 4,
+      "title": "LangGraph: state machines, checkpoints, durability",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d050",
+      "trackId": "genai-systems-engineering",
+      "day": 50,
+      "phase": 4,
+      "title": "Agent memory: short-term, long-term, governance",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d051",
+      "trackId": "genai-systems-engineering",
+      "day": 51,
+      "phase": 4,
+      "title": "Planning, reflection and bounded autonomy",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d052",
+      "trackId": "genai-systems-engineering",
+      "day": 52,
+      "phase": 4,
+      "title": "Multi-agent orchestration: benefits and coordination costs",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d053",
+      "trackId": "genai-systems-engineering",
+      "day": 53,
+      "phase": 4,
+      "title": "Agentic RAG: adaptive retrieval, Self-RAG, CRAG",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d054",
+      "trackId": "genai-systems-engineering",
+      "day": 54,
+      "phase": 4,
+      "title": "MCP fundamentals: resources, prompts, tools",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d055",
+      "trackId": "genai-systems-engineering",
+      "day": 55,
+      "phase": 4,
+      "title": "The 2026-07-28 spec: stateless core and what changed",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d056",
+      "trackId": "genai-systems-engineering",
+      "day": 56,
+      "phase": 4,
+      "title": "Build an MCP server",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d057",
+      "trackId": "genai-systems-engineering",
+      "day": 57,
+      "phase": 4,
+      "title": "MCP clients, hosts and authorization",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d058",
+      "trackId": "genai-systems-engineering",
+      "day": 58,
+      "phase": 4,
+      "title": "MCP extensions: Apps and Tasks",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d059",
+      "trackId": "genai-systems-engineering",
+      "day": 59,
+      "phase": 4,
+      "title": "A2A and agent interoperability",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d060",
+      "trackId": "genai-systems-engineering",
+      "day": 60,
+      "phase": 4,
+      "title": "CAPSTONE (Phase 4) - MCP-native agent with an audit trail",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d061",
+      "trackId": "genai-systems-engineering",
+      "day": 61,
+      "phase": 5,
+      "title": "Golden sets: the dataset your system is judged on",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d062",
+      "trackId": "genai-systems-engineering",
+      "day": 62,
+      "phase": 5,
+      "title": "Component-level RAG evaluation in depth",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d063",
+      "trackId": "genai-systems-engineering",
+      "day": 63,
+      "phase": 5,
+      "title": "LLM-as-a-judge: calibration, bias, agreement",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d064",
+      "trackId": "genai-systems-engineering",
+      "day": 64,
+      "phase": 5,
+      "title": "DeepEval: metrics as pytest and CI eval gates",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d065",
+      "trackId": "genai-systems-engineering",
+      "day": 65,
+      "phase": 5,
+      "title": "Tracing with OpenTelemetry GenAI semantic conventions",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [
+          "otel-collector"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d066",
+      "trackId": "genai-systems-engineering",
+      "day": 66,
+      "phase": 5,
+      "title": "Langfuse and Phoenix: the single pane of glass",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "docker"
+        ],
+        "models": [],
+        "services": [
+          "langfuse",
+          "phoenix",
+          "otel-collector"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d067",
+      "trackId": "genai-systems-engineering",
+      "day": 67,
+      "phase": 5,
+      "title": "Online evaluation, drift and production feedback",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d068",
+      "trackId": "genai-systems-engineering",
+      "day": 68,
+      "phase": 5,
+      "title": "Agent evaluation: trajectory, tool correctness, task completion",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d069",
+      "trackId": "genai-systems-engineering",
+      "day": 69,
+      "phase": 5,
+      "title": "Prompt injection: direct, indirect, and why filtering fails",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d070",
+      "trackId": "genai-systems-engineering",
+      "day": 70,
+      "phase": 5,
+      "title": "Red-teaming your own system",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d071",
+      "trackId": "genai-systems-engineering",
+      "day": 71,
+      "phase": 5,
+      "title": "OWASP Top 10 for LLM Applications 2026",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d072",
+      "trackId": "genai-systems-engineering",
+      "day": 72,
+      "phase": 5,
+      "title": "OWASP Agentic Top 10 (ASI01-ASI10) and least agency",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d073",
+      "trackId": "genai-systems-engineering",
+      "day": 73,
+      "phase": 5,
+      "title": "Guardrails and defence in depth",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d074",
+      "trackId": "genai-systems-engineering",
+      "day": 74,
+      "phase": 5,
+      "title": "Design patterns that structurally resist injection",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d075",
+      "trackId": "genai-systems-engineering",
+      "day": 75,
+      "phase": 5,
+      "title": "CAPSTONE (Phase 5) - Red-teamed, gated, fully traced assistant",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d076",
+      "trackId": "genai-systems-engineering",
+      "day": 76,
+      "phase": 6,
+      "title": "The decision: prompt vs RAG vs fine-tune vs distil",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d077",
+      "trackId": "genai-systems-engineering",
+      "day": 77,
+      "phase": 6,
+      "title": "Datasets: curation, chat templates, loss masking",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d078",
+      "trackId": "genai-systems-engineering",
+      "day": 78,
+      "phase": 6,
+      "title": "LoRA: the low-rank update, mechanically",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d079",
+      "trackId": "genai-systems-engineering",
+      "day": 79,
+      "phase": 6,
+      "title": "QLoRA and DoRA: 4-bit bases, better adapters",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d080",
+      "trackId": "genai-systems-engineering",
+      "day": 80,
+      "phase": 6,
+      "title": "Run a real supervised fine-tune with TRL",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d081",
+      "trackId": "genai-systems-engineering",
+      "day": 81,
+      "phase": 6,
+      "title": "Evaluating a fine-tune honestly",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d082",
+      "trackId": "genai-systems-engineering",
+      "day": 82,
+      "phase": 6,
+      "title": "Preference alignment: RLHF and reward models",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d083",
+      "trackId": "genai-systems-engineering",
+      "day": 83,
+      "phase": 6,
+      "title": "DPO: preference optimisation without a reward model",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d084",
+      "trackId": "genai-systems-engineering",
+      "day": 84,
+      "phase": 6,
+      "title": "GRPO and verifiable-reward RL",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d085",
+      "trackId": "genai-systems-engineering",
+      "day": 85,
+      "phase": 6,
+      "title": "Distillation, small models and quantisation",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d086",
+      "trackId": "genai-systems-engineering",
+      "day": 86,
+      "phase": 6,
+      "title": "Serving adapters: merging, multi-LoRA, rollout and rollback",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d087",
+      "trackId": "genai-systems-engineering",
+      "day": 87,
+      "phase": 6,
+      "title": "Governance: NIST AI RMF, ISO/IEC 42001, EU AI Act",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d088",
+      "trackId": "genai-systems-engineering",
+      "day": 88,
+      "phase": 6,
+      "title": "Reliability engineering: SLOs, fallbacks, capacity",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d089",
+      "trackId": "genai-systems-engineering",
+      "day": 89,
+      "phase": 6,
+      "title": "MASTERY CAPSTONE - The secure enterprise copilot",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "genai-systems-engineering/d090",
+      "trackId": "genai-systems-engineering",
+      "day": 90,
+      "phase": 6,
+      "title": "Teach it and keep improving",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d001",
+      "trackId": "ai-architecture",
+      "day": 1,
+      "phase": 1,
+      "title": "What an AI agent actually is: the four execution zones",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d002",
+      "trackId": "ai-architecture",
+      "day": 2,
+      "phase": 1,
+      "title": "The ten-layer production agent architecture",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d003",
+      "trackId": "ai-architecture",
+      "day": 3,
+      "phase": 1,
+      "title": "The agent loop from first principles",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d004",
+      "trackId": "ai-architecture",
+      "day": 4,
+      "phase": 1,
+      "title": "Workflows vs. agents: should this be an agent at all?",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d005",
+      "trackId": "ai-architecture",
+      "day": 5,
+      "phase": 1,
+      "title": "HTTP, JSON and JSON Schema: the contract layer",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d006",
+      "trackId": "ai-architecture",
+      "day": 6,
+      "phase": 1,
+      "title": "Async, timeouts, retries and idempotency in agent code",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d007",
+      "trackId": "ai-architecture",
+      "day": 7,
+      "phase": 1,
+      "title": "Your first raw tool loop — no framework",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d008",
+      "trackId": "ai-architecture",
+      "day": 8,
+      "phase": 1,
+      "title": "Structured output: forcing the model into a schema",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d009",
+      "trackId": "ai-architecture",
+      "day": 9,
+      "phase": 1,
+      "title": "Task decomposition: from use case to task classes",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "docker"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d010",
+      "trackId": "ai-architecture",
+      "day": 10,
+      "phase": 1,
+      "title": "The control table: which control for which situation",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d011",
+      "trackId": "ai-architecture",
+      "day": 11,
+      "phase": 1,
+      "title": "Autonomy boundaries and the deterministic zone",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d012",
+      "trackId": "ai-architecture",
+      "day": 12,
+      "phase": 1,
+      "title": "Failure taxonomy: classifying what actually broke",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d013",
+      "trackId": "ai-architecture",
+      "day": 13,
+      "phase": 1,
+      "title": "Success criteria and your first golden set",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d014",
+      "trackId": "ai-architecture",
+      "day": 14,
+      "phase": 1,
+      "title": "Unit economics: tokens, latency and cost per task",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d015",
+      "trackId": "ai-architecture",
+      "day": 15,
+      "phase": 1,
+      "title": "CAPSTONE (Phase 1) — the frameworkless structured analyst",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d016",
+      "trackId": "ai-architecture",
+      "day": 16,
+      "phase": 2,
+      "title": "The context window as a finite resource",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d017",
+      "trackId": "ai-architecture",
+      "day": 17,
+      "phase": 2,
+      "title": "Just-in-time context vs. pre-loading",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d018",
+      "trackId": "ai-architecture",
+      "day": 18,
+      "phase": 2,
+      "title": "Prompt engineering as an engineering process",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d019",
+      "trackId": "ai-architecture",
+      "day": 19,
+      "phase": 2,
+      "title": "System prompts, instructions and example design",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d020",
+      "trackId": "ai-architecture",
+      "day": 20,
+      "phase": 2,
+      "title": "Structured outputs II: schema design under pressure",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d021",
+      "trackId": "ai-architecture",
+      "day": 21,
+      "phase": 2,
+      "title": "Tool calling as an interface contract",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d022",
+      "trackId": "ai-architecture",
+      "day": 22,
+      "phase": 2,
+      "title": "Writing tool descriptions models actually use correctly",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d023",
+      "trackId": "ai-architecture",
+      "day": 23,
+      "phase": 2,
+      "title": "Read tools vs. write tools: the side-effect boundary",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d024",
+      "trackId": "ai-architecture",
+      "day": 24,
+      "phase": 2,
+      "title": "Tool errors, timeouts and idempotency in practice",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d025",
+      "trackId": "ai-architecture",
+      "day": 25,
+      "phase": 2,
+      "title": "Human-in-the-loop approval for irreversible actions",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d026",
+      "trackId": "ai-architecture",
+      "day": 26,
+      "phase": 2,
+      "title": "Model selection: capability, latency and cost",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d027",
+      "trackId": "ai-architecture",
+      "day": 27,
+      "phase": 2,
+      "title": "Model routing and graceful fallback",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d028",
+      "trackId": "ai-architecture",
+      "day": 28,
+      "phase": 2,
+      "title": "Reasoning models, reasoning effort and when thinking pays",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d029",
+      "trackId": "ai-architecture",
+      "day": 29,
+      "phase": 2,
+      "title": "Provider portability: port your agent to a second API",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d030",
+      "trackId": "ai-architecture",
+      "day": 30,
+      "phase": 2,
+      "title": "CAPSTONE (Phase 2) — the tool-using support agent with approvals",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d031",
+      "trackId": "ai-architecture",
+      "day": 31,
+      "phase": 3,
+      "title": "Four kinds of state: context, session, memory, knowledge",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d032",
+      "trackId": "ai-architecture",
+      "day": 32,
+      "phase": 3,
+      "title": "The RAG paper: parametric and non-parametric memory",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d033",
+      "trackId": "ai-architecture",
+      "day": 33,
+      "phase": 3,
+      "title": "Ingestion: sources, parsing and cleaning",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d034",
+      "trackId": "ai-architecture",
+      "day": 34,
+      "phase": 3,
+      "title": "Chunking strategies and why they set your ceiling",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d035",
+      "trackId": "ai-architecture",
+      "day": 35,
+      "phase": 3,
+      "title": "Metadata design: the schema that makes retrieval governable",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d036",
+      "trackId": "ai-architecture",
+      "day": 36,
+      "phase": 3,
+      "title": "Embeddings and the vector index",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d037",
+      "trackId": "ai-architecture",
+      "day": 37,
+      "phase": 3,
+      "title": "Keyword retrieval and BM25: the half everyone skips",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d038",
+      "trackId": "ai-architecture",
+      "day": 38,
+      "phase": 3,
+      "title": "Hybrid retrieval and fusion",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d039",
+      "trackId": "ai-architecture",
+      "day": 39,
+      "phase": 3,
+      "title": "Filtered retrieval and tenant-aware access control",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d040",
+      "trackId": "ai-architecture",
+      "day": 40,
+      "phase": 3,
+      "title": "Reranking with cross-encoders and late interaction",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d041",
+      "trackId": "ai-architecture",
+      "day": 41,
+      "phase": 3,
+      "title": "Query understanding: rewriting, decomposition and expansion",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d042",
+      "trackId": "ai-architecture",
+      "day": 42,
+      "phase": 3,
+      "title": "Context assembly and the ordering problem",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d043",
+      "trackId": "ai-architecture",
+      "day": 43,
+      "phase": 3,
+      "title": "Citations and grounded answers",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d044",
+      "trackId": "ai-architecture",
+      "day": 44,
+      "phase": 3,
+      "title": "Retrieval evaluation and the ten-cause RAG diagnosis",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d045",
+      "trackId": "ai-architecture",
+      "day": 45,
+      "phase": 3,
+      "title": "CAPSTONE (Phase 3) — the tenant-aware enterprise policy analyst",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "git"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d046",
+      "trackId": "ai-architecture",
+      "day": 46,
+      "phase": 4,
+      "title": "MCP: the protocol and its primitives",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d047",
+      "trackId": "ai-architecture",
+      "day": 47,
+      "phase": 4,
+      "title": "Build an MCP server: two read-only tools",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d048",
+      "trackId": "ai-architecture",
+      "day": 48,
+      "phase": 4,
+      "title": "MCP clients, transports and the stateless core",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d049",
+      "trackId": "ai-architecture",
+      "day": 49,
+      "phase": 4,
+      "title": "MCP authorization and enterprise hardening",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d050",
+      "trackId": "ai-architecture",
+      "day": 50,
+      "phase": 4,
+      "title": "Wrapping an enterprise REST API as an MCP server",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d051",
+      "trackId": "ai-architecture",
+      "day": 51,
+      "phase": 4,
+      "title": "Graph orchestration: nodes, edges and explicit state",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d052",
+      "trackId": "ai-architecture",
+      "day": 52,
+      "phase": 4,
+      "title": "Persistence and checkpoints: threads and stores",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d053",
+      "trackId": "ai-architecture",
+      "day": 53,
+      "phase": 4,
+      "title": "Interrupts: human-in-the-loop as a graph primitive",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d054",
+      "trackId": "ai-architecture",
+      "day": 54,
+      "phase": 4,
+      "title": "Durable execution: replay, determinism and side effects",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d055",
+      "trackId": "ai-architecture",
+      "day": 55,
+      "phase": 4,
+      "title": "Workflow engines: workflows versus activities",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d056",
+      "trackId": "ai-architecture",
+      "day": 56,
+      "phase": 4,
+      "title": "Long-running agents: waiting, signals and timers",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d057",
+      "trackId": "ai-architecture",
+      "day": 57,
+      "phase": 4,
+      "title": "Multi-agent patterns: supervisor, router, parallel, planner/executor",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d058",
+      "trackId": "ai-architecture",
+      "day": 58,
+      "phase": 4,
+      "title": "Contracts between agents, and when not to add another agent",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d059",
+      "trackId": "ai-architecture",
+      "day": 59,
+      "phase": 4,
+      "title": "A2A: agent cards, delegation and interoperability",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d060",
+      "trackId": "ai-architecture",
+      "day": 60,
+      "phase": 4,
+      "title": "CAPSTONE (Phase 4) — the durable, human-approved transaction agent",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d061",
+      "trackId": "ai-architecture",
+      "day": 61,
+      "phase": 5,
+      "title": "Logs, metrics, traces, evaluations: four different questions",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d062",
+      "trackId": "ai-architecture",
+      "day": 62,
+      "phase": 5,
+      "title": "Instrumenting with OpenTelemetry GenAI conventions",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [
+          "otel-collector"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d063",
+      "trackId": "ai-architecture",
+      "day": 63,
+      "phase": 5,
+      "title": "Reading a trace: finding the step that failed",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d064",
+      "trackId": "ai-architecture",
+      "day": 64,
+      "phase": 5,
+      "title": "The production dashboard: nine dimensions worth monitoring",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d065",
+      "trackId": "ai-architecture",
+      "day": 65,
+      "phase": 5,
+      "title": "Building the evaluation dataset that drives development",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d066",
+      "trackId": "ai-architecture",
+      "day": 66,
+      "phase": 5,
+      "title": "Offline evaluation: metrics, graders and LLM-as-a-judge",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d067",
+      "trackId": "ai-architecture",
+      "day": 67,
+      "phase": 5,
+      "title": "Judge calibration and the limits of model graders",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d068",
+      "trackId": "ai-architecture",
+      "day": 68,
+      "phase": 5,
+      "title": "Trajectory and tool-correctness evaluation",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d069",
+      "trackId": "ai-architecture",
+      "day": 69,
+      "phase": 5,
+      "title": "Eval gates in CI: blocking bad changes automatically",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d070",
+      "trackId": "ai-architecture",
+      "day": 70,
+      "phase": 5,
+      "title": "Online evaluation and production sampling",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d071",
+      "trackId": "ai-architecture",
+      "day": 71,
+      "phase": 5,
+      "title": "The agent threat model: OWASP LLM and agentic risks",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d072",
+      "trackId": "ai-architecture",
+      "day": 72,
+      "phase": 5,
+      "title": "Prompt injection and defence in depth",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d073",
+      "trackId": "ai-architecture",
+      "day": 73,
+      "phase": 5,
+      "title": "Least privilege, allow-lists and authorization design",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d074",
+      "trackId": "ai-architecture",
+      "day": 74,
+      "phase": 5,
+      "title": "Red-teaming your agent",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d075",
+      "trackId": "ai-architecture",
+      "day": 75,
+      "phase": 5,
+      "title": "CAPSTONE (Phase 5) — the evaluated, instrumented, hardened agent",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d076",
+      "trackId": "ai-architecture",
+      "day": 76,
+      "phase": 6,
+      "title": "Containerizing the agent stack",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv",
+          "docker"
+        ],
+        "models": [],
+        "services": [
+          "postgres",
+          "qdrant",
+          "otel-collector"
+        ],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d077",
+      "trackId": "ai-architecture",
+      "day": 77,
+      "phase": 6,
+      "title": "Secrets management and credential hygiene",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d078",
+      "trackId": "ai-architecture",
+      "day": 78,
+      "phase": 6,
+      "title": "CI/CD for agents: the deployment pipeline",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d079",
+      "trackId": "ai-architecture",
+      "day": 79,
+      "phase": 6,
+      "title": "Environments, staged rollout and safe release",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d080",
+      "trackId": "ai-architecture",
+      "day": 80,
+      "phase": 6,
+      "title": "Scaling: concurrency, queues, rate limits and backpressure",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d081",
+      "trackId": "ai-architecture",
+      "day": 81,
+      "phase": 6,
+      "title": "Cost and latency optimization",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d082",
+      "trackId": "ai-architecture",
+      "day": 82,
+      "phase": 6,
+      "title": "The improvement flywheel: production failure to regression test",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d083",
+      "trackId": "ai-architecture",
+      "day": 83,
+      "phase": 6,
+      "title": "Feedback capture and labelling operations",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d084",
+      "trackId": "ai-architecture",
+      "day": 84,
+      "phase": 6,
+      "title": "Governance: AI RMF, the GenAI Profile and audit evidence",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d085",
+      "trackId": "ai-architecture",
+      "day": 85,
+      "phase": 6,
+      "title": "Incident response for agent systems",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d086",
+      "trackId": "ai-architecture",
+      "day": 86,
+      "phase": 6,
+      "title": "Architecture review: reading and critiquing an agent design",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d087",
+      "trackId": "ai-architecture",
+      "day": 87,
+      "phase": 6,
+      "title": "Framework selection without framework lock-in",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d088",
+      "trackId": "ai-architecture",
+      "day": 88,
+      "phase": 6,
+      "title": "MASTERY CAPSTONE I — the enterprise AI operations analyst",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d089",
+      "trackId": "ai-architecture",
+      "day": 89,
+      "phase": 6,
+      "title": "MASTERY CAPSTONE II — measure it against the rubric",
+      "isCapstone": false,
+      "fidelityModes": [
+        "full",
+        "scaled",
+        "simulation"
+      ],
+      "security": "local_write",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    },
+    {
+      "labId": "ai-architecture/d090",
+      "trackId": "ai-architecture",
+      "day": 90,
+      "phase": 6,
+      "title": "Teach it & keep improving",
+      "isCapstone": true,
+      "fidelityModes": [
+        "full"
+      ],
+      "security": "read_only",
+      "requires": {
+        "components": [
+          "uv"
+        ],
+        "models": [],
+        "services": [],
+        "network": "download_only"
+      }
+    }
+  ]
+}

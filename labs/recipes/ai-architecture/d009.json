@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d009",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 9,
+  "phase": 1,
+  "title": "Task decomposition: from use case to task classes",
+  "sourceHash": "6aeaaf817c8933983fdd1c1291cf9a7f7b591ad8c0d06c4c3210ea20978b4f0a",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d009/s1",
+      "index": 1,
+      "text": "Choose the use case you will carry for all 90 days — ideally from your own domain — and write it as one paragraph.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d009/s2",
+      "index": 2,
+      "text": "Decompose it into task classes; list every distinct thing the system must do.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d009/s3",
+      "index": 3,
+      "text": "Write the full eight-field specification for at least four actions, including one irreversible write.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d009/s4",
+      "index": 4,
+      "text": "Mark each action R/D/C/X against the four zones from Day 1 and check for zone confusion.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d009/s5",
+      "index": 5,
+      "text": "Have someone else read the specs and tell you what is ambiguous; fix those lines.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d009/s1",
+        "instruction": "Choose the use case you will carry for all 90 days — ideally from your own domain — and write it as one paragraph.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d009/s2",
+        "instruction": "Decompose it into task classes; list every distinct thing the system must do.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d009/s3",
+        "instruction": "Write the full eight-field specification for at least four actions, including one irreversible write.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d009/s4",
+        "instruction": "Mark each action R/D/C/X against the four zones from Day 1 and check for zone confusion.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d009/s5",
+        "instruction": "Have someone else read the specs and tell you what is ambiguous; fix those lines."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d009/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d009/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d009/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d009/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d009/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d009/build",
+        "description": "A committed SPEC.md with your use case, its task classes, and eight-field specifications for at least four actions including one irreversible write. This document drives the rest of the course.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "docker"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "69ed6183226bac15d87fec19fa25c2b2b25beea057d58c8d6c760cf017a9bafc"
+}

@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d070",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 70,
+  "phase": 5,
+  "title": "Online evaluation and production sampling",
+  "sourceHash": "45f4618a7a40294f0f6546c2b01a3c852918a8f6cb060c99deefb6d4d1585c33",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d070/s1",
+      "index": 1,
+      "text": "Sample production (or replayed) traffic and run your graders against it, writing scores back onto traces.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d070/s2",
+      "index": 2,
+      "text": "Capture explicit user feedback and at least two implicit signals; attach both to the trace.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d070/s3",
+      "index": 3,
+      "text": "Compare online scores against offline scores for the same version and quantify the gap.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d070/s4",
+      "index": 4,
+      "text": "Implement targeted sampling that oversamples high-risk and escalated runs.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d070/s5",
+      "index": 5,
+      "text": "Promote 20 low-scoring production runs into your offline dataset as labelled cases.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d070/s1",
+        "instruction": "Sample production (or replayed) traffic and run your graders against it, writing scores back onto traces.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d070/s2",
+        "instruction": "Capture explicit user feedback and at least two implicit signals; attach both to the trace.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d070/s3",
+        "instruction": "Compare online scores against offline scores for the same version and quantify the gap.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d070/s4",
+        "instruction": "Implement targeted sampling that oversamples high-risk and escalated runs.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d070/s5",
+        "instruction": "Promote 20 low-scoring production runs into your offline dataset as labelled cases.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d070/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d070/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d070/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d070/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d070/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d070/build",
+        "description": "Online evaluation running on sampled traffic with scores written to traces, explicit and implicit feedback captured, a quantified online-versus-offline gap, targeted sampling for high-risk runs, and 20 production failures promoted into your dataset.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "056caaf68933b30254dbdc3824505aa3429c53a03f2c1bce71df5f3e7f9070cf"
+}

@@ -1,0 +1,223 @@
+{
+  "labId": "ai-architecture/d029",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 29,
+  "phase": 2,
+  "title": "Provider portability: port your agent to a second API",
+  "sourceHash": "92df5cf5a7401aed0b5aebb5f30acbe3ea8789160d313c7145146805131702c6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d029/s1",
+      "index": 1,
+      "text": "Define a provider adapter interface covering messages, tools, structured output, streaming and finish reasons.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d029/s2",
+      "index": 2,
+      "text": "Implement it for your current provider, then for a second one.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d029/s3",
+      "index": 3,
+      "text": "Run the full golden set against both and record the score gap per task class.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d029/s4",
+      "index": 4,
+      "text": "Count the lines changed outside the adapter — that number is your portability score.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d029/s5",
+      "index": 5,
+      "text": "Read one vendor's deprecations page and add any dates that affect you to a calendar reminder.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d029/s1",
+        "instruction": "Define a provider adapter interface covering messages, tools, structured output, streaming and finish reasons.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d029/s2",
+        "instruction": "Implement it for your current provider, then for a second one.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d029/s3",
+        "instruction": "Run the full golden set against both and record the score gap per task class.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d029/s4",
+        "instruction": "Count the lines changed outside the adapter — that number is your portability score.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d029/s5",
+        "instruction": "Read one vendor's deprecations page and add any dates that affect you to a calendar reminder.",
+        "resources": [
+          {
+            "label": "YouTube: LLM provider abstraction layer multi provider agent architecture (newest)",
+            "url": "https://www.youtube.com/results?search_query=LLM+provider+abstraction+layer+multi+provider+agent+architecture&sp=CAI%253D"
+          },
+          {
+            "label": "OpenAI — deprecations (Assistants API sunset, 26 Aug 2026)",
+            "url": "https://developers.openai.com/api/docs/deprecations"
+          },
+          {
+            "label": "OpenAI — Assistants to Responses migration guide",
+            "url": "https://developers.openai.com/api/docs/assistants/migration"
+          },
+          {
+            "label": "Microsoft Agent Framework — provider-agnostic agent and tool abstractions",
+            "url": "https://learn.microsoft.com/en-us/agent-framework/overview/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d029/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d029/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d029/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d029/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d029/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d029/build",
+        "description": "A provider adapter with two working implementations, a two-provider golden-set comparison per task class, and a stated portability score (lines changed outside the adapter).",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact",
+    "acknowledgement_with_source_ref"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "9136400eaba3f05d26d5c41dc6317f1b4357b3bf0bb6fb5b4e8507d8a3cd26c8"
+}

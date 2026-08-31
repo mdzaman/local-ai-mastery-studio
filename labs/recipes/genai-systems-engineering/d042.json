@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d042",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 42,
+  "phase": 3,
+  "title": "Context construction: dedupe, order, cite, authorize",
+  "sourceHash": "4b118265db4d315fc19744d426579efd7e3924dfbd93d653a21c1ed210930aee",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d042/s1",
+      "index": 1,
+      "text": "Add near-duplicate removal by cosine threshold before context construction; count what it drops.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d042/s2",
+      "index": 2,
+      "text": "Test three orderings (best-first, best-last, best-at-both-ends) and measure answer accuracy.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d042/s3",
+      "index": 3,
+      "text": "Emit citation markers keyed to chunk IDs and write a verifier that rejects unknown IDs.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d042/s4",
+      "index": 4,
+      "text": "Re-apply the permission filter at construction time and log any discrepancy with retrieval.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d042/s5",
+      "index": 5,
+      "text": "Cap the evidence budget and confirm a long candidate set is truncated by rank, not arbitrarily.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d042/s1",
+        "instruction": "Add near-duplicate removal by cosine threshold before context construction; count what it drops.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d042/s2",
+        "instruction": "Test three orderings (best-first, best-last, best-at-both-ends) and measure answer accuracy.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d042/s3",
+        "instruction": "Emit citation markers keyed to chunk IDs and write a verifier that rejects unknown IDs.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d042/s4",
+        "instruction": "Re-apply the permission filter at construction time and log any discrepancy with retrieval.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d042/s5",
+        "instruction": "Cap the evidence budget and confirm a long candidate set is truncated by rank, not arbitrarily.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d042/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d042/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d042/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d042/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d042/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d042/build",
+        "description": "A context builder with dedupe, tested ordering policy, a citation verifier that fails on unknown IDs, and a fixed evidence budget - with the accuracy delta from ordering recorded.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "b3989d27e50f3ed180681c3e27ec4496e478904f295a0d45ac41d25e0ba50153"
+}

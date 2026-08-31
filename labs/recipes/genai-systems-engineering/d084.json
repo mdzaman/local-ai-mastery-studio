@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d084",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 84,
+  "phase": 6,
+  "title": "GRPO and verifiable-reward RL",
+  "sourceHash": "86bea9e5212be04107468be3da18f9a48c3b3955dedb922ace23a2b42c1868e3",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d084/s1",
+      "index": 1,
+      "text": "Pick a task with a deterministic checker (JSON schema validity or a unit test suite).",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d084/s2",
+      "index": 2,
+      "text": "Write the reward function and adversarially test it - can you score 1.0 without solving the task?",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d084/s3",
+      "index": 3,
+      "text": "Run a short GRPO job with TRL or Unsloth on a small model.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d084/s4",
+      "index": 4,
+      "text": "Track reward and a held-out task metric together; watch for divergence between them.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d084/s5",
+      "index": 5,
+      "text": "Write down the compute cost and whether SFT would have got you there cheaper.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d084/s1",
+        "instruction": "Pick a task with a deterministic checker (JSON schema validity or a unit test suite).",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d084/s2",
+        "instruction": "Write the reward function and adversarially test it - can you score 1.0 without solving the task?",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d084/s3",
+        "instruction": "Run a short GRPO job with TRL or Unsloth on a small model.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d084/s4",
+        "instruction": "Track reward and a held-out task metric together; watch for divergence between them.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d084/s5",
+        "instruction": "Write down the compute cost and whether SFT would have got you there cheaper.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d084/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d084/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d084/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d084/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d084/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d084/build",
+        "description": "A GRPO run on a verifier-backed task with an adversarially tested reward function, reward-vs-task-metric curves, and a cost comparison against plain SFT.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a7a99b970341916a6b68f86ca9b15575433ea1a24fb65bdf346201bc928a6223"
+}

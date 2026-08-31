@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d003",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 3,
+  "phase": 1,
+  "title": "The agent loop from first principles",
+  "sourceHash": "f23de5e4d7965460b327b9dc2379702e2e1ce9387af4a9b46c9a01892c32dd88",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d003/s1",
+      "index": 1,
+      "text": "Pick one provider API and make a raw HTTP call with curl — no SDK — and read the full JSON response field by field.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d003/s2",
+      "index": 2,
+      "text": "Add a single tool schema to the request and prompt so the model must call it; inspect the tool-call block in the raw response.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d003/s3",
+      "index": 3,
+      "text": "Write ~40 lines of Python that executes the requested function locally and sends the result back for a final answer.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d003/s4",
+      "index": 4,
+      "text": "Print the full message history after each turn and confirm you can point at where state lives.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d003/s5",
+      "index": 5,
+      "text": "Add an explicit max-turn stop condition and a total-token counter; trigger the stop deliberately.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d003/s1",
+        "instruction": "Pick one provider API and make a raw HTTP call with curl — no SDK — and read the full JSON response field by field.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d003/s2",
+        "instruction": "Add a single tool schema to the request and prompt so the model must call it; inspect the tool-call block in the raw response.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d003/s3",
+        "instruction": "Write ~40 lines of Python that executes the requested function locally and sends the result back for a final answer.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d003/s4",
+        "instruction": "Print the full message history after each turn and confirm you can point at where state lives.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d003/s5",
+        "instruction": "Add an explicit max-turn stop condition and a total-token counter; trigger the stop deliberately.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d003/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d003/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d003/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d003/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d003/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d003/build",
+        "description": "A single Python file under 80 lines that completes a full tool round trip against a real model API, prints the message history after every turn, and exits on an explicit stop condition. No frameworks.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "ba3915429e44fea11b28a792469f20fecbc0be7c06fb4aa90e5980c70106b1fa"
+}

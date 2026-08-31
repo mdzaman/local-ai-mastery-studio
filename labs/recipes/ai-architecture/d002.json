@@ -1,0 +1,203 @@
+{
+  "labId": "ai-architecture/d002",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 2,
+  "phase": 1,
+  "title": "The ten-layer production agent architecture",
+  "sourceHash": "88e2ed6d7dad34629de521b8dbb9b8650866e24c9a47e582b0a05cc64e6944da",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d002/s1",
+      "index": 1,
+      "text": "Draw the ten layers as a vertical stack in a diagram file (Mermaid or draw.io) and write the governing question next to each.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d002/s2",
+      "index": 2,
+      "text": "For each layer, name one implementation you have heard of and mark whether you have ever used it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d002/s3",
+      "index": 3,
+      "text": "Add MCP, A2A, durable execution and evaluation to the diagram in the right places.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d002/s4",
+      "index": 4,
+      "text": "Pick your deep stack for the whole course — one implementation per layer — and record it in DECISIONS.md with a one-line reason each.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d002/s5",
+      "index": 5,
+      "text": "Write down three things you will deliberately NOT compare this course (e.g. four vector databases) and why.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d002/s1",
+        "instruction": "Draw the ten layers as a vertical stack in a diagram file (Mermaid or draw.io) and write the governing question next to each.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d002/s2",
+        "instruction": "For each layer, name one implementation you have heard of and mark whether you have ever used it.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d002/s3",
+        "instruction": "Add MCP, A2A, durable execution and evaluation to the diagram in the right places.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d002/s4",
+        "instruction": "Pick your deep stack for the whole course — one implementation per layer — and record it in DECISIONS.md with a one-line reason each.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d002/s5",
+        "instruction": "Write down three things you will deliberately NOT compare this course (e.g. four vector databases) and why.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d002/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d002/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d002/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d002/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d002/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d002/build",
+        "description": "A committed architecture diagram of all ten layers with your chosen implementation named in each box, plus a 'not comparing' list. This diagram becomes the map you fill in for the rest of the course.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "5cebee049dfa4591d190563466df77112075955b9bf3d4d4a8621fbd4d94b054"
+}

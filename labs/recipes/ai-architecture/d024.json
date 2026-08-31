@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d024",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 24,
+  "phase": 2,
+  "title": "Tool errors, timeouts and idempotency in practice",
+  "sourceHash": "16c244f0f2c2d29083707456f8c0708e5f21f7904e51b5a252cd5d2b0809fbbe",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d024/s1",
+      "index": 1,
+      "text": "Build an error taxonomy for your tools and map every exception type to a class.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d024/s2",
+      "index": 2,
+      "text": "Implement a circuit breaker around your flakiest tool; force it open with simulated failures and observe recovery.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d024/s3",
+      "index": 3,
+      "text": "Add an error budget per run: abort to human review after three tool failures, with the reason.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d024/s4",
+      "index": 4,
+      "text": "Return partial results explicitly (with a truncated flag) instead of silently cutting data.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d024/s5",
+      "index": 5,
+      "text": "Replay your failure log from Day 12 and confirm each now produces a clean, classified, actionable outcome.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d024/s1",
+        "instruction": "Build an error taxonomy for your tools and map every exception type to a class.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d024/s2",
+        "instruction": "Implement a circuit breaker around your flakiest tool; force it open with simulated failures and observe recovery.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d024/s3",
+        "instruction": "Add an error budget per run: abort to human review after three tool failures, with the reason.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d024/s4",
+        "instruction": "Return partial results explicitly (with a truncated flag) instead of silently cutting data.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d024/s5",
+        "instruction": "Replay your failure log from Day 12 and confirm each now produces a clean, classified, actionable outcome.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d024/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d024/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d024/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d024/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d024/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d024/build",
+        "description": "A hardened capability layer with a classified error taxonomy, a working circuit breaker, per-run error budgets, honest partial results, and a replay of your Day 12 failures showing clean handling for each.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "aaef8eec52f57f3ee07c9d77091ba356af235b01297e8bd8cb27bb78893bec40"
+}

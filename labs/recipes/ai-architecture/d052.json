@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d052",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 52,
+  "phase": 4,
+  "title": "Persistence and checkpoints: threads and stores",
+  "sourceHash": "ed8f93019c2b7e0bc5064c02cdecbce48c083593beee19372d3a3140d782be5a",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d052/s1",
+      "index": 1,
+      "text": "Wire a durable checkpointer (a real database, not in-memory) into your graph.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d052/s2",
+      "index": 2,
+      "text": "Start a long run, kill the process mid-execution, restart, and resume from the last checkpoint.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d052/s3",
+      "index": 3,
+      "text": "Inspect the state history for a thread and write down exactly what is stored at each step.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d052/s4",
+      "index": 4,
+      "text": "Add a cross-thread store for user-level facts and demonstrate reading it in a fresh thread.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d052/s5",
+      "index": 5,
+      "text": "Use time travel to rerun from a checkpoint with a modified state and observe the divergence.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d052/s1",
+        "instruction": "Wire a durable checkpointer (a real database, not in-memory) into your graph.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d052/s2",
+        "instruction": "Start a long run, kill the process mid-execution, restart, and resume from the last checkpoint.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d052/s3",
+        "instruction": "Inspect the state history for a thread and write down exactly what is stored at each step.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d052/s4",
+        "instruction": "Add a cross-thread store for user-level facts and demonstrate reading it in a fresh thread.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d052/s5",
+        "instruction": "Use time travel to rerun from a checkpoint with a modified state and observe the divergence.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d052/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d052/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d052/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d052/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d052/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d052/build",
+        "description": "A durable checkpointer in production configuration, a demonstrated crash-and-resume, a documented state-history inspection, a working cross-thread store, and one time-travel replay showing divergence.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6938f3d1737ccfbc7e6f2c3784ecde172fec2c99ba8868ef7f40fd3620410ae1"
+}

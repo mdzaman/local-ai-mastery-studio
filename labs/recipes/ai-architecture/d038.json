@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d038",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 38,
+  "phase": 3,
+  "title": "Hybrid retrieval and fusion",
+  "sourceHash": "4ac8822fc652fce602cf533de9ddde98604253739ba126e1b9add19df7c539f2",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d038/s1",
+      "index": 1,
+      "text": "Implement RRF over your dense and lexical result lists and measure recall@10 against dense-only.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d038/s2",
+      "index": 2,
+      "text": "Implement the prefetch pattern: lexical narrows to ~200 candidates, dense ranks within them.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d038/s3",
+      "index": 3,
+      "text": "Apply a metadata filter inside the prefetch and confirm expensive stages never see filtered-out documents.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d038/s4",
+      "index": 4,
+      "text": "Split your queries into tune and holdout sets; tune fusion on one and report on the other.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d038/s5",
+      "index": 5,
+      "text": "Chart recall and p95 latency for dense-only, lexical-only, RRF and prefetch.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d038/s1",
+        "instruction": "Implement RRF over your dense and lexical result lists and measure recall@10 against dense-only.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d038/s2",
+        "instruction": "Implement the prefetch pattern: lexical narrows to ~200 candidates, dense ranks within them.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d038/s3",
+        "instruction": "Apply a metadata filter inside the prefetch and confirm expensive stages never see filtered-out documents.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d038/s4",
+        "instruction": "Split your queries into tune and holdout sets; tune fusion on one and report on the other.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d038/s5",
+        "instruction": "Chart recall and p95 latency for dense-only, lexical-only, RRF and prefetch.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d038/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d038/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d038/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d038/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d038/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d038/build",
+        "description": "A hybrid retriever with RRF and a filtered prefetch stage, tuned on a held-out query set, plus a four-way chart of recall and p95 latency across dense-only, lexical-only, RRF and prefetch.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "defc7b59d2a8474fb695399ef9ccde115a668ecca2bafccd32383ea8d26785a9"
+}

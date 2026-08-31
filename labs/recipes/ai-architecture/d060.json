@@ -1,0 +1,215 @@
+{
+  "labId": "ai-architecture/d060",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 60,
+  "phase": 4,
+  "title": "CAPSTONE (Phase 4) — the durable, human-approved transaction agent",
+  "sourceHash": "d8acfbb698f2a7c166ca0b44e1e8e4eaa272ed3444381381b16e85557febaaf9",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d060/s1",
+      "index": 1,
+      "text": "Assemble the pipeline: MCP-served retrieval and lookup tools, a graph with typed state, durable checkpointing.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d060/s2",
+      "index": 2,
+      "text": "Add the approval interrupt above your risk threshold and one A2A- or subgraph-delegated specialist.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d060/s3",
+      "index": 3,
+      "text": "Run chaos tests: kill the process before, during and after the effect; prove exactly-once with a downstream counter.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d060/s4",
+      "index": 4,
+      "text": "Demonstrate an overnight pause spanning a real deploy, then resume and complete.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d060/s5",
+      "index": 5,
+      "text": "Produce an audit trail for one transaction and have someone else reconstruct the decision from it alone.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d060/s1",
+        "instruction": "Assemble the pipeline: MCP-served retrieval and lookup tools, a graph with typed state, durable checkpointing.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d060/s2",
+        "instruction": "Add the approval interrupt above your risk threshold and one A2A- or subgraph-delegated specialist.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d060/s3",
+        "instruction": "Run chaos tests: kill the process before, during and after the effect; prove exactly-once with a downstream counter.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d060/s4",
+        "instruction": "Demonstrate an overnight pause spanning a real deploy, then resume and complete.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d060/s5",
+        "instruction": "Produce an audit trail for one transaction and have someone else reconstruct the decision from it alone."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d060/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d060/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d060/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d060/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d060/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d060/build",
+        "description": "A published durable transaction agent with MCP tools, graph orchestration, approval interrupts, one delegated specialist, passing chaos tests proving exactly-once effects, a demonstrated overnight pause across a deploy, and a reviewer-verified audit trail. Tag it phase4-capstone.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "ai-architecture/d060/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "ec14b7d1a6d4ebf7caa64977f0d3df31685afad87a519016a38df060ceb1ff5e"
+}

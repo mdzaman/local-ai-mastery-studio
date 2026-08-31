@@ -1,0 +1,228 @@
+{
+  "labId": "genai-systems-engineering/d013",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 13,
+  "phase": 1,
+  "title": "Beyond attention: SSMs, MoE and honest architecture claims",
+  "sourceHash": "a9c5bf87a5f26e6a66bc3d486d8728066be8e35eae4abe715ac597d5367acf94",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d013/s1",
+      "index": 1,
+      "text": "Read the Mamba abstract and write the one-sentence claim it makes about scaling.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d013/s2",
+      "index": 2,
+      "text": "For one open MoE model, find total vs active parameters and compute the inference-compute ratio.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d013/s3",
+      "index": 3,
+      "text": "Download a small open-weight model card and list its architecture facts: attention type, MoE or dense, context.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d013/s4",
+      "index": 4,
+      "text": "Build a two-column table: 'established in 2026' vs 'still emerging' for architecture claims.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d013/s5",
+      "index": 5,
+      "text": "Rewrite the sentence 'a Transformer is under every LLM' into something you would defend in review.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d013/s1",
+        "instruction": "Read the Mamba abstract and write the one-sentence claim it makes about scaling.",
+        "resources": [
+          {
+            "label": "YouTube: Mamba, SSMs and hybrids (newest)",
+            "url": "https://www.youtube.com/results?search_query=mamba+state+space+model+vs+transformer+explained&sp=CAI%253D"
+          },
+          {
+            "label": "YouTube: Mixture-of-Experts explained (newest)",
+            "url": "https://www.youtube.com/results?search_query=mixture+of+experts+LLM+explained+active+parameters&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - Mamba: Linear-Time Sequence Modeling (Gu & Dao, 2023)",
+            "url": "https://arxiv.org/abs/2312.00752"
+          },
+          {
+            "label": "r/LocalLLaMA - open-weight models and serving",
+            "url": "https://www.reddit.com/r/LocalLLaMA/"
+          },
+          {
+            "label": "Hugging Face LLM Course - free, 12 chapters",
+            "url": "https://huggingface.co/learn/llm-course"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d013/s2",
+        "instruction": "For one open MoE model, find total vs active parameters and compute the inference-compute ratio.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d013/s3",
+        "instruction": "Download a small open-weight model card and list its architecture facts: attention type, MoE or dense, context.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d013/s4",
+        "instruction": "Build a two-column table: 'established in 2026' vs 'still emerging' for architecture claims.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d013/s5",
+        "instruction": "Rewrite the sentence 'a Transformer is under every LLM' into something you would defend in review.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d013/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d013/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d013/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d013/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d013/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d013/build",
+        "description": "A one-page architecture brief for your team: which architectures matter, what each buys you, and an explicit 'verified vs emerging' split with citations.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "8e64c39b1d8e3d1d28b8076152270a251729c8e9a27309e2ab1230122e7c468a"
+}

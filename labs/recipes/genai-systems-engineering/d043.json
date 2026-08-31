@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d043",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 43,
+  "phase": 3,
+  "title": "Hierarchical and graph retrieval: RAPTOR and GraphRAG",
+  "sourceHash": "1b65d36bbc609ef628da0579de6191f7d7e626696115de4c3b43f5768ccf39b6",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d043/s1",
+      "index": 1,
+      "text": "Write 5 global and 5 multi-hop questions over your corpus that flat RAG fails.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d043/s2",
+      "index": 2,
+      "text": "Confirm the failure: run them through your Day 42 pipeline and record the results.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d043/s3",
+      "index": 3,
+      "text": "Build a RAPTOR-style summary tree over one document set; re-run the global questions.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d043/s4",
+      "index": 4,
+      "text": "Run Microsoft GraphRAG's indexer on a subset and query it; note the indexing token cost.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d043/s5",
+      "index": 5,
+      "text": "Write the routing rule: which question types justify the graph path in your system.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d043/s1",
+        "instruction": "Write 5 global and 5 multi-hop questions over your corpus that flat RAG fails.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d043/s2",
+        "instruction": "Confirm the failure: run them through your Day 42 pipeline and record the results.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d043/s3",
+        "instruction": "Build a RAPTOR-style summary tree over one document set; re-run the global questions.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d043/s4",
+        "instruction": "Run Microsoft GraphRAG's indexer on a subset and query it; note the indexing token cost.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d043/s5",
+        "instruction": "Write the routing rule: which question types justify the graph path in your system.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d043/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d043/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d043/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d043/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d043/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d043/build",
+        "description": "Ten global/multi-hop questions with flat-RAG failure evidence, a hierarchical or graph index that answers at least half of them, and the measured indexing cost.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "0ce9e994861fa30ba083de8db05effc0b2a20ae7365a0dee5352624cf97c1b3c"
+}

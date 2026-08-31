@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d065",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 65,
+  "phase": 5,
+  "title": "Building the evaluation dataset that drives development",
+  "sourceHash": "420cc3df1f2be73d6b162978a4f9c8f98c90f517aa6f6f088f84c5867ce2269a",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d065/s1",
+      "index": 1,
+      "text": "Analyse a sample of real (or realistic) traffic and classify it by task class and risk to define target proportions.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d065/s2",
+      "index": 2,
+      "text": "Grow the dataset to 150+ cases matching those proportions, sourcing heavily from production failures.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d065/s3",
+      "index": 3,
+      "text": "Generate synthetic cases for under-covered strata and human-review every one before inclusion.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d065/s4",
+      "index": 4,
+      "text": "Version the dataset and freeze a holdout split you will score at most twice more in this course.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d065/s5",
+      "index": 5,
+      "text": "Write the coverage argument as a page you would show an auditor.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d065/s1",
+        "instruction": "Analyse a sample of real (or realistic) traffic and classify it by task class and risk to define target proportions.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d065/s2",
+        "instruction": "Grow the dataset to 150+ cases matching those proportions, sourcing heavily from production failures.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d065/s3",
+        "instruction": "Generate synthetic cases for under-covered strata and human-review every one before inclusion.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d065/s4",
+        "instruction": "Version the dataset and freeze a holdout split you will score at most twice more in this course.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d065/s5",
+        "instruction": "Write the coverage argument as a page you would show an auditor.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d065/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d065/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d065/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d065/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d065/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d065/build",
+        "description": "A versioned 150+ case evaluation dataset stratified by task class and risk, with human-reviewed synthetic fills, a frozen holdout split, and a written coverage argument.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6fabac753f2178ada6d9218356f48a49086f35b51bc96f3bc414123f1b04245b"
+}

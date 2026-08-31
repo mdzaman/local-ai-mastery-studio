@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d014",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 14,
+  "phase": 1,
+  "title": "Hallucination: a taxonomy, not a bug",
+  "sourceHash": "ea4ecfe37edea4fa41dbb8634faa0a8333032f504b0e44e17e806ed700b5ee28",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d014/s1",
+      "index": 1,
+      "text": "Collect 30 real outputs from any assistant you use and label each: correct, intrinsic, extrinsic, retrieval gap.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d014/s2",
+      "index": 2,
+      "text": "Compute the distribution. Which category dominates? Most people guess wrong before measuring.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d014/s3",
+      "index": 3,
+      "text": "For 5 extrinsic cases, write the specific system change that would have prevented it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d014/s4",
+      "index": 4,
+      "text": "Add an explicit abstention instruction to your prompt and re-measure on 20 hard questions.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d014/s5",
+      "index": 5,
+      "text": "Draft a 'grounding contract': what your system promises to cite, and what it refuses to answer.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d014/s1",
+        "instruction": "Collect 30 real outputs from any assistant you use and label each: correct, intrinsic, extrinsic, retrieval gap.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d014/s2",
+        "instruction": "Compute the distribution. Which category dominates? Most people guess wrong before measuring.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d014/s3",
+        "instruction": "For 5 extrinsic cases, write the specific system change that would have prevented it.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d014/s4",
+        "instruction": "Add an explicit abstention instruction to your prompt and re-measure on 20 hard questions.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d014/s5",
+        "instruction": "Draft a 'grounding contract': what your system promises to cite, and what it refuses to answer.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d014/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d014/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d014/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d014/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d014/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d014/build",
+        "description": "A labelled 30-item hallucination dataset from your own domain with category counts and one prescribed fix per category. This becomes seed data for your Phase 5 golden set.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "c561f3208f636a6b1300da7f20b5443c358f97bc03ef93de51d99cc9f978febd"
+}

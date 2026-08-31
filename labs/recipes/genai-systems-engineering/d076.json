@@ -1,0 +1,203 @@
+{
+  "labId": "genai-systems-engineering/d076",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 76,
+  "phase": 6,
+  "title": "The decision: prompt vs RAG vs fine-tune vs distil",
+  "sourceHash": "7e1a4026a72c3c0990e6cd8f618295650743095e362a963c013306cb9c3a37eb",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d076/s1",
+      "index": 1,
+      "text": "List your system's five hardest quality problems and classify each: prompt, RAG, or weights.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d076/s2",
+      "index": 2,
+      "text": "For one 'weights' candidate, write down what a fine-tune would need to beat RAG on.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d076/s3",
+      "index": 3,
+      "text": "Estimate cost: fine-tune training + serving vs RAG index + retrieval, at your volume.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d076/s4",
+      "index": 4,
+      "text": "Consider the erasure requirement: could you delete one customer's data from each approach?",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d076/s5",
+      "index": 5,
+      "text": "Write an architecture decision record for the approach you will build next.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d076/s1",
+        "instruction": "List your system's five hardest quality problems and classify each: prompt, RAG, or weights.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d076/s2",
+        "instruction": "For one 'weights' candidate, write down what a fine-tune would need to beat RAG on.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d076/s3",
+        "instruction": "Estimate cost: fine-tune training + serving vs RAG index + retrieval, at your volume.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d076/s4",
+        "instruction": "Consider the erasure requirement: could you delete one customer's data from each approach?",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d076/s5",
+        "instruction": "Write an architecture decision record for the approach you will build next.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d076/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d076/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d076/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d076/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d076/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d076/build",
+        "description": "An architecture decision record covering five real problems, cost estimates for both paths, an erasure analysis, and a committed choice with its criteria.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a1f54e164e8d657d5b3c232cc9b365d3f9e373ccc30dd52271927e615a31802f"
+}

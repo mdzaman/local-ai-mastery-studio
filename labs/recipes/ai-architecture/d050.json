@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d050",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 50,
+  "phase": 4,
+  "title": "Wrapping an enterprise REST API as an MCP server",
+  "sourceHash": "9cf143a5d1eaa66140c1ef2836dc659f54137aa25c17460444c312b892d8c163",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d050/s1",
+      "index": 1,
+      "text": "Pick a real API (internal or public) and list every endpoint; mark expose / shape / deny for each with a reason.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d050/s2",
+      "index": 2,
+      "text": "Implement three tools with reshaped, paginated, filtered responses rather than raw passthrough.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d050/s3",
+      "index": 3,
+      "text": "Translate the API's error codes into actionable model-facing messages and test each path.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d050/s4",
+      "index": 4,
+      "text": "Add per-caller quota tracking against the upstream rate limit with clear backpressure behaviour.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d050/s5",
+      "index": 5,
+      "text": "Measure the token cost of raw versus reshaped responses over 20 realistic calls.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d050/s1",
+        "instruction": "Pick a real API (internal or public) and list every endpoint; mark expose / shape / deny for each with a reason."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d050/s2",
+        "instruction": "Implement three tools with reshaped, paginated, filtered responses rather than raw passthrough.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d050/s3",
+        "instruction": "Translate the API's error codes into actionable model-facing messages and test each path.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d050/s4",
+        "instruction": "Add per-caller quota tracking against the upstream rate limit with clear backpressure behaviour."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d050/s5",
+        "instruction": "Measure the token cost of raw versus reshaped responses over 20 realistic calls.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d050/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d050/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d050/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d050/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d050/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d050/build",
+        "description": "An MCP server wrapping a real API with a documented expose/shape/deny decision per endpoint, three reshaped tools, translated errors, quota management, and a measured token saving versus raw passthrough.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "post_state_probe",
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "c0faa6611228f03c84372b02f3a6181e716ac8bd9410987afcc5ccd22b34fb60"
+}

@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d041",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 41,
+  "phase": 3,
+  "title": "Query understanding: rewriting, HyDE, multi-query, routing",
+  "sourceHash": "c141eedb52624c130097f1dd844d418d667f4ab7400236c931ec4d428f033fd7",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d041/s1",
+      "index": 1,
+      "text": "Build a multi-turn version of 10 gold questions with pronouns; measure recall before rewriting.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d041/s2",
+      "index": 2,
+      "text": "Add query rewriting using conversation history; re-measure.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d041/s3",
+      "index": 3,
+      "text": "Implement 3-way multi-query expansion with RRF over the variants; measure recall and latency.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d041/s4",
+      "index": 4,
+      "text": "Implement HyDE and compare against multi-query on the same set.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d041/s5",
+      "index": 5,
+      "text": "Add a router with three classes and measure end-to-end latency saved by skipping expensive paths.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d041/s1",
+        "instruction": "Build a multi-turn version of 10 gold questions with pronouns; measure recall before rewriting.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d041/s2",
+        "instruction": "Add query rewriting using conversation history; re-measure.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d041/s3",
+        "instruction": "Implement 3-way multi-query expansion with RRF over the variants; measure recall and latency.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d041/s4",
+        "instruction": "Implement HyDE and compare against multi-query on the same set.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d041/s5",
+        "instruction": "Add a router with three classes and measure end-to-end latency saved by skipping expensive paths.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d041/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d041/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d041/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d041/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d041/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d041/build",
+        "description": "A query-understanding layer with measured recall and latency for rewriting, multi-query and HyDE, plus a router whose class-conditional latency savings you can quote.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a9d0be3fb72fdf6af119a43ab2d08751da7ac88aca5283f4fdec3abf8b879d53"
+}

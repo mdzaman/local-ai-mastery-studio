@@ -1,0 +1,203 @@
+{
+  "labId": "genai-systems-engineering/d086",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 86,
+  "phase": 6,
+  "title": "Serving adapters: merging, multi-LoRA, rollout and rollback",
+  "sourceHash": "55d412ec74111433c41f88ac5b0cf1bb107825595874ec9c7ec576aa04cdb06f",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d086/s1",
+      "index": 1,
+      "text": "Merge your best adapter into the base and serve it with vLLM; verify identical outputs.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d086/s2",
+      "index": 2,
+      "text": "Serve two adapters simultaneously over one base and route requests by header.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d086/s3",
+      "index": 3,
+      "text": "Register both versions with metadata: dataset version, eval scores, training config.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d086/s4",
+      "index": 4,
+      "text": "Run a canary: 5% of your test traffic to the new version with automated comparison.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d086/s5",
+      "index": 5,
+      "text": "Practise a rollback and time it; write down the number.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d086/s1",
+        "instruction": "Merge your best adapter into the base and serve it with vLLM; verify identical outputs.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d086/s2",
+        "instruction": "Serve two adapters simultaneously over one base and route requests by header."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d086/s3",
+        "instruction": "Register both versions with metadata: dataset version, eval scores, training config."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d086/s4",
+        "instruction": "Run a canary: 5% of your test traffic to the new version with automated comparison.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d086/s5",
+        "instruction": "Practise a rollback and time it; write down the number.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d086/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d086/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d086/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d086/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d086/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d086/build",
+        "description": "A serving setup with a merged model and a multi-adapter endpoint, a model registry entry per version, a working canary route, and a measured rollback time.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "f2b02ba4f0eda8bc0d74a3b33f3f7f4023d8c8aa4b4421c0ff404b409879113a"
+}

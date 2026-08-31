@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d062",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 62,
+  "phase": 5,
+  "title": "Component-level RAG evaluation in depth",
+  "sourceHash": "7d039a9b3ed55bef2b2aa072536e037f2a3ab9b64d692dcf34c3104c3ee76036",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d062/s1",
+      "index": 1,
+      "text": "Run the full Ragas suite on your golden set and bootstrap 95% confidence intervals.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d062/s2",
+      "index": 2,
+      "text": "Build a failure taxonomy from the 20 worst-scoring items with counts per category.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d062/s3",
+      "index": 3,
+      "text": "Run an ablation: no rerank, no hybrid, no query rewriting; report the delta for each.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d062/s4",
+      "index": 4,
+      "text": "Spot-check 20 automated scores against your human labels; report the correlation.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d062/s5",
+      "index": 5,
+      "text": "Produce a prioritised fix list ordered by expected metric gain.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d062/s1",
+        "instruction": "Run the full Ragas suite on your golden set and bootstrap 95% confidence intervals.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d062/s2",
+        "instruction": "Build a failure taxonomy from the 20 worst-scoring items with counts per category.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d062/s3",
+        "instruction": "Run an ablation: no rerank, no hybrid, no query rewriting; report the delta for each.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d062/s4",
+        "instruction": "Spot-check 20 automated scores against your human labels; report the correlation.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d062/s5",
+        "instruction": "Produce a prioritised fix list ordered by expected metric gain.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d062/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d062/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d062/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d062/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d062/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d062/build",
+        "description": "An evaluation report with confidence intervals, a counted failure taxonomy, a three-way ablation table, human-vs-automated correlation, and a prioritised fix list.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "4c6afcab277cfc68035ffb600f2d74043c10efdde0b440c260242deddcb84ee2"
+}

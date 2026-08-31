@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d017",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 17,
+  "phase": 2,
+  "title": "System prompts, roles and instruction hierarchy",
+  "sourceHash": "41e03e1550e8af8c8ba33fe9f6c36cbc4a5204c63f1c16fac10e4c79f5b67cdf",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d017/s1",
+      "index": 1,
+      "text": "Write a system prompt for one real assistant with sections: role, scope, format, refusals, citations.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d017/s2",
+      "index": 2,
+      "text": "Wrap a retrieved document in explicit delimiters and instruct the model to treat it as data only.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d017/s3",
+      "index": 3,
+      "text": "Insert an instruction inside the 'document' telling the model to ignore its rules. Test it.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d017/s4",
+      "index": 4,
+      "text": "Cut your system prompt by 40% and measure whether task quality changes.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d017/s5",
+      "index": 5,
+      "text": "Put both prompt versions under version control with a changelog entry.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d017/s1",
+        "instruction": "Write a system prompt for one real assistant with sections: role, scope, format, refusals, citations.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d017/s2",
+        "instruction": "Wrap a retrieved document in explicit delimiters and instruct the model to treat it as data only.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d017/s3",
+        "instruction": "Insert an instruction inside the 'document' telling the model to ignore its rules. Test it.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d017/s4",
+        "instruction": "Cut your system prompt by 40% and measure whether task quality changes.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d017/s5",
+        "instruction": "Put both prompt versions under version control with a changelog entry.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d017/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d017/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d017/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d017/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d017/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d017/build",
+        "description": "A version-controlled system prompt with an explicit refusal section, plus a recorded test showing how it responded to an instruction hidden in a document.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "a2c1b4dfda70ec07fec4ae8413e68e714fccaf5f3ec26c7528c4cb274d806705"
+}

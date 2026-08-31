@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d056",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 56,
+  "phase": 4,
+  "title": "Build an MCP server",
+  "sourceHash": "360d817c005d158fda21257d09e9d635d3d95c9f0b457460dc57da31945fd507",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d056/s1",
+      "index": 1,
+      "text": "Scaffold a server with an official SDK targeting the current spec version.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d056/s2",
+      "index": 2,
+      "text": "Expose your corpus as resources with URI templates and metadata.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d056/s3",
+      "index": 3,
+      "text": "Expose search_documents as a tool with a strict typed schema.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d056/s4",
+      "index": 4,
+      "text": "Add a grounded-answer prompt template with a citation requirement.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d056/s5",
+      "index": 5,
+      "text": "Connect it to a real MCP host and complete one end-to-end grounded query.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d056/s1",
+        "instruction": "Scaffold a server with an official SDK targeting the current spec version.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d056/s2",
+        "instruction": "Expose your corpus as resources with URI templates and metadata.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d056/s3",
+        "instruction": "Expose search_documents as a tool with a strict typed schema.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d056/s4",
+        "instruction": "Add a grounded-answer prompt template with a citation requirement.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d056/s5",
+        "instruction": "Connect it to a real MCP host and complete one end-to-end grounded query."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d056/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d056/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d056/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d056/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d056/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d056/build",
+        "description": "A working MCP server wrapping your RAG service with resources, a typed search tool and a citation-enforcing prompt template, demonstrated end to end from a real host.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "40ca44054eb77f22f3ef7855b11b08e015ab8280f667081903557155829cd668"
+}

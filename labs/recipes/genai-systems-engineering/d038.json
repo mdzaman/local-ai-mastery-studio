@@ -1,0 +1,208 @@
+{
+  "labId": "genai-systems-engineering/d038",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 38,
+  "phase": 3,
+  "title": "Lexical retrieval: BM25, SPLADE and why keywords still win",
+  "sourceHash": "dad2d2cd58d818f3b4287a0a419153342c25070ec75c7515309a5e0c7db886e6",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d038/s1",
+      "index": 1,
+      "text": "Add a BM25 index over the same chunks (Postgres FTS, rank_bm25 or OpenSearch).",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d038/s2",
+      "index": 2,
+      "text": "Classify your 30 gold questions as lexical-shaped, semantic-shaped, or mixed.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d038/s3",
+      "index": 3,
+      "text": "Measure recall@5 for BM25 alone and dense alone on each class; build the 2x3 table.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d038/s4",
+      "index": 4,
+      "text": "Find one query where BM25 wins decisively and one where dense wins; explain both.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d038/s5",
+      "index": 5,
+      "text": "Estimate what fraction of your real query log is lexical-shaped.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d038/s1",
+        "instruction": "Add a BM25 index over the same chunks (Postgres FTS, rank_bm25 or OpenSearch).",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d038/s2",
+        "instruction": "Classify your 30 gold questions as lexical-shaped, semantic-shaped, or mixed.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d038/s3",
+        "instruction": "Measure recall@5 for BM25 alone and dense alone on each class; build the 2x3 table.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d038/s4",
+        "instruction": "Find one query where BM25 wins decisively and one where dense wins; explain both.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d038/s5",
+        "instruction": "Estimate what fraction of your real query log is lexical-shaped.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d038/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d038/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d038/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d038/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d038/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d038/build",
+        "description": "A dense-vs-lexical recall table split by query class, with two worked examples showing where each retriever wins and a stated estimate of your lexical query share.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [
+      "postgres"
+    ],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "59ac31fca2031226c9fb9090a916d2766a5a4ea649425898cb69f9179dd98057"
+}

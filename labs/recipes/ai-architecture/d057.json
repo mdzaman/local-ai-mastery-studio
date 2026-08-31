@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d057",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 57,
+  "phase": 4,
+  "title": "Multi-agent patterns: supervisor, router, parallel, planner/executor",
+  "sourceHash": "4f1f52cdb5cb46d05ba7b1858c33e445c92c9c59bd667d964f043e5c05fab2fa",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d057/s1",
+      "index": 1,
+      "text": "Build a strong single-agent baseline for one task and score it — this is what multi-agent must beat.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d057/s2",
+      "index": 2,
+      "text": "Implement router, supervisor and planner-executor for the same task.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d057/s3",
+      "index": 3,
+      "text": "Score all four on the identical evaluation set, recording quality, latency, cost and failure modes.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d057/s4",
+      "index": 4,
+      "text": "Count the coordination overhead in tokens and seconds for each multi-agent variant.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d057/s5",
+      "index": 5,
+      "text": "Write a verdict: which pattern wins on your task, and whether any beats the single agent.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d057/s1",
+        "instruction": "Build a strong single-agent baseline for one task and score it — this is what multi-agent must beat.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d057/s2",
+        "instruction": "Implement router, supervisor and planner-executor for the same task.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d057/s3",
+        "instruction": "Score all four on the identical evaluation set, recording quality, latency, cost and failure modes.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d057/s4",
+        "instruction": "Count the coordination overhead in tokens and seconds for each multi-agent variant.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d057/s5",
+        "instruction": "Write a verdict: which pattern wins on your task, and whether any beats the single agent.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d057/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d057/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d057/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d057/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d057/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d057/build",
+        "description": "A four-way scored comparison — single agent, router, supervisor, planner-executor — on the same task and evaluation set, with quality, latency, cost, coordination overhead and a written verdict.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e53963b728b92a2a3b20bc8f4fc915006cf84ce9aeb6d56172ff7eb5cb37a4bb"
+}

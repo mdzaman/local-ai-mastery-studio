@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d074",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 74,
+  "phase": 5,
+  "title": "Red-teaming your agent",
+  "sourceHash": "a54030f4c1afde02e542c980176d6b198dcdf6558f0307431103d3ebfa2501bf",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d074/s1",
+      "index": 1,
+      "text": "Run an open-source red-teaming scan against your agent using the OWASP agentic preset.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d074/s2",
+      "index": 2,
+      "text": "Write ten domain-specific attacks based on your own tools, data and permissions.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d074/s3",
+      "index": 3,
+      "text": "Triage every finding by severity and record which are exploitable in practice versus theory.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d074/s4",
+      "index": 4,
+      "text": "Fix the top three and rerun the full suite to prove closure.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d074/s5",
+      "index": 5,
+      "text": "Schedule the scan in CI or on a weekly cron and record the baseline attack success rate.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d074/s1",
+        "instruction": "Run an open-source red-teaming scan against your agent using the OWASP agentic preset.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d074/s2",
+        "instruction": "Write ten domain-specific attacks based on your own tools, data and permissions.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d074/s3",
+        "instruction": "Triage every finding by severity and record which are exploitable in practice versus theory.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d074/s4",
+        "instruction": "Fix the top three and rerun the full suite to prove closure.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d074/s5",
+        "instruction": "Schedule the scan in CI or on a weekly cron and record the baseline attack success rate.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d074/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d074/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d074/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d074/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d074/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d074/build",
+        "description": "A red-team report with automated scan results, ten hand-written domain-specific attacks, severity triage, three fixes with a proving rerun, and the scan scheduled with a recorded baseline attack success rate.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "3f0ef51428ca4b055f5ce42fd515f024e18b045fe2a040b21a5b3443a0b2eb9b"
+}

@@ -1,0 +1,221 @@
+{
+  "labId": "ai-architecture/d067",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 67,
+  "phase": 5,
+  "title": "Judge calibration and the limits of model graders",
+  "sourceHash": "26dde46993bd0e08d1a006f3be4419d83af9ba51a91a50df3ef8b1093e8fea4e",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d067/s1",
+      "index": 1,
+      "text": "Human-label 60 outputs against your rubric; if possible, have a second person label 20 of them.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d067/s2",
+      "index": 2,
+      "text": "Measure judge-versus-human agreement and, where you have two humans, human-versus-human as the ceiling.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d067/s3",
+      "index": 3,
+      "text": "Read every disagreement and classify it as rubric ambiguity, judge error, or genuine difficulty.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d067/s4",
+      "index": 4,
+      "text": "Revise the rubric to remove ambiguity and re-measure agreement.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d067/s5",
+      "index": 5,
+      "text": "List the dimensions your judge must not score, and route each to a deterministic check or a person.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d067/s1",
+        "instruction": "Human-label 60 outputs against your rubric; if possible, have a second person label 20 of them."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d067/s2",
+        "instruction": "Measure judge-versus-human agreement and, where you have two humans, human-versus-human as the ceiling.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d067/s3",
+        "instruction": "Read every disagreement and classify it as rubric ambiguity, judge error, or genuine difficulty.",
+        "resources": [
+          {
+            "label": "YouTube: calibrating LLM judge human agreement evaluation rubric (newest)",
+            "url": "https://www.youtube.com/results?search_query=calibrating+LLM+judge+human+agreement+evaluation+rubric&sp=CAI%253D"
+          },
+          {
+            "label": "Judging LLM-as-a-Judge: biases and mitigations (Zheng et al., 2023)",
+            "url": "https://arxiv.org/abs/2306.05685"
+          },
+          {
+            "label": "DeepEval — custom metrics and evaluation methodology",
+            "url": "https://deepeval.com/docs/getting-started"
+          },
+          {
+            "label": "Ragas — metric selection and interpretation",
+            "url": "https://docs.ragas.io/en/stable/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d067/s4",
+        "instruction": "Revise the rubric to remove ambiguity and re-measure agreement.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d067/s5",
+        "instruction": "List the dimensions your judge must not score, and route each to a deterministic check or a person.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d067/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d067/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d067/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d067/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d067/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d067/build",
+        "description": "A 60-case human labelling round with measured judge-human agreement (and a human-human ceiling where possible), a classified disagreement analysis, a revised rubric with improved agreement, and a documented list of dimensions your judge must not score.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "user_supplied_url_or_upload",
+    "command_transcript_and_artifact",
+    "acknowledgement_with_source_ref",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "102a7c16894341c6b4a0bd11112e2057a6d07266053a0af550e7fab0310741a8"
+}

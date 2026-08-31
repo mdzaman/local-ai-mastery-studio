@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d051",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 51,
+  "phase": 4,
+  "title": "Graph orchestration: nodes, edges and explicit state",
+  "sourceHash": "d861e9df99d0ef312a5003211e6d886dd451cb4fd87d966fde641f8a48249f8a",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d051/s1",
+      "index": 1,
+      "text": "Define a typed state schema for your workflow — every field named and typed, no free-floating history.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d051/s2",
+      "index": 2,
+      "text": "Rebuild your Phase 2 agent as a graph with at least one deterministic node and one conditional edge.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d051/s3",
+      "index": 3,
+      "text": "Render the graph as an image and put it in the README.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d051/s4",
+      "index": 4,
+      "text": "Add a cycle (retry-with-feedback) with an explicit termination condition and test that it terminates.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d051/s5",
+      "index": 5,
+      "text": "Rerun the golden set and compare score, latency and cost against the Phase 2 implementation.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d051/s1",
+        "instruction": "Define a typed state schema for your workflow — every field named and typed, no free-floating history.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d051/s2",
+        "instruction": "Rebuild your Phase 2 agent as a graph with at least one deterministic node and one conditional edge.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d051/s3",
+        "instruction": "Render the graph as an image and put it in the README.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d051/s4",
+        "instruction": "Add a cycle (retry-with-feedback) with an explicit termination condition and test that it terminates.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d051/s5",
+        "instruction": "Rerun the golden set and compare score, latency and cost against the Phase 2 implementation.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d051/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d051/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d051/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d051/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d051/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d051/build",
+        "description": "Your agent rebuilt as a typed-state graph with a deterministic node, a conditional edge, a terminating cycle, a rendered diagram in the README, and a scored comparison against the Phase 2 version.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "30032d3d354d74ff503060a29ae862efef4accc8004ebcbe699fc08174e6e019"
+}

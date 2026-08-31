@@ -1,0 +1,208 @@
+{
+  "labId": "genai-systems-engineering/d065",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 65,
+  "phase": 5,
+  "title": "Tracing with OpenTelemetry GenAI semantic conventions",
+  "sourceHash": "e2d651cfb31edad9ae67d377032abd90851ea61b386c76bff3b4857599560fd7",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d065/s1",
+      "index": 1,
+      "text": "Instrument your Phase 4 agent with OpenTelemetry spans for each model call and tool execution.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d065/s2",
+      "index": 2,
+      "text": "Populate gen_ai.* attributes: model, input tokens, output tokens, tool name.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d065/s3",
+      "index": 3,
+      "text": "Propagate trace context across the MCP boundary so the whole task is one trace.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d065/s4",
+      "index": 4,
+      "text": "Export to a local collector and inspect one full agent trajectory.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d065/s5",
+      "index": 5,
+      "text": "Identify one high-cardinality attribute you should not be recording, and remove it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d065/s1",
+        "instruction": "Instrument your Phase 4 agent with OpenTelemetry spans for each model call and tool execution.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d065/s2",
+        "instruction": "Populate gen_ai.* attributes: model, input tokens, output tokens, tool name.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d065/s3",
+        "instruction": "Propagate trace context across the MCP boundary so the whole task is one trace.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d065/s4",
+        "instruction": "Export to a local collector and inspect one full agent trajectory.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d065/s5",
+        "instruction": "Identify one high-cardinality attribute you should not be recording, and remove it.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d065/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d065/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d065/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d065/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d065/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d065/build",
+        "description": "Your agent fully instrumented to OTel GenAI conventions, with one end-to-end trace across the MCP boundary exported and screenshotted, and per-request token cost attributed.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [
+      "otel-collector"
+    ],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6948f2d6be676f8c9c17f3432c641db26fc0f4df1ed6b1f0c8f7a62f4a4e620d"
+}

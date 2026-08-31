@@ -1,0 +1,224 @@
+{
+  "labId": "genai-systems-engineering/d058",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 58,
+  "phase": 4,
+  "title": "MCP extensions: Apps and Tasks",
+  "sourceHash": "201a2d1c622728fbf1e380548c3522e92cb083de11e950eda9e3d6d0a009b937",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d058/s1",
+      "index": 1,
+      "text": "Read the extension documentation and list which extensions your target host supports.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d058/s2",
+      "index": 2,
+      "text": "Convert your document-indexing operation into a Task with status and cancellation.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d058/s3",
+      "index": 3,
+      "text": "Add an idempotency key and prove a duplicate submission does not double-index.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d058/s4",
+      "index": 4,
+      "text": "Test cancellation mid-run and verify no partial corruption of the index.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d058/s5",
+      "index": 5,
+      "text": "If your host supports MCP Apps, add a minimal result-preview surface.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d058/s1",
+        "instruction": "Read the extension documentation and list which extensions your target host supports.",
+        "resources": [
+          {
+            "label": "YouTube: MCP extensions: Apps and Tasks (newest)",
+            "url": "https://www.youtube.com/results?search_query=MCP+apps+tasks+extension+server+rendered+UI+long+running+2026&sp=CAI%253D"
+          },
+          {
+            "label": "MCP blog - what changed in the 2026-07-28 release",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+          },
+          {
+            "label": "MCP specification 2026-07-28 (current)",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+          },
+          {
+            "label": "modelcontextprotocol - spec, SDKs, reference servers",
+            "url": "https://github.com/modelcontextprotocol"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d058/s2",
+        "instruction": "Convert your document-indexing operation into a Task with status and cancellation.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d058/s3",
+        "instruction": "Add an idempotency key and prove a duplicate submission does not double-index.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d058/s4",
+        "instruction": "Test cancellation mid-run and verify no partial corruption of the index.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d058/s5",
+        "instruction": "If your host supports MCP Apps, add a minimal result-preview surface.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d058/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d058/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d058/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d058/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d058/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d058/build",
+        "description": "A long-running indexing operation implemented as an MCP Task with status, cancellation and idempotency - with a test proving duplicate submissions are safe.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e9d7f8474f8daf4be4c4796f77fd37aeed93d7105f5d6eab1c6e6c71fdfa8d56"
+}

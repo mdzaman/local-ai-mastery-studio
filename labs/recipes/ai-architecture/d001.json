@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d001",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 1,
+  "phase": 1,
+  "title": "What an AI agent actually is: the four execution zones",
+  "sourceHash": "3e2a1f7748b1355ad0b88f0ce08847aa7995c1c155b6665adb59969be029cd21",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d001/s1",
+      "index": 1,
+      "text": "Write a one-page definition of an agent in your own words, then list five products you use and classify each as workflow, agent, or neither.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d001/s2",
+      "index": 2,
+      "text": "Take one real task from your own work and split it into the four zones on paper — label every step R (reasoning), D (deterministic), C (capability) or X (control).",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d001/s3",
+      "index": 3,
+      "text": "For each step you labelled R, ask 'could ordinary code do this?' — move every step that can be moved.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d001/s4",
+      "index": 4,
+      "text": "Set up a working directory and a Python 3.11+ virtualenv you will use for all 90 days: python3 -m venv .venv && source .venv/bin/activate.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d001/s5",
+      "index": 5,
+      "text": "Create a DECISIONS.md in that repo; log today's zone split as decision #1. Every architectural choice this course makes goes in this file.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d001/s1",
+        "instruction": "Write a one-page definition of an agent in your own words, then list five products you use and classify each as workflow, agent, or neither.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d001/s2",
+        "instruction": "Take one real task from your own work and split it into the four zones on paper — label every step R (reasoning), D (deterministic), C (capability) or X (control).",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d001/s3",
+        "instruction": "For each step you labelled R, ask 'could ordinary code do this?' — move every step that can be moved.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d001/s4",
+        "instruction": "Set up a working directory and a Python 3.11+ virtualenv you will use for all 90 days: python3 -m venv .venv && source .venv/bin/activate.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d001/s5",
+        "instruction": "Create a DECISIONS.md in that repo; log today's zone split as decision #1. Every architectural choice this course makes goes in this file.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d001/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d001/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d001/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d001/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d001/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d001/build",
+        "description": "A one-page architecture note for a task you actually care about: the task, the four-zone split with every step labelled, and one sentence justifying why an agent is (or is not) warranted. Commit it as DECISIONS.md entry #1.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6f9cbfe520bc34dad124cc3978861003499bca829a626ca5e2e8e1258fdf6add"
+}

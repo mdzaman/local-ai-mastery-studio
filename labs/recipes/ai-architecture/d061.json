@@ -1,0 +1,203 @@
+{
+  "labId": "ai-architecture/d061",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 61,
+  "phase": 5,
+  "title": "Logs, metrics, traces, evaluations: four different questions",
+  "sourceHash": "462dd2ec070cd13ae7878f45abfe5dc556ffa31797882cddcce1ac0ae53989a6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d061/s1",
+      "index": 1,
+      "text": "Audit your system: for each of the four questions, write down what you currently have and what is missing.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d061/s2",
+      "index": 2,
+      "text": "List every metric you would need to run this in production and mark which exist today.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d061/s3",
+      "index": 3,
+      "text": "Decide your sampling policy: which traces are always kept (errors, approvals, high-risk) versus sampled.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d061/s4",
+      "index": 4,
+      "text": "Write your content-capture policy: what is recorded, what is redacted, retention period, who can read it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d061/s5",
+      "index": 5,
+      "text": "Draw the trace you expect for one complex request, span by span, before instrumenting anything.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d061/s1",
+        "instruction": "Audit your system: for each of the four questions, write down what you currently have and what is missing.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d061/s2",
+        "instruction": "List every metric you would need to run this in production and mark which exist today.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d061/s3",
+        "instruction": "Decide your sampling policy: which traces are always kept (errors, approvals, high-risk) versus sampled.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d061/s4",
+        "instruction": "Write your content-capture policy: what is recorded, what is redacted, retention period, who can read it.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d061/s5",
+        "instruction": "Draw the trace you expect for one complex request, span by span, before instrumenting anything.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d061/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d061/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d061/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d061/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d061/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d061/build",
+        "description": "A four-signal audit of your system with gaps named, a written sampling policy, a content-capture and redaction policy, and a hand-drawn expected trace for one complex request.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "172a16db3a8d01f971f79df4c2e4e653f1bc98710a1f94ba3c8758ea35a6fd9b"
+}

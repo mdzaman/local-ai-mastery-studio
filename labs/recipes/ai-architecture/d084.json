@@ -1,0 +1,222 @@
+{
+  "labId": "ai-architecture/d084",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 84,
+  "phase": 6,
+  "title": "Governance: AI RMF, the GenAI Profile and audit evidence",
+  "sourceHash": "97d75a4c043a0554d98846121c834cc0cad7c9989dcf68dd16e8668ef4a58738",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d084/s1",
+      "index": 1,
+      "text": "Read the profile's structure and list which of the twelve risk categories genuinely apply to your system.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d084/s2",
+      "index": 2,
+      "text": "Map every artefact you have built — threat model, evals, traces, approvals, audit logs — to a framework function.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d084/s3",
+      "index": 3,
+      "text": "Identify the gaps: what a reviewer would request that you cannot currently produce.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d084/s4",
+      "index": 4,
+      "text": "Close the two cheapest gaps this session, usually documentation rather than engineering.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d084/s5",
+      "index": 5,
+      "text": "Assemble an evidence index: one page listing each control, its evidence and where to find it.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d084/s1",
+        "instruction": "Read the profile's structure and list which of the twelve risk categories genuinely apply to your system.",
+        "resources": [
+          {
+            "label": "YouTube: NIST AI risk management framework generative AI profile explained (newest)",
+            "url": "https://www.youtube.com/results?search_query=NIST+AI+risk+management+framework+generative+AI+profile+explained&sp=CAI%253D"
+          },
+          {
+            "label": "NIST AI 600-1 — Generative AI Profile (full PDF)",
+            "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+          },
+          {
+            "label": "NIST — AI Risk Management Framework overview",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          },
+          {
+            "label": "OWASP Top 10 for LLM Applications 2025 — technical threat counterpart",
+            "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d084/s2",
+        "instruction": "Map every artefact you have built — threat model, evals, traces, approvals, audit logs — to a framework function.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d084/s3",
+        "instruction": "Identify the gaps: what a reviewer would request that you cannot currently produce.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d084/s4",
+        "instruction": "Close the two cheapest gaps this session, usually documentation rather than engineering.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d084/s5",
+        "instruction": "Assemble an evidence index: one page listing each control, its evidence and where to find it.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d084/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d084/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d084/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d084/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d084/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d084/build",
+        "description": "A governance mapping of your system's artefacts to the AI RMF functions and applicable GenAI Profile risk categories, a gap analysis, two gaps closed, and a one-page evidence index a reviewer could work from.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "3943e39b4ab406ab05eb3dc8535dd524613b313cda702247e986eaa527af462b"
+}

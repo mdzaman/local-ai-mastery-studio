@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d016",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 16,
+  "phase": 2,
+  "title": "The context window as a finite resource",
+  "sourceHash": "2857c7592d371a30c51720f555fe0a6d73e8c226c26780662c54c4521639a0db",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d016/s1",
+      "index": 1,
+      "text": "Instrument your runtime to report the token cost of each context component separately per turn.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d016/s2",
+      "index": 2,
+      "text": "Run a needle-in-a-haystack test: place one required fact at the start, middle and end of a long context and measure accuracy at each position over 15 trials.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d016/s3",
+      "index": 3,
+      "text": "Set an explicit token budget per component and enforce it by truncation or summarisation.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d016/s4",
+      "index": 4,
+      "text": "Implement context distillation: after N turns, replace history with a structured summary and rerun the golden set.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d016/s5",
+      "index": 5,
+      "text": "Compare the golden-set score before and after distillation; record whether it helped.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d016/s1",
+        "instruction": "Instrument your runtime to report the token cost of each context component separately per turn.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d016/s2",
+        "instruction": "Run a needle-in-a-haystack test: place one required fact at the start, middle and end of a long context and measure accuracy at each position over 15 trials.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d016/s3",
+        "instruction": "Set an explicit token budget per component and enforce it by truncation or summarisation.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d016/s4",
+        "instruction": "Implement context distillation: after N turns, replace history with a structured summary and rerun the golden set.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d016/s5",
+        "instruction": "Compare the golden-set score before and after distillation; record whether it helped.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d016/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d016/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d016/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d016/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d016/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d016/build",
+        "description": "Per-component token accounting, a measured needle-in-a-haystack result across three positions, and a working context-distillation step — with a before/after golden-set score showing whether it helped or hurt.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "57043128078bf398ff5e6db0e3cbd4ca92641bacba29c2b0cf493efc6c65367c"
+}

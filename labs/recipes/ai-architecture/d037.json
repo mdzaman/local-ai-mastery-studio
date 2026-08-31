@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d037",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 37,
+  "phase": 3,
+  "title": "Keyword retrieval and BM25: the half everyone skips",
+  "sourceHash": "4c0b4fe8d514a82b804e9989751184194857f802e308e9b46d52b2d55947c307",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d037/s1",
+      "index": 1,
+      "text": "Add a BM25 or sparse index over the same chunks you embedded.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d037/s2",
+      "index": 2,
+      "text": "Build 15 queries containing exact identifiers, codes or rare names; measure dense vs. lexical recall on them.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d037/s3",
+      "index": 3,
+      "text": "Inspect your analyser: check how it handles hyphens, case, numbers and your domain's identifiers.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d037/s4",
+      "index": 4,
+      "text": "Build the error-analysis set: every query where one method finds the answer and the other does not.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d037/s5",
+      "index": 5,
+      "text": "Record which query shapes belong to which method — this drives tomorrow's fusion weights.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d037/s1",
+        "instruction": "Add a BM25 or sparse index over the same chunks you embedded.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d037/s2",
+        "instruction": "Build 15 queries containing exact identifiers, codes or rare names; measure dense vs. lexical recall on them.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d037/s3",
+        "instruction": "Inspect your analyser: check how it handles hyphens, case, numbers and your domain's identifiers.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d037/s4",
+        "instruction": "Build the error-analysis set: every query where one method finds the answer and the other does not.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d037/s5",
+        "instruction": "Record which query shapes belong to which method — this drives tomorrow's fusion weights.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d037/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d037/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d037/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d037/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d037/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d037/build",
+        "description": "A working lexical index alongside your dense one, a 15-query exact-match comparison, and a documented error-analysis set naming which query shapes each method wins.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "03fcb1a4b3a3c8e50341aadb74b15250b80b1efad29dd8a365eb5d66521c286e"
+}

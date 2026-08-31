@@ -1,0 +1,217 @@
+{
+  "labId": "genai-systems-engineering/d054",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 54,
+  "phase": 4,
+  "title": "MCP fundamentals: resources, prompts, tools",
+  "sourceHash": "c7e57e40456b180184ebf76b68e27eb708d2302b09f4cb4afcb68b27dd91fd7f",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d054/s1",
+      "index": 1,
+      "text": "Read the current specification's overview and write down the three server capabilities.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d054/s2",
+      "index": 2,
+      "text": "Install a reference MCP server locally and connect a client to it.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d054/s3",
+      "index": 3,
+      "text": "List its resources, prompts and tools programmatically; print the raw JSON-RPC exchange.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d054/s4",
+      "index": 4,
+      "text": "Draw the host/client/server trust boundary diagram and mark where user consent belongs.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d054/s5",
+      "index": 5,
+      "text": "Note two things in older MCP tutorials that are now wrong.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d054/s1",
+        "instruction": "Read the current specification's overview and write down the three server capabilities.",
+        "resources": [
+          {
+            "label": "YouTube: MCP primitives explained (newest)",
+            "url": "https://www.youtube.com/results?search_query=model+context+protocol+MCP+explained+resources+prompts+tools+2026&sp=CAI%253D"
+          },
+          {
+            "label": "MCP specification 2026-07-28 (current)",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+          },
+          {
+            "label": "Hugging Face MCP Course - free, built with Anthropic",
+            "url": "https://huggingface.co/learn/mcp-course"
+          },
+          {
+            "label": "modelcontextprotocol - spec, SDKs, reference servers",
+            "url": "https://github.com/modelcontextprotocol"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d054/s2",
+        "instruction": "Install a reference MCP server locally and connect a client to it."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d054/s3",
+        "instruction": "List its resources, prompts and tools programmatically; print the raw JSON-RPC exchange.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d054/s4",
+        "instruction": "Draw the host/client/server trust boundary diagram and mark where user consent belongs.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d054/s5",
+        "instruction": "Note two things in older MCP tutorials that are now wrong.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d054/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d054/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d054/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d054/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d054/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d054/build",
+        "description": "A trust-boundary diagram for MCP plus a working local client-server connection with the raw capability-listing JSON-RPC exchange captured and annotated.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "2474661f592dc6e5570793268754725ab6e45eed571c05431e176dee5fb820ca"
+}

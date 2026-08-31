@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d041",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 41,
+  "phase": 3,
+  "title": "Query understanding: rewriting, decomposition and expansion",
+  "sourceHash": "932be51ff0a232abbb2b373c89fb5d9415482cd010f51ea33dc2f0552d1c7e3d",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d041/s1",
+      "index": 1,
+      "text": "Implement conversational query rewriting and test it on 20 multi-turn examples with pronouns.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d041/s2",
+      "index": 2,
+      "text": "Implement decomposition for compound questions; verify each sub-question retrieves independently.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d041/s3",
+      "index": 3,
+      "text": "Implement hypothetical-document expansion and measure its effect on your vocabulary-mismatch queries.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d041/s4",
+      "index": 4,
+      "text": "Build an adaptive router: no retrieval / single-step / multi-step based on a cheap complexity classification.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d041/s5",
+      "index": 5,
+      "text": "Measure end-to-end answer quality with and without the whole query-understanding stage.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d041/s1",
+        "instruction": "Implement conversational query rewriting and test it on 20 multi-turn examples with pronouns.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d041/s2",
+        "instruction": "Implement decomposition for compound questions; verify each sub-question retrieves independently.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d041/s3",
+        "instruction": "Implement hypothetical-document expansion and measure its effect on your vocabulary-mismatch queries.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d041/s4",
+        "instruction": "Build an adaptive router: no retrieval / single-step / multi-step based on a cheap complexity classification.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d041/s5",
+        "instruction": "Measure end-to-end answer quality with and without the whole query-understanding stage.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d041/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d041/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d041/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d041/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d041/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d041/build",
+        "description": "A query-understanding stage with rewriting, decomposition, expansion and an adaptive router, plus a measured end-to-end quality delta from enabling the whole stage.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "ea410c3637470def8ff9a0e3cd472cd5bd54349fac35efbc8883f21743d52018"
+}

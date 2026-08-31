@@ -1,0 +1,223 @@
+{
+  "labId": "genai-systems-engineering/d074",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 74,
+  "phase": 5,
+  "title": "Design patterns that structurally resist injection",
+  "sourceHash": "28f69332959e1c2503c488db6951a0e2a901ebfc6b56aabc09809f04abf78ad1",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d074/s1",
+      "index": 1,
+      "text": "Read the design-patterns paper and pick the two patterns that fit your system.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d074/s2",
+      "index": 2,
+      "text": "Refactor your document-summarisation path into the dual-LLM pattern.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d074/s3",
+      "index": 3,
+      "text": "Re-run your Day 69 injection payloads and record the new success rate.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d074/s4",
+      "index": 4,
+      "text": "Measure the capability you lost: which previously working tasks now fail?",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d074/s5",
+      "index": 5,
+      "text": "Write the trade-off decision: which pattern you adopted and what it cost.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d074/s1",
+        "instruction": "Read the design-patterns paper and pick the two patterns that fit your system.",
+        "resources": [
+          {
+            "label": "YouTube: structural defences against injection (newest)",
+            "url": "https://www.youtube.com/results?search_query=dual+LLM+pattern+prompt+injection+defense+architecture+plan+then+execute&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - Design Patterns for Securing LLM Agents against Prompt Injections (2025)",
+            "url": "https://arxiv.org/abs/2506.08837"
+          },
+          {
+            "label": "arXiv - LlamaFirewall: open-source guardrail system (Chennabasappa et al., 2025)",
+            "url": "https://arxiv.org/abs/2505.03574"
+          },
+          {
+            "label": "OWASP Top 10 for Agentic Applications 2026 (ASI01-ASI10)",
+            "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d074/s2",
+        "instruction": "Refactor your document-summarisation path into the dual-LLM pattern.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d074/s3",
+        "instruction": "Re-run your Day 69 injection payloads and record the new success rate.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d074/s4",
+        "instruction": "Measure the capability you lost: which previously working tasks now fail?",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d074/s5",
+        "instruction": "Write the trade-off decision: which pattern you adopted and what it cost.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d074/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d074/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d074/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d074/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d074/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d074/build",
+        "description": "A refactored pipeline using the dual-LLM or plan-then-execute pattern, with before/after injection success rates and an honest list of capabilities you gave up.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "84a895953240d4c4cb601f108c87748535a26c5d06cf3d6afb3a7ef9e5115859"
+}

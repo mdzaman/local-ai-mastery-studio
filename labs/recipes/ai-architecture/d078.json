@@ -1,0 +1,203 @@
+{
+  "labId": "ai-architecture/d078",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 78,
+  "phase": 6,
+  "title": "CI/CD for agents: the deployment pipeline",
+  "sourceHash": "816848610ca8c5a25547ba4aa47f3bd4acce556c8b41451426419de93e4e05f7",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d078/s1",
+      "index": 1,
+      "text": "Implement all nine stages in your CI system with the eval and security stages gating the build.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d078/s2",
+      "index": 2,
+      "text": "Configure a protected production environment with required reviewers and secrets scoped to it.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d078/s3",
+      "index": 3,
+      "text": "Build the image once and promote the identical digest from staging to production.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d078/s4",
+      "index": 4,
+      "text": "Write smoke tests that run against the deployed staging URL, including one real agent task.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d078/s5",
+      "index": 5,
+      "text": "Practise a rollback: deploy a broken version, detect it from the dashboard, roll back, and time the whole exercise.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d078/s1",
+        "instruction": "Implement all nine stages in your CI system with the eval and security stages gating the build.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d078/s2",
+        "instruction": "Configure a protected production environment with required reviewers and secrets scoped to it."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d078/s3",
+        "instruction": "Build the image once and promote the identical digest from staging to production.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d078/s4",
+        "instruction": "Write smoke tests that run against the deployed staging URL, including one real agent task.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d078/s5",
+        "instruction": "Practise a rollback: deploy a broken version, detect it from the dashboard, roll back, and time the whole exercise."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d078/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d078/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d078/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d078/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d078/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d078/build",
+        "description": "A nine-stage pipeline with eval and security gates before build, a protected production environment with required reviewers, immutable image promotion, smoke tests against staging, and a timed rollback drill.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "b0eb8ba34b3fe34ba66da92468163b22655e653aef7dac08fb80afebd803210f"
+}

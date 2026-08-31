@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d022",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 22,
+  "phase": 2,
+  "title": "Writing tool descriptions models actually use correctly",
+  "sourceHash": "adf6740bc1cee4c7d94b4ab83bd2767df590d23f3c8a9face80529c4457f3585",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d022/s1",
+      "index": 1,
+      "text": "Write three description variants for your most-misused tool: terse, verbose, and terse-plus-negative-guidance.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d022/s2",
+      "index": 2,
+      "text": "Score all three on the same 30 cases and record tool-selection accuracy and task success for each.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d022/s3",
+      "index": 3,
+      "text": "Add explicit units, formats and constraints to every parameter description; rescore.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d022/s4",
+      "index": 4,
+      "text": "Add one tool-use example demonstrating a tricky argument format; rescore.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d022/s5",
+      "index": 5,
+      "text": "Write a short internal style guide based on what actually won, and add a test that flags description drift.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d022/s1",
+        "instruction": "Write three description variants for your most-misused tool: terse, verbose, and terse-plus-negative-guidance.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d022/s2",
+        "instruction": "Score all three on the same 30 cases and record tool-selection accuracy and task success for each.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d022/s3",
+        "instruction": "Add explicit units, formats and constraints to every parameter description; rescore.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d022/s4",
+        "instruction": "Add one tool-use example demonstrating a tricky argument format; rescore.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d022/s5",
+        "instruction": "Write a short internal style guide based on what actually won, and add a test that flags description drift.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d022/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d022/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d022/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d022/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d022/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d022/build",
+        "description": "A three-way scored A/B of tool description styles on fixed cases, a written style guide based on the winner, and a drift test that fails when a description no longer matches behaviour.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "4b924b307dfce71b2f677e4fb1d7fa1f16578e85f06378e6dc80211aef4f9190"
+}

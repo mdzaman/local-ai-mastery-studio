@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d088",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 88,
+  "phase": 6,
+  "title": "MASTERY CAPSTONE I — the enterprise AI operations analyst",
+  "sourceHash": "70e34179a2ec99e6faf83c1e8e30959d71714cb3267fefc4b25f9b117fc837a5",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d088/s1",
+      "index": 1,
+      "text": "Assemble the layers: interface, model router, knowledge (documents plus relational), agent layer, tool layer with MCP, workflow layer with persistence and approval, security layer, observability.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d088/s2",
+      "index": 2,
+      "text": "Implement the ten-step request flow from intake through classification, retrieval, analysis, delegation, recommendation, approval, execution, report and trace.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d088/s3",
+      "index": 3,
+      "text": "Write integration tests that exercise the whole flow, including the approval and rejection paths.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d088/s4",
+      "index": 4,
+      "text": "Run a full evaluation and record every metric you have built across the course.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d088/s5",
+      "index": 5,
+      "text": "Produce one evidence-backed report and have someone verify every claim from the citations alone.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d088/s1",
+        "instruction": "Assemble the layers: interface, model router, knowledge (documents plus relational), agent layer, tool layer with MCP, workflow layer with persistence and approval, security layer, observability.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d088/s2",
+        "instruction": "Implement the ten-step request flow from intake through classification, retrieval, analysis, delegation, recommendation, approval, execution, report and trace.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d088/s3",
+        "instruction": "Write integration tests that exercise the whole flow, including the approval and rejection paths.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d088/s4",
+        "instruction": "Run a full evaluation and record every metric you have built across the course.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d088/s5",
+        "instruction": "Produce one evidence-backed report and have someone verify every claim from the citations alone."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d088/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d088/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d088/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d088/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d088/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d088/build",
+        "description": "A running enterprise AI operations analyst implementing all ten layers and the full ten-step request flow, with integration tests covering approval and rejection, and one evidence-backed report independently verified from its citations.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact",
+    "user_supplied_url_or_upload"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "24a355e7fd732419bd8aa22544e813881cb989cb06b2cce905364f199cb84fe9"
+}

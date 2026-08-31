@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d013",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 13,
+  "phase": 1,
+  "title": "Success criteria and your first golden set",
+  "sourceHash": "9e7becc2075ceb34ca1d0e05d62cac2fe8a83b9002011df66b74356e257a3697",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d013/s1",
+      "index": 1,
+      "text": "Write measurable success criteria for each task class in SPEC.md — no adjectives without a number or a rule.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d013/s2",
+      "index": 2,
+      "text": "Build 30–50 golden cases as JSONL with all seven fields; source at least ten from your Day 12 failure log.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d013/s3",
+      "index": 3,
+      "text": "Include at least five out-of-scope cases the agent must decline and five adversarial ones.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d013/s4",
+      "index": 4,
+      "text": "Write a scorer that runs the golden set against your baseline and reports per-class pass rates.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d013/s5",
+      "index": 5,
+      "text": "Record the baseline score in DECISIONS.md — this number is the reference point for the next 77 days.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d013/s1",
+        "instruction": "Write measurable success criteria for each task class in SPEC.md — no adjectives without a number or a rule.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d013/s2",
+        "instruction": "Build 30–50 golden cases as JSONL with all seven fields; source at least ten from your Day 12 failure log.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d013/s3",
+        "instruction": "Include at least five out-of-scope cases the agent must decline and five adversarial ones.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d013/s4",
+        "instruction": "Write a scorer that runs the golden set against your baseline and reports per-class pass rates.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d013/s5",
+        "instruction": "Record the baseline score in DECISIONS.md — this number is the reference point for the next 77 days.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d013/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d013/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d013/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d013/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d013/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d013/build",
+        "description": "A committed evals/golden.jsonl of 30–50 seven-field cases and a scorer that prints per-class pass rates. Record your baseline score — you will beat it repeatedly.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "c1661b5bcbda5604ea44e90c2c0d2befa6e07ae632ca2af704fd89c9018d68e4"
+}

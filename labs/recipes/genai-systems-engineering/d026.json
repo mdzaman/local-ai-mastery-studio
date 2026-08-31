@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d026",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 26,
+  "phase": 2,
+  "title": "Running models locally: Ollama and llama.cpp",
+  "sourceHash": "95f0b838d94245ef1d449f69390546357d71ed05ead1c3840428464c6fd87a59",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d026/s1",
+      "index": 1,
+      "text": "Install Ollama and run a small open-weight model; record tokens/sec and memory used.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d026/s2",
+      "index": 2,
+      "text": "Pull the same model at two quantisation levels; compare speed, memory and output quality on 10 prompts.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d026/s3",
+      "index": 3,
+      "text": "Point your Day 21 experiment harness at the local endpoint by changing only the base URL.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d026/s4",
+      "index": 4,
+      "text": "Run your frozen test set locally and compare accuracy against the hosted model.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d026/s5",
+      "index": 5,
+      "text": "Fire 10 concurrent requests and watch latency degrade; record the breaking point.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d026/s1",
+        "instruction": "Install Ollama and run a small open-weight model; record tokens/sec and memory used."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d026/s2",
+        "instruction": "Pull the same model at two quantisation levels; compare speed, memory and output quality on 10 prompts.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d026/s3",
+        "instruction": "Point your Day 21 experiment harness at the local endpoint by changing only the base URL.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d026/s4",
+        "instruction": "Run your frozen test set locally and compare accuracy against the hosted model.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d026/s5",
+        "instruction": "Fire 10 concurrent requests and watch latency degrade; record the breaking point.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d026/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d026/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d026/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d026/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d026/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d026/build",
+        "description": "A local-vs-hosted comparison table for one task: accuracy on your frozen test set, tokens/sec, memory, cost per 1k requests, and a stated recommendation.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "post_state_probe",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "ollama"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "4f8301c89672381652fdab301903256a3b81887baba7147b5b3b3892a483c2f2"
+}

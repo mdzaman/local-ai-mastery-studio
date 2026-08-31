@@ -1,0 +1,222 @@
+{
+  "labId": "genai-systems-engineering/d011",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 11,
+  "phase": 1,
+  "title": "Long context: what it costs and what it buys",
+  "sourceHash": "84555b123a06291a90d089adb959b8452e6bcc03a5fbe29ccbaa9951fbb48db5",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d011/s1",
+      "index": 1,
+      "text": "Measure TTFT for prompts of 1k, 8k, 32k, 100k tokens against one model; plot the curve.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d011/s2",
+      "index": 2,
+      "text": "Compute the per-request cost of stuffing a 100-page document vs retrieving 5 chunks from it.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d011/s3",
+      "index": 3,
+      "text": "Enable provider prompt caching (or vLLM prefix caching) on a repeated system prompt; measure savings.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d011/s4",
+      "index": 4,
+      "text": "Read the FlashAttention abstract and write two sentences on why it is exact, not approximate.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d011/s5",
+      "index": 5,
+      "text": "Decide, with numbers, the break-even document size for long-context vs RAG in your use case.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d011/s1",
+        "instruction": "Measure TTFT for prompts of 1k, 8k, 32k, 100k tokens against one model; plot the curve.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d011/s2",
+        "instruction": "Compute the per-request cost of stuffing a 100-page document vs retrieving 5 chunks from it.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d011/s3",
+        "instruction": "Enable provider prompt caching (or vLLM prefix caching) on a repeated system prompt; measure savings."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d011/s4",
+        "instruction": "Read the FlashAttention abstract and write two sentences on why it is exact, not approximate.",
+        "resources": [
+          {
+            "label": "YouTube: FlashAttention and long-context cost (newest)",
+            "url": "https://www.youtube.com/results?search_query=flash+attention+explained+long+context+LLM&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - FlashAttention (Dao et al., 2022)",
+            "url": "https://arxiv.org/abs/2205.14135"
+          },
+          {
+            "label": "Claude platform docs - tool use, prompting, context",
+            "url": "https://docs.claude.com"
+          },
+          {
+            "label": "vLLM docs - PagedAttention, continuous batching",
+            "url": "https://docs.vllm.ai"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d011/s5",
+        "instruction": "Decide, with numbers, the break-even document size for long-context vs RAG in your use case.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d011/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d011/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d011/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d011/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d011/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d011/build",
+        "description": "A break-even analysis: a chart of cost per query for long-context stuffing vs retrieval across document sizes, with the crossover point marked and defended.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "acknowledgement_with_source_ref",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "8b6c233d51bb798d6908992ff9e74277b8d8cb0461d59225ed6a787b7f3f6d4a"
+}

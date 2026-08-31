@@ -1,0 +1,223 @@
+{
+  "labId": "genai-systems-engineering/d023",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 23,
+  "phase": 2,
+  "title": "GEPA and automatic prompt optimisation",
+  "sourceHash": "2f3f88a2ea9ace28af62825115d7f29c6a9f77935673e82373a0b2746997f28b",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d023/s1",
+      "index": 1,
+      "text": "Split your test set into train/dev/test (60/20/20) and never optimise on test.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d023/s2",
+      "index": 2,
+      "text": "Run a GEPA-style optimiser (via DSPy) on the train split with your metric.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d023/s3",
+      "index": 3,
+      "text": "Report scores on all three splits and quantify the overfitting gap.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d023/s4",
+      "index": 4,
+      "text": "Read the winning prompt and identify one instruction you would not have written yourself.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d023/s5",
+      "index": 5,
+      "text": "Record total optimiser cost in tokens and dollars vs your estimated manual effort.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d023/s1",
+        "instruction": "Split your test set into train/dev/test (60/20/20) and never optimise on test.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d023/s2",
+        "instruction": "Run a GEPA-style optimiser (via DSPy) on the train split with your metric.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d023/s3",
+        "instruction": "Report scores on all three splits and quantify the overfitting gap.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d023/s4",
+        "instruction": "Read the winning prompt and identify one instruction you would not have written yourself.",
+        "resources": [
+          {
+            "label": "YouTube: automatic prompt optimisation (newest)",
+            "url": "https://www.youtube.com/results?search_query=GEPA+prompt+optimization+DSPy+reflective+evolution+tutorial&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - GEPA: Reflective Prompt Evolution (Agrawal et al., 2025)",
+            "url": "https://arxiv.org/abs/2507.19457"
+          },
+          {
+            "label": "DSPy docs - programming, not prompting",
+            "url": "https://dspy.ai"
+          },
+          {
+            "label": "stanfordnlp/dspy (MIT)",
+            "url": "https://github.com/stanfordnlp/dspy"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d023/s5",
+        "instruction": "Record total optimiser cost in tokens and dollars vs your estimated manual effort.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d023/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d023/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d023/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d023/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d023/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d023/build",
+        "description": "An optimisation report: train/dev/test scores before and after, the overfitting gap, the optimiser's token cost, and your recommendation on whether to adopt it.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "acknowledgement_with_source_ref",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "d5bebc59c47f81ed34c4e8ce443116380d4df3b11aa2fbcdbb3861388e16edd4"
+}

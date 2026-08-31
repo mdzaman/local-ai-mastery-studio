@@ -1,0 +1,222 @@
+{
+  "labId": "genai-systems-engineering/d047",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 47,
+  "phase": 4,
+  "title": "The ReAct loop: reason, act, observe, repeat",
+  "sourceHash": "e22cfdc15a9e722a3cc337a5e0f18a3311c5bc984bcc0548f89e3e5c2128c8d1",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d047/s1",
+      "index": 1,
+      "text": "Read the ReAct paper's method section and write the loop as pseudocode in 10 lines.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d047/s2",
+      "index": 2,
+      "text": "Trace an existing framework agent and map each log line to a loop stage.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d047/s3",
+      "index": 3,
+      "text": "Identify where observation truncation happens in that framework.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d047/s4",
+      "index": 4,
+      "text": "Force a tool error and observe whether the agent recovers or spirals.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d047/s5",
+      "index": 5,
+      "text": "Write down the four termination conditions your agents will always implement.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d047/s1",
+        "instruction": "Read the ReAct paper's method section and write the loop as pseudocode in 10 lines.",
+        "resources": [
+          {
+            "label": "YouTube: the ReAct loop explained (newest)",
+            "url": "https://www.youtube.com/results?search_query=ReAct+agent+pattern+explained+reasoning+acting+observation+loop&sp=CAI%253D"
+          },
+          {
+            "label": "arXiv - ReAct: Synergizing Reasoning and Acting (Yao et al., 2022)",
+            "url": "https://arxiv.org/abs/2210.03629"
+          },
+          {
+            "label": "Anthropic - Building effective agents",
+            "url": "https://www.anthropic.com/research/building-effective-agents"
+          },
+          {
+            "label": "Hugging Face AI Agents Course - free, 5 units + capstone",
+            "url": "https://huggingface.co/learn/agents-course"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d047/s2",
+        "instruction": "Trace an existing framework agent and map each log line to a loop stage.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d047/s3",
+        "instruction": "Identify where observation truncation happens in that framework.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d047/s4",
+        "instruction": "Force a tool error and observe whether the agent recovers or spirals.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d047/s5",
+        "instruction": "Write down the four termination conditions your agents will always implement.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d047/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d047/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d047/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d047/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d047/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d047/build",
+        "description": "A written loop specification for your agents: state machine diagram, four termination conditions, observation truncation policy, and error-recovery behaviour.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e47b7e9308a108b60d2fca2a358f998fcffd75f65524aae4c31293861a473e88"
+}

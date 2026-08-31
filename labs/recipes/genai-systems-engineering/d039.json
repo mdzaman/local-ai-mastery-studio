@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d039",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 39,
+  "phase": 3,
+  "title": "Hybrid search and Reciprocal Rank Fusion",
+  "sourceHash": "988f9c11958582a8e915c6d3391bdeb02f1a543906b2b86850d2585eb5fc0e55",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d039/s1",
+      "index": 1,
+      "text": "Implement RRF over your dense and BM25 arms with k=60; retrieve 50 from each.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d039/s2",
+      "index": 2,
+      "text": "Measure recall@10 and recall@20 for dense, BM25 and hybrid on your gold set.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d039/s3",
+      "index": 3,
+      "text": "Try naive score addition and show it underperforms RRF on your data.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d039/s4",
+      "index": 4,
+      "text": "Sweep the candidate-set size (10, 25, 50, 100 per arm) and plot recall vs latency.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d039/s5",
+      "index": 5,
+      "text": "Fix your recall-stage configuration and record it as the input to reranking.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d039/s1",
+        "instruction": "Implement RRF over your dense and BM25 arms with k=60; retrieve 50 from each.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d039/s2",
+        "instruction": "Measure recall@10 and recall@20 for dense, BM25 and hybrid on your gold set.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d039/s3",
+        "instruction": "Try naive score addition and show it underperforms RRF on your data.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d039/s4",
+        "instruction": "Sweep the candidate-set size (10, 25, 50, 100 per arm) and plot recall vs latency.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d039/s5",
+        "instruction": "Fix your recall-stage configuration and record it as the input to reranking.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d039/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d039/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d039/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d039/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d039/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d039/build",
+        "description": "A hybrid retriever with RRF plus a recall comparison (dense / BM25 / hybrid / naive-sum) and a recall-vs-latency sweep that fixes your candidate-set size.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "75e603b58a8a97a30fdca29600023114ef3017b492e271f145d0cb6552782492"
+}

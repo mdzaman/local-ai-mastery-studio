@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d031",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 31,
+  "phase": 3,
+  "title": "Four kinds of state: context, session, memory, knowledge",
+  "sourceHash": "437e37a5a6d5247484925abe70f89c44e00f6e2b0951b3872de76460f651b783",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d031/s1",
+      "index": 1,
+      "text": "Draw the four layers for your own system and list what belongs in each, with a retention period.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d031/s2",
+      "index": 2,
+      "text": "For each layer write the privacy rule: what may be stored, for how long, who can read it, how it is deleted.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d031/s3",
+      "index": 3,
+      "text": "Implement session state as a persisted object keyed by run ID, separate from your message history.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d031/s4",
+      "index": 4,
+      "text": "Implement a minimal long-term store keyed by user with explicit write approval — nothing writes itself silently.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d031/s5",
+      "index": 5,
+      "text": "Write one memory-poisoning scenario for your system and note what would detect it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d031/s1",
+        "instruction": "Draw the four layers for your own system and list what belongs in each, with a retention period.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d031/s2",
+        "instruction": "For each layer write the privacy rule: what may be stored, for how long, who can read it, how it is deleted.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d031/s3",
+        "instruction": "Implement session state as a persisted object keyed by run ID, separate from your message history.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d031/s4",
+        "instruction": "Implement a minimal long-term store keyed by user with explicit write approval — nothing writes itself silently.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d031/s5",
+        "instruction": "Write one memory-poisoning scenario for your system and note what would detect it.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d031/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d031/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d031/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d031/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d031/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d031/build",
+        "description": "A four-layer state design document with retention and privacy rules per layer, plus working session-state persistence and a gated long-term memory store where nothing is written without explicit approval.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "90441bf253049fdcea8ade54933fe96bc1cceab5cc4d2ea1fa208c333e65b796"
+}

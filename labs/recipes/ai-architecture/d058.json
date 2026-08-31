@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d058",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 58,
+  "phase": 4,
+  "title": "Contracts between agents, and when not to add another agent",
+  "sourceHash": "deb6cc0bf4ab9d2520199cf64b4fb4352da586852d6ae6164c0b6e4389bcabdd",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d058/s1",
+      "index": 1,
+      "text": "Write typed contracts for every agent-to-agent handoff in yesterday's build, including a failure shape.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d058/s2",
+      "index": 2,
+      "text": "Scope permissions per agent so a specialist cannot reach tools outside its remit; test the boundary.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d058/s3",
+      "index": 3,
+      "text": "Add a delegation-depth limit and a cycle detector; force a loop and confirm it is caught.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d058/s4",
+      "index": 4,
+      "text": "Apply the deletion test to every agent; delete at least one and rescore.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d058/s5",
+      "index": 5,
+      "text": "Document the surviving agents with a one-line justification each.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d058/s1",
+        "instruction": "Write typed contracts for every agent-to-agent handoff in yesterday's build, including a failure shape.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d058/s2",
+        "instruction": "Scope permissions per agent so a specialist cannot reach tools outside its remit; test the boundary.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d058/s3",
+        "instruction": "Add a delegation-depth limit and a cycle detector; force a loop and confirm it is caught.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d058/s4",
+        "instruction": "Apply the deletion test to every agent; delete at least one and rescore.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d058/s5",
+        "instruction": "Document the surviving agents with a one-line justification each.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d058/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d058/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d058/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d058/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d058/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d058/build",
+        "description": "Typed inter-agent contracts with explicit failure shapes, per-agent permission scoping proven by a boundary test, a delegation-depth limit with cycle detection, and at least one agent deleted after applying the deletion test — with the score before and after.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "f161819ac3a882aa5d90b7cb7301ab75a8842e0c4da9db1c4e1c46c744de4756"
+}

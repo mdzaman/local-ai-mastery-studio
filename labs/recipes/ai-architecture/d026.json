@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d026",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 26,
+  "phase": 2,
+  "title": "Model selection: capability, latency and cost",
+  "sourceHash": "e6ee78e4e132c13fae92c08eda1b438e661ec50164e62d2ab42aef439d9d99c2",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d026/s1",
+      "index": 1,
+      "text": "List every task class in your system and its accuracy, latency and cost requirement.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d026/s2",
+      "index": 2,
+      "text": "Run the identical golden set against three model tiers; record score, p95 latency and cost per task for each.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d026/s3",
+      "index": 3,
+      "text": "Find the capability floor per task class — the cheapest tier that still passes.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d026/s4",
+      "index": 4,
+      "text": "Build a thin model abstraction layer so a tier change is one config line.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d026/s5",
+      "index": 5,
+      "text": "Write the selection matrix into DECISIONS.md with the measured numbers attached.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d026/s1",
+        "instruction": "List every task class in your system and its accuracy, latency and cost requirement.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d026/s2",
+        "instruction": "Run the identical golden set against three model tiers; record score, p95 latency and cost per task for each.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d026/s3",
+        "instruction": "Find the capability floor per task class — the cheapest tier that still passes.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d026/s4",
+        "instruction": "Build a thin model abstraction layer so a tier change is one config line.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d026/s5",
+        "instruction": "Write the selection matrix into DECISIONS.md with the measured numbers attached.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d026/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d026/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d026/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d026/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d026/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d026/build",
+        "description": "A measured selection matrix — three tiers × your golden set, with score, p95 latency and cost per task — plus a model abstraction layer that makes switching tiers a one-line change.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "3a7393034b5cbfbcdf8a7df19b089a67cb9f4fa8794a474e687d4f70d97e5eb2"
+}

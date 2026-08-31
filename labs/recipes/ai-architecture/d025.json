@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d025",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 25,
+  "phase": 2,
+  "title": "Human-in-the-loop approval for irreversible actions",
+  "sourceHash": "caa9d93f8d00d64fbcdca8482df6d0ce51242caa7908ec688b88aefc18180dc6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d025/s1",
+      "index": 1,
+      "text": "Implement the nine steps as explicit, individually testable functions.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d025/s2",
+      "index": 2,
+      "text": "Define your risk threshold in code with three inputs and test it at the boundary values.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d025/s3",
+      "index": 3,
+      "text": "Build the approval artefact: proposal, evidence used, policy verdict, blast radius, one-click approve/reject.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d025/s4",
+      "index": 4,
+      "text": "Implement pause as persisted state with a resume token — the process may exit and restart between the two.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d025/s5",
+      "index": 5,
+      "text": "Test the whole path with an approval, a rejection, and a run where the approver never responds.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d025/s1",
+        "instruction": "Implement the nine steps as explicit, individually testable functions.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d025/s2",
+        "instruction": "Define your risk threshold in code with three inputs and test it at the boundary values.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d025/s3",
+        "instruction": "Build the approval artefact: proposal, evidence used, policy verdict, blast radius, one-click approve/reject.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d025/s4",
+        "instruction": "Implement pause as persisted state with a resume token — the process may exit and restart between the two.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d025/s5",
+        "instruction": "Test the whole path with an approval, a rejection, and a run where the approver never responds.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d025/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d025/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d025/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d025/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d025/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d025/build",
+        "description": "A working nine-step high-risk transaction path with persisted pause/resume, a tested risk threshold, an approval artefact a real person could act on, and passing tests for approve, reject and timeout.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e7c1f22b6d27c8ab281ef183f623b95b7730dfb3a6ea207210f0586fdbb59339"
+}

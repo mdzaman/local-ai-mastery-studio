@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d035",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 35,
+  "phase": 3,
+  "title": "Metadata design: the schema that makes retrieval governable",
+  "sourceHash": "24ff02fe16f2296732b56f62a21280d6bfe7a1998f36f059264fa762ddc3afb6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d035/s1",
+      "index": 1,
+      "text": "Write the metadata schema for your corpus: at least tenant, business unit, geography, status, effective dates, version and access level.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d035/s2",
+      "index": 2,
+      "text": "Backfill it across your indexed corpus, using rules where possible and manual labelling where necessary.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d035/s3",
+      "index": 3,
+      "text": "Create payload indexes on the fields you actually filter by and measure query latency before and after.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d035/s4",
+      "index": 4,
+      "text": "Write a test that retrieves with a low-clearance user and asserts zero high-clearance documents appear.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d035/s5",
+      "index": 5,
+      "text": "Write a test that a superseded policy version is never returned when a current one exists.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d035/s1",
+        "instruction": "Write the metadata schema for your corpus: at least tenant, business unit, geography, status, effective dates, version and access level.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d035/s2",
+        "instruction": "Backfill it across your indexed corpus, using rules where possible and manual labelling where necessary.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d035/s3",
+        "instruction": "Create payload indexes on the fields you actually filter by and measure query latency before and after.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d035/s4",
+        "instruction": "Write a test that retrieves with a low-clearance user and asserts zero high-clearance documents appear.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d035/s5",
+        "instruction": "Write a test that a superseded policy version is never returned when a current one exists.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d035/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d035/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d035/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d035/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d035/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d035/build",
+        "description": "A backfilled metadata schema with payload indexes, a measured latency comparison, and two passing tests: no cross-clearance leakage, and no superseded document returned when a current version exists.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "0428138bd2744816b034fc833819cc297a64c0bbd4e13eb961f5055863bcf8d1"
+}

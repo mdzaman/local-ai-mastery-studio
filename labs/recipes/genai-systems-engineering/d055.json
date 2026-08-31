@@ -1,0 +1,234 @@
+{
+  "labId": "genai-systems-engineering/d055",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 55,
+  "phase": 4,
+  "title": "The 2026-07-28 spec: stateless core and what changed",
+  "sourceHash": "525644a79a7d721e2e2b51c9bfb17ffda61dd2c95409e9e0706e5051dba47a07",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d055/s1",
+      "index": 1,
+      "text": "Read the 2026-07-28 release post and list five concrete changes from the previous revision.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d055/s2",
+      "index": 2,
+      "text": "Find a pre-2026 MCP tutorial and mark every statement that is now inaccurate.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d055/s3",
+      "index": 3,
+      "text": "Explain in writing why a stateless core scales better on ordinary HTTP infrastructure.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d055/s4",
+      "index": 4,
+      "text": "Check the SDK you plan to use for its supported spec version.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d055/s5",
+      "index": 5,
+      "text": "Note what the 2026 roadmap says is still being worked on.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d055/s1",
+        "instruction": "Read the 2026-07-28 release post and list five concrete changes from the previous revision.",
+        "resources": [
+          {
+            "label": "YouTube: what changed in the 2026 MCP spec (newest)",
+            "url": "https://www.youtube.com/results?search_query=MCP+2026+specification+stateless+update+explained&sp=CAI%253D"
+          },
+          {
+            "label": "MCP blog - what changed in the 2026-07-28 release",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+          },
+          {
+            "label": "MCP specification 2026-07-28 (current)",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+          },
+          {
+            "label": "MCP blog - the 2026 roadmap",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d055/s2",
+        "instruction": "Find a pre-2026 MCP tutorial and mark every statement that is now inaccurate.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d055/s3",
+        "instruction": "Explain in writing why a stateless core scales better on ordinary HTTP infrastructure.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "genai-systems-engineering/d055/s4",
+        "instruction": "Check the SDK you plan to use for its supported spec version.",
+        "resources": [
+          {
+            "label": "YouTube: what changed in the 2026 MCP spec (newest)",
+            "url": "https://www.youtube.com/results?search_query=MCP+2026+specification+stateless+update+explained&sp=CAI%253D"
+          },
+          {
+            "label": "MCP blog - what changed in the 2026-07-28 release",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+          },
+          {
+            "label": "MCP specification 2026-07-28 (current)",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+          },
+          {
+            "label": "MCP blog - the 2026 roadmap",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d055/s5",
+        "instruction": "Note what the 2026 roadmap says is still being worked on.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d055/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d055/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d055/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "genai-systems-engineering/d055/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d055/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d055/build",
+        "description": "A one-page migration note for your team: five changes in the current spec, a list of now-wrong claims from older material, and the spec version your SDK targets.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "read_only",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "e381838409a4d71cbb08bbb84354e37a5fd9e30d5cc466c3859804ad949ec532"
+}

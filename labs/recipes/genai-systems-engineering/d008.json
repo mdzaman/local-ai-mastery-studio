@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d008",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 8,
+  "phase": 1,
+  "title": "Training vs inference: two different machines",
+  "sourceHash": "488d0ffb595d8c6e658133a3089377802bcb113288870f5a2eca361fb8b78328",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d008/s1",
+      "index": 1,
+      "text": "Instrument a generation call to record TTFT and per-token latency separately.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d008/s2",
+      "index": 2,
+      "text": "Run the same prompt at 3 output lengths and plot total latency vs tokens generated.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d008/s3",
+      "index": 3,
+      "text": "Run one long prompt vs one short prompt at equal output length; attribute the difference to prefill.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d008/s4",
+      "index": 4,
+      "text": "Batch 1, 4, and 16 concurrent requests and record throughput and p95 latency.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d008/s5",
+      "index": 5,
+      "text": "Write a one-page note: which of your numbers would a bigger GPU fix, and which it would not.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d008/s1",
+        "instruction": "Instrument a generation call to record TTFT and per-token latency separately.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d008/s2",
+        "instruction": "Run the same prompt at 3 output lengths and plot total latency vs tokens generated.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d008/s3",
+        "instruction": "Run one long prompt vs one short prompt at equal output length; attribute the difference to prefill.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d008/s4",
+        "instruction": "Batch 1, 4, and 16 concurrent requests and record throughput and p95 latency.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d008/s5",
+        "instruction": "Write a one-page note: which of your numbers would a bigger GPU fix, and which it would not.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d008/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d008/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d008/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d008/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d008/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d008/build",
+        "description": "A latency report for one model: TTFT and inter-token latency across 3 prompt lengths and 3 batch sizes, with a written explanation of which phase dominates where.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "2e4ea73367c3e18a1b7edea66138f9a688728046f60a08f21ea1543aa85ea9ad"
+}

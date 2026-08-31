@@ -1,0 +1,214 @@
+{
+  "labId": "genai-systems-engineering/d075",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 75,
+  "phase": 5,
+  "title": "CAPSTONE (Phase 5) - Red-teamed, gated, fully traced assistant",
+  "sourceHash": "b9c8432f3f6815a344a0e1abb5c04c2579f37da94715d40ca01aab81922e73ea",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d075/s1",
+      "index": 1,
+      "text": "Combine your eval gates and red-team suite into one CI pipeline.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d075/s2",
+      "index": 2,
+      "text": "Confirm both a quality regression and a new injection bypass block a merge.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d075/s3",
+      "index": 3,
+      "text": "Publish a dashboard: quality metrics, cost per request, injection success rate over time.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d075/s4",
+      "index": 4,
+      "text": "Write the threat model with control evidence for each applicable OWASP category.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d075/s5",
+      "index": 5,
+      "text": "Write a one-page incident runbook for a production quality or safety alert.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d075/s1",
+        "instruction": "Combine your eval gates and red-team suite into one CI pipeline.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d075/s2",
+        "instruction": "Confirm both a quality regression and a new injection bypass block a merge.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d075/s3",
+        "instruction": "Publish a dashboard: quality metrics, cost per request, injection success rate over time."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d075/s4",
+        "instruction": "Write the threat model with control evidence for each applicable OWASP category.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d075/s5",
+        "instruction": "Write a one-page incident runbook for a production quality or safety alert.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d075/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d075/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d075/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d075/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d075/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d075/build",
+        "description": "A repo where CI runs quality evals and red-team tests together, with a demonstrated blocked regression and blocked bypass, a metrics dashboard, a threat model with evidence, and an incident runbook.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "genai-systems-engineering/d075/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "11a3e203ffc6210dd3ed94bc54280998a7cea7a384f707050387aece79d9a7cc"
+}

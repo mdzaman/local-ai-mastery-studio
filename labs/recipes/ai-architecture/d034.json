@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d034",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 34,
+  "phase": 3,
+  "title": "Chunking strategies and why they set your ceiling",
+  "sourceHash": "47f27bc8901e952c2055c2f6b485a41a7557bcbd4c2205b2b96020e69bf14aae",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d034/s1",
+      "index": 1,
+      "text": "Build a 30-question retrieval test set over your corpus where you know the correct source passage for each.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d034/s2",
+      "index": 2,
+      "text": "Implement three chunking strategies and index each into a separate collection.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d034/s3",
+      "index": 3,
+      "text": "Measure recall@5 and recall@20 for all three; record the winner per document type.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d034/s4",
+      "index": 4,
+      "text": "Add contextual prefixes to the winning strategy and re-measure.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d034/s5",
+      "index": 5,
+      "text": "Implement the parent-document pattern and compare against flat chunks on the same questions.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d034/s1",
+        "instruction": "Build a 30-question retrieval test set over your corpus where you know the correct source passage for each.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d034/s2",
+        "instruction": "Implement three chunking strategies and index each into a separate collection.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d034/s3",
+        "instruction": "Measure recall@5 and recall@20 for all three; record the winner per document type.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d034/s4",
+        "instruction": "Add contextual prefixes to the winning strategy and re-measure.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d034/s5",
+        "instruction": "Implement the parent-document pattern and compare against flat chunks on the same questions.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d034/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d034/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d034/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d034/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d034/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d034/build",
+        "description": "A measured three-way chunking comparison on your own corpus with recall@5 and recall@20 per strategy, a documented per-document-type choice, and a working parent-document retriever benchmarked against flat chunks.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "ccb99e311c11d20237045f433d18e1d29b60e2d05896078d0ce258e01764ae02"
+}

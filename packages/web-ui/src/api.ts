@@ -1,0 +1,418 @@
+// Typed client for the aimasteryd HTTP API (docs/API.md).
+//
+// NOTE ON CASING: system/state endpoints (/api/inventory, /api/ports,
+// /api/doctor, /api/progress, /api/evidence, /api/health-history) return
+// snake_case keys. Curriculum payloads and /api/models/fit are camelCase.
+// The types below mirror the wire format exactly — no client-side renaming.
+
+// ---------------------------------------------------------------- errors
+
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+  /** true when the daemon itself could not be reached (network-level failure) */
+  get unreachable(): boolean {
+    return this.status === 0;
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      ...init,
+      headers: {
+        accept: "application/json",
+        ...(init?.body ? { "content-type": "application/json" } : {}),
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch {
+    throw new ApiError(0, "The Studio daemon is unreachable.");
+  }
+  if (!res.ok) {
+    let message = `${res.status} ${res.statusText}`;
+    try {
+      const body: unknown = await res.json();
+      if (
+        body &&
+        typeof body === "object" &&
+        "error" in body &&
+        typeof (body as { error: unknown }).error === "string"
+      ) {
+        message = (body as { error: string }).error;
+      }
+    } catch {
+      /* non-JSON error body */
+    }
+    throw new ApiError(res.status, message);
+  }
+  if (res.status === 204) return undefined as T;
+  return (await res.json()) as T;
+}
+
+// ---------------------------------------------------------------- health & system
+
+export interface Health {
+  ok: boolean;
+  product: string;
+  startedAt: string;
+  manifestHash: string;
+}
+
+/** snake_case */
+export interface Inventory {
+  captured_at: string;
+  hardware: {
+    architecture: string;
+    chip: string;
+    logical_cpus: number;
+    total_memory_bytes: number;
+    available_memory_bytes: number;
+    total_disk_bytes: number;
+    available_disk_bytes: number;
+    rosetta_translated: boolean;
+  };
+  os: { name: string; version: string; build: string };
+}
+
+/** snake_case */
+export interface PortLease {
+  service_id: string;
+  port: number;
+  is_preferred: boolean;
+  reused_lease: boolean;
+}
+
+// ---------------------------------------------------------------- doctor
+
+export type ComponentStatus =
+  | "not_detected"
+  | "detected_but_unsupported"
+  | "installed_but_stopped"
+  | "installed_but_unhealthy"
+  | "healthy"
+  | "update_available"
+  | "repair_required"
+  | "blocked_by_permissions"
+  | "incompatible_with_hardware";
+
+/** snake_case */
+export interface DoctorCheck {
+  check_id: string;
+  title: string;
+  command_preview: string;
+  passed: boolean;
+  detail: string | null;
+  duration_ms: number;
+}
+
+/** snake_case */
+export interface ComponentReport {
+  component_id: string;
+  display_name: string;
+  status: ComponentStatus;
+  version: string | null;
+  checks: DoctorCheck[];
+  available_actions: string[];
+  install_guidance: {
+    steps: string[];
+    official_url: string;
+    package_command_preview: string | null;
+  };
+  checked_at: string;
+}
+
+/** snake_case */
+export interface HealthRecord {
+  component_id: string;
+  status: string;
+  detail_json: unknown;
+  checked_at: string;
+}
+
+// ---------------------------------------------------------------- curriculum (camelCase)
+
+export interface PhaseSummary {
+  phaseId: string;
+  phase: number;
+  num: string;
+  name: string;
+  span: string;
+  dayStart: number;
+  dayEnd: number;
+}
+
+export interface TrackSummary {
+  trackId: string;
+  tech: string;
+  title: string;
+  accent: string;
+  days: number;
+  capstones: number;
+  phases: PhaseSummary[];
+}
+
+export interface CurriculumSummary {
+  product: string;
+  manifestHash: string;
+  totals: Record<string, number>;
+  tracks: TrackSummary[];
+}
+
+export interface DaySummary {
+  dayId: string;
+  day: number;
+  phase: number;
+  title: string;
+  subtitle: string;
+  estimatedTime: string;
+  isCapstone: boolean;
+  steps: number;
+  hasConceptMap: boolean;
+}
+
+export interface TrackDays {
+  trackId: string;
+  tech: string;
+  accent: string;
+  phases: PhaseSummary[];
+  days: DaySummary[];
+}
+
+export type StepActionType =
+  | "automated"
+  | "guided_with_verification"
+  | "interactive_workspace"
+  | "reading_or_reference"
+  | "manual_external_with_evidence";
+
+export interface DayObjective {
+  objectiveId: string;
+  index: number;
+  html: string;
+  text: string;
+}
+
+export interface VocabEntry {
+  vocabId: string;
+  index: number;
+  term: string;
+  definitionHtml: string;
+  definitionText: string;
+}
+
+export interface DayStep {
+  stepId: string;
+  index: number;
+  html: string;
+  text: string;
+  actionType: StepActionType;
+}
+
+export interface DayResource {
+  resourceId: string;
+  index: number;
+  kind: string;
+  label: string;
+  provider: string | null;
+  url: string;
+  youtubeId: string | null;
+}
+
+export interface DayFull {
+  dayId: string;
+  trackId: string;
+  day: number;
+  phase: number;
+  title: string;
+  titleHtml: string;
+  subtitle: string;
+  estimatedTime: string;
+  isCapstone: boolean;
+  capstoneId: string | null;
+  master: { html: string; text: string };
+  objectives: DayObjective[];
+  vocabulary: VocabEntry[];
+  steps: DayStep[];
+  watch: DayResource[];
+  read: DayResource[];
+  build: { buildId: string; html: string; text: string; artifactRequired: boolean } | null;
+  conceptMap: { conceptMapId: string; present: boolean; format: string | null; html: string | null };
+  sourceHash: string;
+}
+
+export interface StepDone {
+  stepId: string;
+  done: boolean;
+  evidenceId: string | null;
+}
+
+export interface DayDetailResponse {
+  day: DayFull;
+  progress: DayProgress | null;
+  stepsDone: StepDone[];
+  note: string | null;
+}
+
+// ---------------------------------------------------------------- progress / notes / evidence
+
+export type ProgressState =
+  | "not_started"
+  | "in_progress"
+  | "blocked"
+  | "complete"
+  | "mastered";
+
+export type Fidelity = "full" | "scaled" | "simulation";
+
+/** snake_case */
+export interface DayProgress {
+  day_id: string;
+  state: ProgressState;
+  fidelity: string | null;
+  updated_at: string;
+}
+
+/** snake_case */
+export interface EvidenceRecord {
+  evidence_id: string;
+  day_id: string;
+  step_id: string | null;
+  kind: string;
+  payload: unknown;
+  created_at: string;
+}
+
+export interface NoteResponse {
+  dayId: string;
+  body: string | null;
+}
+
+export interface ImportResult {
+  imported: number;
+}
+
+// ---------------------------------------------------------------- models
+
+export interface OllamaModel {
+  name: string;
+  sizeBytes: number;
+}
+
+export interface ModelSpec {
+  family: string;
+  model: string;
+  source: string;
+  license: string;
+  parametersB: number;
+  activeParametersB?: number;
+  quantization: string;
+  bitsPerWeight: number;
+  downloadBytes: number;
+  contextLength: number;
+  compatibleRuntimes: string[];
+}
+
+export type FitVerdict = "runs_well" | "tight" | "does_not_fit" | "insufficient_disk";
+
+export interface FitReport {
+  verdict: FitVerdict;
+  estimatedWeightsBytes: number;
+  estimatedRuntimeBytes: number;
+  usableMemoryBytes: number;
+  freeDiskBytes: number;
+  explanation: string;
+  suggestion: string | null;
+}
+
+// ---------------------------------------------------------------- labs
+
+export interface LabIndexEntry {
+  labId: string;
+  trackId: string;
+  day: number;
+  title: string;
+  fidelityModes: string[];
+  security: string | null;
+}
+
+// ---------------------------------------------------------------- endpoints
+
+export const api = {
+  health: () => request<Health>("/api/health"),
+  inventory: () => request<Inventory>("/api/inventory"),
+  ports: () => request<PortLease[]>("/api/ports"),
+
+  doctor: () => request<ComponentReport[]>("/api/doctor"),
+  doctorComponent: (id: string) =>
+    request<ComponentReport>(`/api/doctor/${encodeURIComponent(id)}`),
+  verifyComponent: (id: string) =>
+    request<ComponentReport>(`/api/doctor/${encodeURIComponent(id)}/verify`, {
+      method: "POST",
+    }),
+  healthHistory: (component: string) =>
+    request<HealthRecord[]>(`/api/health-history/${encodeURIComponent(component)}`),
+
+  curriculumSummary: () => request<CurriculumSummary>("/api/curriculum/summary"),
+  tracks: () => request<TrackDays[]>("/api/curriculum/tracks"),
+  day: (trackId: string, dayNumber: number) =>
+    request<DayDetailResponse>(
+      `/api/curriculum/days/${encodeURIComponent(trackId)}/${dayNumber}`,
+    ),
+
+  progress: () => request<DayProgress[]>("/api/progress"),
+  putProgress: (dayId: string, state: ProgressState, fidelity?: Fidelity) =>
+    request<DayProgress>("/api/progress", {
+      method: "PUT",
+      body: JSON.stringify({ day_id: dayId, state, ...(fidelity ? { fidelity } : {}) }),
+    }),
+  putStep: (dayId: string, stepId: string, done: boolean) =>
+    request<unknown>("/api/progress/steps", {
+      method: "PUT",
+      body: JSON.stringify({ day_id: dayId, step_id: stepId, done }),
+    }),
+
+  note: (trackId: string, dayNumber: number) =>
+    request<NoteResponse>(`/api/notes/${encodeURIComponent(trackId)}/${dayNumber}`),
+  putNote: (trackId: string, dayNumber: number, body: string) =>
+    request<unknown>(`/api/notes/${encodeURIComponent(trackId)}/${dayNumber}`, {
+      method: "PUT",
+      body: JSON.stringify({ body }),
+    }),
+
+  evidence: (trackId: string, dayNumber: number) =>
+    request<EvidenceRecord[]>(
+      `/api/evidence/${encodeURIComponent(trackId)}/${dayNumber}`,
+    ),
+
+  exportState: () => request<unknown>("/api/export"),
+  importState: (payload: unknown) =>
+    request<ImportResult>("/api/import", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  ollamaModels: () => request<OllamaModel[]>("/api/models/ollama"),
+  modelFit: (spec: ModelSpec) =>
+    request<FitReport>("/api/models/fit", {
+      method: "POST",
+      body: JSON.stringify(spec),
+    }),
+
+  labs: () => request<LabIndexEntry[]>("/api/labs"),
+};
+
+// ---------------------------------------------------------------- helpers
+
+export function isDone(state: ProgressState | undefined | null): boolean {
+  return state === "complete" || state === "mastered";
+}
+
+export function trackOfDayId(dayId: string): string {
+  return dayId.split("/")[0] ?? "";
+}

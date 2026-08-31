@@ -1,0 +1,221 @@
+{
+  "labId": "ai-architecture/d071",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 71,
+  "phase": 5,
+  "title": "The agent threat model: OWASP LLM and agentic risks",
+  "sourceHash": "ef31816395d671e3c1ee7487d951ae0c2db610d8d1d22c8c75b5ccc5d79f5935",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d071/s1",
+      "index": 1,
+      "text": "Read the OWASP list and map each of the ten risks to a concrete component in your architecture.",
+      "actionType": "reading_or_reference",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d071/s2",
+      "index": 2,
+      "text": "Write the eleven-step layered security model for your system with the owning component named at each step.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d071/s3",
+      "index": 3,
+      "text": "For each risk, note whether you have a control today, and how it would be tested.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d071/s4",
+      "index": 4,
+      "text": "Identify your top three residual risks and record them explicitly as accepted or scheduled.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d071/s5",
+      "index": 5,
+      "text": "Add unbounded-consumption limits: per-run token, tool-call and spend caps.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "acknowledge_reading",
+      "args": {
+        "stepId": "ai-architecture/d071/s1",
+        "instruction": "Read the OWASP list and map each of the ten risks to a concrete component in your architecture.",
+        "resources": [
+          {
+            "label": "YouTube: OWASP top 10 LLM agentic AI security threat model (newest)",
+            "url": "https://www.youtube.com/results?search_query=OWASP+top+10+LLM+agentic+AI+security+threat+model&sp=CAI%253D"
+          },
+          {
+            "label": "OWASP Top 10 for LLM Applications 2025 (full PDF)",
+            "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf"
+          },
+          {
+            "label": "OWASP Top 10 for Agentic Applications — risk categories",
+            "url": "https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/"
+          },
+          {
+            "label": "OWASP — Secure Agent Playbook",
+            "url": "https://github.com/OWASP/secure-agent-playbook"
+          }
+        ]
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d071/s2",
+        "instruction": "Write the eleven-step layered security model for your system with the owning component named at each step.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d071/s3",
+        "instruction": "For each risk, note whether you have a control today, and how it would be tested.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d071/s4",
+        "instruction": "Identify your top three residual risks and record them explicitly as accepted or scheduled.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d071/s5",
+        "instruction": "Add unbounded-consumption limits: per-run token, tool-call and spend caps.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "acknowledgement",
+      "spec": {
+        "stepId": "ai-architecture/d071/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d071/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d071/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d071/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d071/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d071/build",
+        "description": "A written threat model mapping all ten OWASP LLM risks and the agentic risks to your components, an eleven-step layered security model with owners, a top-three residual risk register, and enforced per-run consumption caps.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "acknowledgement_with_source_ref",
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "01799d3cc64a0d1b6118e56671e77f9f2ec0229c0dd8cd5c930b55220cd14592"
+}

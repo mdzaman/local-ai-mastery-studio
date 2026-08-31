@@ -16,13 +16,16 @@ use studio_core::curriculum::Manifest;
 use studio_core::state::{ProgressState, StateStore};
 use tower_http::services::ServeDir;
 
-struct App {
-    store: StateStore,
-    manifest: Manifest,
-    started_at: chrono::DateTime<chrono::Utc>,
+mod labs_api;
+
+pub struct App {
+    pub store: StateStore,
+    pub manifest: Manifest,
+    pub labs: labs_api::LabState,
+    pub started_at: chrono::DateTime<chrono::Utc>,
 }
 
-type Shared = Arc<App>;
+pub type Shared = Arc<App>;
 
 fn repo_relative(rel: &str) -> PathBuf {
     let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..").join(rel);
@@ -50,7 +53,7 @@ async fn main() -> anyhow::Result<()> {
     let resolved = studio_core::ports::resolve(&store, &policy)?;
     let addr = std::net::SocketAddr::from(([127, 0, 0, 1], resolved.port));
 
-    let app = Arc::new(App { store, manifest, started_at: chrono::Utc::now() });
+    let app = Arc::new(App { store, manifest, labs: labs_api::LabState::new(), started_at: chrono::Utc::now() });
 
     let ui_dir = repo_relative("packages/web-ui/dist");
     let router = Router::new()
@@ -73,6 +76,15 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/models/fit", post(model_fit))
         .route("/api/models/ollama", get(ollama_models))
         .route("/api/health-history/:component", get(health_history))
+        .route("/api/labs", get(labs_api::list_labs))
+        .route("/api/labs/:track_id/:dnum", get(labs_api::get_lab))
+        .route("/api/labs/:track_id/:dnum/workspace", get(labs_api::workspace_status).post(labs_api::prepare_workspace))
+        .route("/api/labs/:track_id/:dnum/files", get(labs_api::read_file).put(labs_api::write_file))
+        .route("/api/labs/:track_id/:dnum/runs", post(labs_api::create_run))
+        .route("/api/runs/:run_id", get(labs_api::get_run))
+        .route("/api/runs/:run_id/advance", post(labs_api::advance_run))
+        .route("/api/runs/:run_id/actions/:action_id/execute", post(labs_api::execute_action))
+        .route("/api/runs/:run_id/build-artifact", post(labs_api::submit_build))
         .fallback_service(ServeDir::new(ui_dir).append_index_html_on_directories(true))
         .with_state(app);
 

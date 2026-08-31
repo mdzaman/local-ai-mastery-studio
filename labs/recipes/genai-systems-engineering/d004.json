@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d004",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 4,
+  "phase": 1,
+  "title": "Self-attention: queries, keys, values",
+  "sourceHash": "955910c6639ca9a0e9ba323f0bf53ab40d3e493fa3e2fce2e2babb2515b28e42",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d004/s1",
+      "index": 1,
+      "text": "Implement attention(Q, K, V) in NumPy in under 20 lines, no framework.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d004/s2",
+      "index": 2,
+      "text": "Feed it a 6-token toy sequence and print the full attention matrix.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d004/s3",
+      "index": 3,
+      "text": "Remove the sqrt(d_k) scaling and observe how the softmax sharpens; record the effect.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d004/s4",
+      "index": 4,
+      "text": "Verify your implementation against torch.nn.functional.scaled_dot_product_attention.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d004/s5",
+      "index": 5,
+      "text": "Time attention at sequence lengths 128, 512, 2048 and plot the curve. Confirm it is quadratic.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d004/s1",
+        "instruction": "Implement attention(Q, K, V) in NumPy in under 20 lines, no framework.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d004/s2",
+        "instruction": "Feed it a 6-token toy sequence and print the full attention matrix.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d004/s3",
+        "instruction": "Remove the sqrt(d_k) scaling and observe how the softmax sharpens; record the effect.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d004/s4",
+        "instruction": "Verify your implementation against torch.nn.functional.scaled_dot_product_attention.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d004/s5",
+        "instruction": "Time attention at sequence lengths 128, 512, 2048 and plot the curve. Confirm it is quadratic.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d004/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d004/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d004/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d004/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d004/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d004/build",
+        "description": "attention.py: a from-scratch attention implementation that matches PyTorch to 1e-5, plus a plot of runtime vs sequence length with your quadratic-scaling conclusion written under it.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "dfb2c8a8837832d6756fd73bdd32a3016f5025a8c658a24624764dc012763872"
+}

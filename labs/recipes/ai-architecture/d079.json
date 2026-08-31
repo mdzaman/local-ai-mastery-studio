@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d079",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 79,
+  "phase": 6,
+  "title": "Environments, staged rollout and safe release",
+  "sourceHash": "ae08aed366223d126247a361aaadf1ae04fd4eacc398488d87c1ba89cb82a910",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d079/s1",
+      "index": 1,
+      "text": "Implement shadow mode and run the new version on 100% of traffic without serving it; compare scores.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d079/s2",
+      "index": 2,
+      "text": "Implement a canary at 5% with automatic metric comparison against the control.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d079/s3",
+      "index": 3,
+      "text": "Wire automated rollback to your quality, error-rate and safety thresholds; test it with a deliberately bad version.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d079/s4",
+      "index": 4,
+      "text": "Add independent feature flags for prompt version, model tier and each write tool.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d079/s5",
+      "index": 5,
+      "text": "Build and test a kill switch that disables all write tools in under a minute, with an audit entry.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d079/s1",
+        "instruction": "Implement shadow mode and run the new version on 100% of traffic without serving it; compare scores.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d079/s2",
+        "instruction": "Implement a canary at 5% with automatic metric comparison against the control.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d079/s3",
+        "instruction": "Wire automated rollback to your quality, error-rate and safety thresholds; test it with a deliberately bad version.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d079/s4",
+        "instruction": "Add independent feature flags for prompt version, model tier and each write tool.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d079/s5",
+        "instruction": "Build and test a kill switch that disables all write tools in under a minute, with an audit entry.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d079/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d079/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d079/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d079/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d079/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d079/build",
+        "description": "Shadow mode, a 5% canary with automated metric comparison, threshold-triggered automated rollback proven with a bad version, independent feature flags, and a tested sub-minute kill switch with audit logging.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "1791efbf6d94fae9a15001ce0deffe63d763d520c742ba19bead0f8777486011"
+}

@@ -1,0 +1,207 @@
+{
+  "labId": "genai-systems-engineering/d019",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 19,
+  "phase": 2,
+  "title": "Self-consistency, verification and bounded retries",
+  "sourceHash": "9aba2b7248bdc19542db8dd0871401288e39465fd430d7f55930dfc7352b690f",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d019/s1",
+      "index": 1,
+      "text": "Implement self-consistency with n=5 on your arithmetic subset; measure accuracy and cost lift.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d019/s2",
+      "index": 2,
+      "text": "Add a deterministic verifier (JSON schema or a unit test) and measure how many failures it catches.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d019/s3",
+      "index": 3,
+      "text": "Add a bounded retry: max 2 attempts, then escalate. Log every escalation.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d019/s4",
+      "index": 4,
+      "text": "Simulate a pathological input that would loop forever; confirm your cap holds.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d019/s5",
+      "index": 5,
+      "text": "Chart accuracy per dollar for n=1, 3, 5 and pick your production setting.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d019/s1",
+        "instruction": "Implement self-consistency with n=5 on your arithmetic subset; measure accuracy and cost lift.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d019/s2",
+        "instruction": "Add a deterministic verifier (JSON schema or a unit test) and measure how many failures it catches.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d019/s3",
+        "instruction": "Add a bounded retry: max 2 attempts, then escalate. Log every escalation.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d019/s4",
+        "instruction": "Simulate a pathological input that would loop forever; confirm your cap holds.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d019/s5",
+        "instruction": "Chart accuracy per dollar for n=1, 3, 5 and pick your production setting.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d019/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d019/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d019/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d019/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d019/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d019/build",
+        "description": "A reliable_call() wrapper with self-consistency, a deterministic verifier, and a hard retry cap - plus an accuracy-per-dollar chart justifying your chosen n.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "ee0b58bc5e58d57c37c60932401d47c8428558d67b42b36f1a23b1356f490c73"
+}

@@ -1,0 +1,206 @@
+{
+  "labId": "ai-architecture/d036",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 36,
+  "phase": 3,
+  "title": "Embeddings and the vector index",
+  "sourceHash": "2a0d98e818174a90717d1565415008cc7dbb732c9b8ff01b2507f1c6f3e6b0b1",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d036/s1",
+      "index": 1,
+      "text": "Index your corpus with two different embedding models and measure recall@5 on your 30-question test set for each.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d036/s2",
+      "index": 2,
+      "text": "Vary the HNSW parameters and chart recall against query latency to find your operating point.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d036/s3",
+      "index": 3,
+      "text": "Find five queries where the top result is topically similar but factually wrong; write down why.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d036/s4",
+      "index": 4,
+      "text": "Measure the wall-clock and monetary cost of fully re-embedding your corpus — this is your switching cost.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d036/s5",
+      "index": 5,
+      "text": "Test embeddings on any domain-specific jargon in your corpus and note where they fail.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d036/s1",
+        "instruction": "Index your corpus with two different embedding models and measure recall@5 on your 30-question test set for each.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d036/s2",
+        "instruction": "Vary the HNSW parameters and chart recall against query latency to find your operating point.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d036/s3",
+        "instruction": "Find five queries where the top result is topically similar but factually wrong; write down why.",
+        "artifactPath": "artifacts/step-3.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d036/s4",
+        "instruction": "Measure the wall-clock and monetary cost of fully re-embedding your corpus — this is your switching cost.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d036/s5",
+        "instruction": "Test embeddings on any domain-specific jargon in your corpus and note where they fail.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d036/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d036/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d036/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d036/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d036/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d036/build",
+        "description": "A two-model embedding comparison with recall@5 on your test set, a recall-vs-latency curve across HNSW settings, five documented confident-but-wrong retrievals, and your measured re-embedding switching cost.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "3c306b6b3e1a4d4b70b903104f98bb140988eef160dbfe6f404b1248bf02bdb8"
+}

@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d066",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 66,
+  "phase": 5,
+  "title": "Offline evaluation: metrics, graders and LLM-as-a-judge",
+  "sourceHash": "90b14b142b8c573fe456992c43071e82e50b34cb803d6ba3a0ca5a5ba2fc6da2",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d066/s1",
+      "index": 1,
+      "text": "Implement deterministic graders for everything that can be checked without a model.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d066/s2",
+      "index": 2,
+      "text": "Write an explicit rubric for one open-ended dimension and implement a model grader against it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d066/s3",
+      "index": 3,
+      "text": "Test for position bias: swap candidate order and measure how often the verdict flips.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d066/s4",
+      "index": 4,
+      "text": "Run three system versions against the identical dataset and report scores decomposed by task class.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d066/s5",
+      "index": 5,
+      "text": "Record which dimensions the deterministic graders cover and which genuinely need a judge.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d066/s1",
+        "instruction": "Implement deterministic graders for everything that can be checked without a model.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d066/s2",
+        "instruction": "Write an explicit rubric for one open-ended dimension and implement a model grader against it.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d066/s3",
+        "instruction": "Test for position bias: swap candidate order and measure how often the verdict flips.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d066/s4",
+        "instruction": "Run three system versions against the identical dataset and report scores decomposed by task class.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d066/s5",
+        "instruction": "Record which dimensions the deterministic graders cover and which genuinely need a judge.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d066/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d066/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d066/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d066/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d066/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d066/build",
+        "description": "A grading suite mixing deterministic checks and one rubric-based model judge, a measured position-bias flip rate, and an A/B/C comparison of three system versions with scores decomposed by task class.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "33a040841b201c199c1562688089b84fb90639f1d40c61874c79a4f56a999e08"
+}

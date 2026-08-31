@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d028",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 28,
+  "phase": 2,
+  "title": "Reasoning models, reasoning effort and when thinking pays",
+  "sourceHash": "875d410220d45ef043c6ba701980b009519f287d0aca3a6f1f83b7b0d0a3d7eb",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d028/s1",
+      "index": 1,
+      "text": "Pick two task classes — one genuinely hard, one simple — and run each at three reasoning-effort levels.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d028/s2",
+      "index": 2,
+      "text": "Plot score and p95 latency against effort for both; find the flattening point.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d028/s3",
+      "index": 3,
+      "text": "Add a deterministic verifier for the hard task and measure the combined score versus reasoning alone.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d028/s4",
+      "index": 4,
+      "text": "Decide and document a per-task-class effort setting in your selection matrix.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d028/s5",
+      "index": 5,
+      "text": "Write a handling rule for reasoning traces: what you log, what you redact, how long you keep it.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d028/s1",
+        "instruction": "Pick two task classes — one genuinely hard, one simple — and run each at three reasoning-effort levels.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d028/s2",
+        "instruction": "Plot score and p95 latency against effort for both; find the flattening point.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d028/s3",
+        "instruction": "Add a deterministic verifier for the hard task and measure the combined score versus reasoning alone.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d028/s4",
+        "instruction": "Decide and document a per-task-class effort setting in your selection matrix.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d028/s5",
+        "instruction": "Write a handling rule for reasoning traces: what you log, what you redact, how long you keep it.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d028/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d028/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d028/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d028/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d028/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d028/build",
+        "description": "An effort-vs-score-vs-latency chart for two task classes, a documented per-class effort setting, a working verifier for the hard class, and a written retention/redaction rule for reasoning traces.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "bc2b2cfc7de9fd112ef8aa44d553f1921d80819921cf0643908fcd3845a2672b"
+}

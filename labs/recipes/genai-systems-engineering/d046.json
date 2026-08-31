@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d046",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 46,
+  "phase": 4,
+  "title": "Tool calling: schemas, arguments, execution boundary",
+  "sourceHash": "eb499a31203f79fab31d5b7d16a60dfc0ac324aa60336fa8a92d158d34f92c00",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d046/s1",
+      "index": 1,
+      "text": "Define three tools with JSON schemas: a read tool, a search tool, and one write tool.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d046/s2",
+      "index": 2,
+      "text": "Implement a dispatcher that validates arguments with Pydantic before executing anything.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d046/s3",
+      "index": 3,
+      "text": "Feed a deliberately malformed argument and confirm it is rejected, not executed.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d046/s4",
+      "index": 4,
+      "text": "Rewrite one tool description twice and measure selection accuracy over 20 test queries.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d046/s5",
+      "index": 5,
+      "text": "Log every execution with a request ID, tool name, arguments and outcome.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d046/s1",
+        "instruction": "Define three tools with JSON schemas: a read tool, a search tool, and one write tool.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d046/s2",
+        "instruction": "Implement a dispatcher that validates arguments with Pydantic before executing anything.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d046/s3",
+        "instruction": "Feed a deliberately malformed argument and confirm it is rejected, not executed.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d046/s4",
+        "instruction": "Rewrite one tool description twice and measure selection accuracy over 20 test queries.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d046/s5",
+        "instruction": "Log every execution with a request ID, tool name, arguments and outcome.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d046/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d046/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d046/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d046/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d046/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d046/build",
+        "description": "A tool dispatcher with schema validation, a rejected-malformed-argument test, an audit log, and a measured tool-selection accuracy number across two description variants.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "2dff6222d0ee4d6eb82b689742836605693d99a7d9a2adc9b4715ad5f1cb04ad"
+}

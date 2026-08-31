@@ -1,0 +1,204 @@
+{
+  "labId": "ai-architecture/d085",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 85,
+  "phase": 6,
+  "title": "Incident response for agent systems",
+  "sourceHash": "db7b92590249e3f899b888af934b7dccd6705ba2621c737477320358ea5a8aec",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d085/s1",
+      "index": 1,
+      "text": "Write runbooks for four incident classes: wrong action at scale, poisoned knowledge, injection exfiltration, cost runaway.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d085/s2",
+      "index": 2,
+      "text": "For each, define the detection signal, containment step, reconstruction method and notification list.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d085/s3",
+      "index": 3,
+      "text": "Run a game day: inject one incident into staging and execute the runbook with a timer.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d085/s4",
+      "index": 4,
+      "text": "Measure time to detect, time to contain and time to full reconstruction.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d085/s5",
+      "index": 5,
+      "text": "Write the blameless postmortem and convert every finding into a dataset case, a test or a control.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d085/s1",
+        "instruction": "Write runbooks for four incident classes: wrong action at scale, poisoned knowledge, injection exfiltration, cost runaway.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d085/s2",
+        "instruction": "For each, define the detection signal, containment step, reconstruction method and notification list.",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d085/s3",
+        "instruction": "Run a game day: inject one incident into staging and execute the runbook with a timer.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d085/s4",
+        "instruction": "Measure time to detect, time to contain and time to full reconstruction.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d085/s5",
+        "instruction": "Write the blameless postmortem and convert every finding into a dataset case, a test or a control.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d085/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d085/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d085/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d085/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d085/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d085/build",
+        "description": "Four incident runbooks with detection, containment, reconstruction and notification, one executed game day with measured detect/contain/reconstruct times, and a blameless postmortem whose findings became tests, cases or controls.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "d2b1482e55c11667af0245830b0bba822dbf9332a915910bec6d8b78813a2195"
+}

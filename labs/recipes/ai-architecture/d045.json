@@ -1,0 +1,216 @@
+{
+  "labId": "ai-architecture/d045",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 45,
+  "phase": 3,
+  "title": "CAPSTONE (Phase 3) — the tenant-aware enterprise policy analyst",
+  "sourceHash": "7bb7a0c7b9cb5c5cd307227bc708b1311cf78c24d988fe3c423305b79c11647a",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d045/s1",
+      "index": 1,
+      "text": "Ingest several hundred real documents with full metadata and provenance.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d045/s2",
+      "index": 2,
+      "text": "Wire the complete pipeline and expose it behind a small API with authenticated, clearance-carrying requests.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d045/s3",
+      "index": 3,
+      "text": "Implement update, delete and versioning; prove a superseded document stops being retrieved.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d045/s4",
+      "index": 4,
+      "text": "Report recall@10, context precision, faithfulness, fabricated-citation rate and cross-tenant leakage results.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d045/s5",
+      "index": 5,
+      "text": "Write the runbook and publish the repository with an architecture diagram and demo.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d045/s1",
+        "instruction": "Ingest several hundred real documents with full metadata and provenance.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d045/s2",
+        "instruction": "Wire the complete pipeline and expose it behind a small API with authenticated, clearance-carrying requests.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d045/s3",
+        "instruction": "Implement update, delete and versioning; prove a superseded document stops being retrieved.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d045/s4",
+        "instruction": "Report recall@10, context precision, faithfulness, fabricated-citation rate and cross-tenant leakage results.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "ai-architecture/d045/s5",
+        "instruction": "Write the runbook and publish the repository with an architecture diagram and demo."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d045/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d045/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d045/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d045/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "ai-architecture/d045/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d045/build",
+        "description": "A published tenant-aware policy analyst over 100+ real documents with hybrid retrieval, reranking, verified citations, lifecycle handling, a runbook, and a metrics table including a passing leakage suite. Tag it phase3-capstone.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "ai-architecture/d045/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "git"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "24252c5732b6f087e61395a1e689fbe359687c76b726d2295fab2edfea794132"
+}

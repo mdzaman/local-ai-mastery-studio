@@ -1,0 +1,213 @@
+{
+  "labId": "genai-systems-engineering/d030",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 30,
+  "phase": 2,
+  "title": "CAPSTONE (Phase 2) - Optimised assistant with a cost budget",
+  "sourceHash": "d86c202368314de59af0b4d27d0283f3816eec6241497e9d9ef7b44bd9e9556e",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d030/s1",
+      "index": 1,
+      "text": "Package your assistant behind a small FastAPI service with typed request/response models.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d030/s2",
+      "index": 2,
+      "text": "Wire in your versioned prompt, structured output, and DSPy-compiled core.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d030/s3",
+      "index": 3,
+      "text": "Serve the model locally with vLLM or via a routed gateway; record p95 latency.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d030/s4",
+      "index": 4,
+      "text": "Publish quality on the frozen test set, cost per 1,000 requests, and the context budget table.",
+      "actionType": "manual_external_with_evidence",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d030/s5",
+      "index": 5,
+      "text": "Write the README: architecture diagram, measured numbers, rejected alternatives.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d030/s1",
+        "instruction": "Package your assistant behind a small FastAPI service with typed request/response models.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d030/s2",
+        "instruction": "Wire in your versioned prompt, structured output, and DSPy-compiled core.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d030/s3",
+        "instruction": "Serve the model locally with vLLM or via a routed gateway; record p95 latency."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "collect_external_evidence",
+      "args": {
+        "stepId": "genai-systems-engineering/d030/s4",
+        "instruction": "Publish quality on the frozen test set, cost per 1,000 requests, and the context budget table."
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d030/s5",
+        "instruction": "Write the README: architecture diagram, measured numbers, rejected alternatives.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d030/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d030/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d030/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "evidence_presence",
+      "spec": {
+        "stepId": "genai-systems-engineering/d030/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d030/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d030/build",
+        "description": "A deployed-locally assistant service with typed I/O, a compiled prompt, a context budget, measured p95 latency, measured quality and a cost-per-1k figure - all in the README.",
+        "artifactPath": "artifacts/build/"
+      }
+    },
+    {
+      "validatorId": "v-capstone-e2e",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "capstoneId": "genai-systems-engineering/d030/capstone",
+        "endToEnd": true,
+        "artifactPath": "artifacts/capstone/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "user_supplied_url_or_upload",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "1be0cc809b7ac6ca6332a39551bac69c4b5744f712145fcc134bd3fb69c848a6"
+}

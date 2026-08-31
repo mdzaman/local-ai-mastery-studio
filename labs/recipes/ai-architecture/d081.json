@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d081",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 81,
+  "phase": 6,
+  "title": "Cost and latency optimization",
+  "sourceHash": "280848a3400305fb214a919e1fb3b0c80cfcecdc66b1d0528e2ee3eec7a73ae4",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d081/s1",
+      "index": 1,
+      "text": "Rank your components by cost per completed task and by contribution to p95 latency.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d081/s2",
+      "index": 2,
+      "text": "Apply prompt caching to your largest stable prefix and measure the saving.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d081/s3",
+      "index": 3,
+      "text": "Trim context using your token accounting; rerun the full evaluation and reject any change that drops the score.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d081/s4",
+      "index": 4,
+      "text": "Attempt a tier downgrade on your two cheapest-to-move task classes and keep only those that pass.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d081/s5",
+      "index": 5,
+      "text": "Parallelise independent calls and re-measure p95; report total cost and latency reduction with the score held.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d081/s1",
+        "instruction": "Rank your components by cost per completed task and by contribution to p95 latency.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d081/s2",
+        "instruction": "Apply prompt caching to your largest stable prefix and measure the saving.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d081/s3",
+        "instruction": "Trim context using your token accounting; rerun the full evaluation and reject any change that drops the score.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d081/s4",
+        "instruction": "Attempt a tier downgrade on your two cheapest-to-move task classes and keep only those that pass.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d081/s5",
+        "instruction": "Parallelise independent calls and re-measure p95; report total cost and latency reduction with the score held.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d081/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d081/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d081/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d081/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d081/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d081/build",
+        "description": "A structured optimisation pass with before/after cost per task, p95 latency and evaluation score — proving a material cost or latency reduction with no quality regression, and listing the changes you rejected because they cost score.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "fd349214403066cebfa0f4f072be80d3f58e690df3115e9004b5e348ecf5a029"
+}

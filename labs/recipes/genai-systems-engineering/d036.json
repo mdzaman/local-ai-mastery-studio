@@ -1,0 +1,209 @@
+{
+  "labId": "genai-systems-engineering/d036",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 36,
+  "phase": 3,
+  "title": "Vector stores: pgvector, Qdrant, Chroma, FAISS",
+  "sourceHash": "208a079c732513e34acdb31cc00f645ff4219cbc6c674beff455e86e3bab2a13",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d036/s1",
+      "index": 1,
+      "text": "Load your corpus into pgvector and into Qdrant; run identical filtered queries against both.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d036/s2",
+      "index": 2,
+      "text": "Measure query latency with no filter, a selective filter, and a highly selective filter.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d036/s3",
+      "index": 3,
+      "text": "Test a permission filter that must return zero results; confirm no leakage in either store.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d036/s4",
+      "index": 4,
+      "text": "Time a full reindex of your corpus and write down what that means for a model upgrade.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d036/s5",
+      "index": 5,
+      "text": "Write your store decision with an operations section: backups, migrations, monitoring.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d036/s1",
+        "instruction": "Load your corpus into pgvector and into Qdrant; run identical filtered queries against both.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d036/s2",
+        "instruction": "Measure query latency with no filter, a selective filter, and a highly selective filter.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d036/s3",
+        "instruction": "Test a permission filter that must return zero results; confirm no leakage in either store.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d036/s4",
+        "instruction": "Time a full reindex of your corpus and write down what that means for a model upgrade.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d036/s5",
+        "instruction": "Write your store decision with an operations section: backups, migrations, monitoring.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d036/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d036/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d036/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d036/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d036/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d036/build",
+        "description": "A store selection memo: filtered-query latency across three selectivity levels for two stores, a passing isolation test, reindex time, and your operational recommendation.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [
+      "postgres",
+      "qdrant"
+    ],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "df16673d466416dd39229640cffb265e4e1625500e37d71b3179de7d4ec44ade"
+}

@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d088",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 88,
+  "phase": 6,
+  "title": "Reliability engineering: SLOs, fallbacks, capacity",
+  "sourceHash": "45eb5ca32ccc9e254e6c4f5f424f059eeb82b8a3375cd5420231c55e1ac771dd",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d088/s1",
+      "index": 1,
+      "text": "Write SLOs for one system: p95 latency, availability, and a minimum quality score.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d088/s2",
+      "index": 2,
+      "text": "Implement a fallback chain and test it by forcing a provider error.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d088/s3",
+      "index": 3,
+      "text": "Add a circuit breaker and a degraded mode that serves a smaller model.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d088/s4",
+      "index": 4,
+      "text": "Do capacity planning from your Day 27 concurrency numbers for 5x current traffic.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d088/s5",
+      "index": 5,
+      "text": "Configure alerts on cost per hour and on the 7-day quality moving average.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d088/s1",
+        "instruction": "Write SLOs for one system: p95 latency, availability, and a minimum quality score.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d088/s2",
+        "instruction": "Implement a fallback chain and test it by forcing a provider error.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d088/s3",
+        "instruction": "Add a circuit breaker and a degraded mode that serves a smaller model.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d088/s4",
+        "instruction": "Do capacity planning from your Day 27 concurrency numbers for 5x current traffic.",
+        "artifactPath": "artifacts/step-4.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d088/s5",
+        "instruction": "Configure alerts on cost per hour and on the 7-day quality moving average."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d088/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d088/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d088/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d088/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d088/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d088/build",
+        "description": "An SLO document with a tested fallback chain, a working circuit breaker and degraded mode, a capacity plan for 5x traffic, and configured cost and quality alerts.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact",
+    "post_state_probe"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "f07bc6ee6d8f558e6aa7868e440034db10a23d1abf243ec5af2f25154007a488"
+}

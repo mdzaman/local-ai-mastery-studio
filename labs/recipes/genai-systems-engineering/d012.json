@@ -1,0 +1,206 @@
+{
+  "labId": "genai-systems-engineering/d012",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 12,
+  "phase": 1,
+  "title": "Effective context: lost in the middle and context rot",
+  "sourceHash": "8c3c6b5a9d23e98ee2cb914acbf35c483abba7b3fbb648d54fc9ea65ed12660d",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d012/s1",
+      "index": 1,
+      "text": "Build a needle-in-a-haystack harness: insert a unique fact at 10 positions across a 32k context.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d012/s2",
+      "index": 2,
+      "text": "Run 10 trials per position and plot accuracy vs position. Reproduce the U-shape or explain its absence.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d012/s3",
+      "index": 3,
+      "text": "Add 20 plausible distractors and re-run; record the accuracy drop.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d012/s4",
+      "index": 4,
+      "text": "Repeat the same test at 4k, 16k, 64k context and compare curves.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d012/s5",
+      "index": 5,
+      "text": "Write your conclusion: at what length does your model stop being trustworthy for your task?",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d012/s1",
+        "instruction": "Build a needle-in-a-haystack harness: insert a unique fact at 10 positions across a 32k context.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d012/s2",
+        "instruction": "Run 10 trials per position and plot accuracy vs position. Reproduce the U-shape or explain its absence.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d012/s3",
+        "instruction": "Add 20 plausible distractors and re-run; record the accuracy drop.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d012/s4",
+        "instruction": "Repeat the same test at 4k, 16k, 64k context and compare curves.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d012/s5",
+        "instruction": "Write your conclusion: at what length does your model stop being trustworthy for your task?",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d012/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d012/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d012/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d012/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d012/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d012/build",
+        "description": "A reusable needle_eval.py plus a chart of accuracy vs position and context length for your model, with a stated 'trustworthy length' for your workload.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "eaf28da2c01a440042f23055dfbde8802e9a97b12e6ff85b4914b6499775ffff"
+}

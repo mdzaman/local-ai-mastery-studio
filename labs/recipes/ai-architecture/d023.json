@@ -1,0 +1,205 @@
+{
+  "labId": "ai-architecture/d023",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 23,
+  "phase": 2,
+  "title": "Read tools vs. write tools: the side-effect boundary",
+  "sourceHash": "439d59a0371caa1e1eb301fcf01462713dfa7bfac6f6f299ed40249c711fe2d6",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d023/s1",
+      "index": 1,
+      "text": "Label every tool read or write and record each write tool's blast radius in one sentence.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d023/s2",
+      "index": 2,
+      "text": "Refactor every write tool into propose_x and commit_x, where the model may only call propose.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d023/s3",
+      "index": 3,
+      "text": "Add a dry-run flag that runs validation and authorization but suppresses the effect; make it the default in tests.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d023/s4",
+      "index": 4,
+      "text": "Attach append-only audit logging to the commit path with actor, args, decision and outcome.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d023/s5",
+      "index": 5,
+      "text": "Write a test that fails if any model-callable tool can produce a side effect directly.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d023/s1",
+        "instruction": "Label every tool read or write and record each write tool's blast radius in one sentence.",
+        "artifactPath": "artifacts/step-1.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d023/s2",
+        "instruction": "Refactor every write tool into propose_x and commit_x, where the model may only call propose.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d023/s3",
+        "instruction": "Add a dry-run flag that runs validation and authorization but suppresses the effect; make it the default in tests.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d023/s4",
+        "instruction": "Attach append-only audit logging to the commit path with actor, args, decision and outcome.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d023/s5",
+        "instruction": "Write a test that fails if any model-callable tool can produce a side effect directly.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d023/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d023/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d023/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d023/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d023/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d023/build",
+        "description": "A tool surface split into read and propose/commit pairs, with dry-run defaults, append-only audit logging, and a passing test proving no model-callable tool can cause a side effect directly.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "b6b8eff6b3e01aa805b73db58015667711648de46faa6d5aa0aeec4d955289a5"
+}

@@ -1,0 +1,210 @@
+{
+  "labId": "ai-architecture/d076",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 76,
+  "phase": 6,
+  "title": "Containerizing the agent stack",
+  "sourceHash": "997d57d9eaeafc788e80faf26be3047a1aae2fce51d15501028a51b653214304",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d076/s1",
+      "index": 1,
+      "text": "Write a multi-stage Dockerfile for the agent service and measure the final image size; then halve it.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d076/s2",
+      "index": 2,
+      "text": "Compose the full stack — API, Postgres, cache, vector store, OTel collector — with health checks.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d076/s3",
+      "index": 3,
+      "text": "Verify no secret appears in any image layer by inspecting the built image history.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d076/s4",
+      "index": 4,
+      "text": "Bring the stack up on a clean machine with one command and run your smoke evaluation against it.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d076/s5",
+      "index": 5,
+      "text": "Document resource requirements per service so someone can size a deployment.",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d076/s1",
+        "instruction": "Write a multi-stage Dockerfile for the agent service and measure the final image size; then halve it.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d076/s2",
+        "instruction": "Compose the full stack — API, Postgres, cache, vector store, OTel collector — with health checks.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "ai-architecture/d076/s3",
+        "instruction": "Verify no secret appears in any image layer by inspecting the built image history."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d076/s4",
+        "instruction": "Bring the stack up on a clean machine with one command and run your smoke evaluation against it.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "ai-architecture/d076/s5",
+        "instruction": "Document resource requirements per service so someone can size a deployment.",
+        "artifactPath": "artifacts/step-5.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d076/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d076/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "ai-architecture/d076/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d076/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "ai-architecture/d076/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d076/build",
+        "description": "A containerised five-service stack that comes up with one command on a clean machine, with health checks, halved image size, verified absence of baked-in secrets, and documented per-service resource requirements.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "post_state_probe",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv",
+      "docker"
+    ],
+    "models": [],
+    "services": [
+      "postgres",
+      "qdrant",
+      "otel-collector"
+    ],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "cd098b19ef0173ad2ba9dc50b549d62d284a2155274b9633207a0be0a3ba62b8"
+}

@@ -1,0 +1,205 @@
+{
+  "labId": "genai-systems-engineering/d022",
+  "schemaVersion": 1,
+  "trackId": "genai-systems-engineering",
+  "day": 22,
+  "phase": 2,
+  "title": "DSPy: programming, not prompting",
+  "sourceHash": "a9ee9cae93741e5e4397295e0d4db49dbaab1a2aac4ae906e198eada8478d0ec",
+  "sourceSteps": [
+    {
+      "stepId": "genai-systems-engineering/d022/s1",
+      "index": 1,
+      "text": "Install DSPy and re-express yesterday's task as a Signature plus a Predict module.",
+      "actionType": "guided_with_verification",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d022/s2",
+      "index": 2,
+      "text": "Write a metric function over your frozen test set that returns a score in [0,1].",
+      "actionType": "interactive_workspace",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d022/s3",
+      "index": 3,
+      "text": "Run a bootstrapping optimiser and record the before/after score.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d022/s4",
+      "index": 4,
+      "text": "Print the compiled prompt and read what the optimiser actually chose. Note what surprised you.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "genai-systems-engineering/d022/s5",
+      "index": 5,
+      "text": "Swap the underlying model and re-run without changing your program code.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "guided_verify",
+      "args": {
+        "stepId": "genai-systems-engineering/d022/s1",
+        "instruction": "Install DSPy and re-express yesterday's task as a Signature plus a Predict module."
+      },
+      "mutates": true,
+      "requiresConfirmation": true
+    },
+    {
+      "actionId": "a2",
+      "handler": "author_artifact",
+      "args": {
+        "stepId": "genai-systems-engineering/d022/s2",
+        "instruction": "Write a metric function over your frozen test set that returns a score in [0,1].",
+        "artifactPath": "artifacts/step-2.md"
+      },
+      "mutates": false,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d022/s3",
+        "instruction": "Run a bootstrapping optimiser and record the before/after score.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d022/s4",
+        "instruction": "Print the compiled prompt and read what the optimiser actually chose. Note what surprised you.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "genai-systems-engineering/d022/s5",
+        "instruction": "Swap the underlying model and re-run without changing your program code.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "state_probe",
+      "spec": {
+        "stepId": "genai-systems-engineering/d022/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "stepId": "genai-systems-engineering/d022/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d022/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d022/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "genai-systems-engineering/d022/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "genai-systems-engineering/d022/build",
+        "description": "A DSPy program for one real task with a metric function, plus a before/after score table and the compiled prompt committed for inspection.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "post_state_probe",
+    "authored_artifact",
+    "command_transcript_and_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "d82b5f149d85079c1e1abc57011dca636901fb439e3e5698398b401d5faef35d"
+}

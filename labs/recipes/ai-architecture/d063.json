@@ -1,0 +1,207 @@
+{
+  "labId": "ai-architecture/d063",
+  "schemaVersion": 1,
+  "trackId": "ai-architecture",
+  "day": 63,
+  "phase": 5,
+  "title": "Reading a trace: finding the step that failed",
+  "sourceHash": "9a09dc264d1b975035660983e337ecc229eaba7c3fe1e58d8ae306287d15f2f0",
+  "sourceSteps": [
+    {
+      "stepId": "ai-architecture/d063/s1",
+      "index": 1,
+      "text": "Take ten failing runs and diagnose each from the trace alone in under five minutes; time yourself.",
+      "actionType": "automated",
+      "implements": [
+        "a1"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d063/s2",
+      "index": 2,
+      "text": "For each, name the failure class from your Day 12 taxonomy and the owning span.",
+      "actionType": "automated",
+      "implements": [
+        "a2"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d063/s3",
+      "index": 3,
+      "text": "Identify which span owns your p95 latency and by how much.",
+      "actionType": "automated",
+      "implements": [
+        "a3"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d063/s4",
+      "index": 4,
+      "text": "Create four saved views: errors, over-budget runs, approval-gated runs, and slowest 1%.",
+      "actionType": "automated",
+      "implements": [
+        "a4"
+      ]
+    },
+    {
+      "stepId": "ai-architecture/d063/s5",
+      "index": 5,
+      "text": "Propagate a trace ID across your MCP server boundary so remote calls join the same trace.",
+      "actionType": "automated",
+      "implements": [
+        "a5"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "a1",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d063/s1",
+        "instruction": "Take ten failing runs and diagnose each from the trace alone in under five minutes; time yourself.",
+        "scriptPath": "steps/step-1.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a2",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d063/s2",
+        "instruction": "For each, name the failure class from your Day 12 taxonomy and the owning span.",
+        "scriptPath": "steps/step-2.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a3",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d063/s3",
+        "instruction": "Identify which span owns your p95 latency and by how much.",
+        "scriptPath": "steps/step-3.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a4",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d063/s4",
+        "instruction": "Create four saved views: errors, over-budget runs, approval-gated runs, and slowest 1%.",
+        "scriptPath": "steps/step-4.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    },
+    {
+      "actionId": "a5",
+      "handler": "workspace_exec",
+      "args": {
+        "stepId": "ai-architecture/d063/s5",
+        "instruction": "Propagate a trace ID across your MCP server boundary so remote calls join the same trace.",
+        "scriptPath": "steps/step-5.py",
+        "timeoutSecs": 900
+      },
+      "mutates": true,
+      "requiresConfirmation": false
+    }
+  ],
+  "fidelityModes": [
+    "full",
+    "scaled",
+    "simulation"
+  ],
+  "validation": [
+    {
+      "validatorId": "v-s1",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d063/s1",
+        "actionId": "a1"
+      }
+    },
+    {
+      "validatorId": "v-s2",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d063/s2",
+        "actionId": "a2"
+      }
+    },
+    {
+      "validatorId": "v-s3",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d063/s3",
+        "actionId": "a3"
+      }
+    },
+    {
+      "validatorId": "v-s4",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d063/s4",
+        "actionId": "a4"
+      }
+    },
+    {
+      "validatorId": "v-s5",
+      "kind": "assertion",
+      "spec": {
+        "stepId": "ai-architecture/d063/s5",
+        "actionId": "a5"
+      }
+    },
+    {
+      "validatorId": "v-build-artifact",
+      "kind": "artifact_presence_and_shape",
+      "spec": {
+        "buildId": "ai-architecture/d063/build",
+        "description": "Ten trace-only diagnoses with timing and failure classes, a named p95 latency owner, four saved views, and trace-ID propagation working across your MCP server boundary.",
+        "artifactPath": "artifacts/build/"
+      }
+    }
+  ],
+  "evidence": [
+    "command_transcript_and_artifact",
+    "authored_artifact"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "security": {
+    "classification": "local_write",
+    "notes": null
+  },
+  "requires": {
+    "components": [
+      "uv"
+    ],
+    "models": [],
+    "services": [],
+    "network": "download_only"
+  },
+  "cleanup": [
+    {
+      "op": "remove_workspace_caches"
+    }
+  ],
+  "reset": [
+    {
+      "op": "reset_workspace",
+      "keep": [
+        "artifacts/"
+      ]
+    }
+  ],
+  "integrity": "6b2bccd3dcccf2708c197b4568004b09fdde5051b7fa62cd13505f210678bf90"
+}
