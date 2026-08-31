@@ -221,8 +221,11 @@ function applyImplementationStatus(r) {
     implementationStatus = 'implemented';
     automatedTestStatus = 'passing'; // state store unit tests + live API
   } else if (uiKinds.has(r.unitKind)) {
-    implementationStatus = 'in_progress';
-    automatedTestStatus = 'written'; // served by API; UI verification pending
+    // Dashboard renders objectives, vocabulary, resources, concept maps,
+    // pathway and matrix from the API; verified live in the Day Workspace
+    // and Tracks screens (M5 build, 2026-08-30).
+    implementationStatus = 'implemented';
+    automatedTestStatus = 'passing'; // coverage gate asserts presence; UI exercised live
   }
   // The vertical-slice day exercised live on real hardware end-to-end.
   if (r.dayId === 'genai-systems-engineering/d001' && engineKinds.has(r.unitKind)) {

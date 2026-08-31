@@ -32,6 +32,7 @@ fn daemon_path() -> std::path::PathBuf {
 /// Spawn the daemon and wait for its "ready" line to learn the resolved port.
 fn spawn_daemon() -> anyhow::Result<(Child, String)> {
     let mut child = Command::new(daemon_path())
+        .env("STUDIO_SUPERVISED", "1")
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()?;

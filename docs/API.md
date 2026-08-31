@@ -27,6 +27,12 @@ Components: docker, ollama, lmstudio, uv, xcode-clt, git, homebrew, node, rust, 
 - `GET /api/curriculum/days/:trackId/:dayNumber` → `{day, progress, stepsDone: [{stepId, done, evidenceId}], note}` — `day` includes camelCase fields: dayId, titleHtml, master {html, text}, objectives, vocabulary, steps [{stepId, index, html, text, actionType}], watch/read resources, build, conceptMap {present, format, html}, sourceHash
 
 ## Progress / notes / evidence
+
+Progress `state` enum: `not_started | in_progress | blocked | complete | mastered`.
+Casing note: progress/evidence/inventory/ports respond snake_case; curriculum
+day objects and `GET /api/notes/...` respond camelCase. `POST /api/import/browser`
+accepts `{"<slug or mastery-<slug>-v1>": <localStorage doc>}` and maps done→complete
+(no fidelity claim) and notes.
 - `GET /api/progress` → `[{day_id, state, fidelity, updated_at}]`
 - `PUT /api/progress` body `{day_id, state, fidelity?}` → validates day exists and state enum
 - `PUT /api/progress/steps` body `{day_id, step_id, done}`

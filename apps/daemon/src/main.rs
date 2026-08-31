@@ -115,6 +115,22 @@ async fn main() -> anyhow::Result<()> {
         .fallback_service(ServeDir::new(ui_dir).append_index_html_on_directories(true))
         .with_state(app);
 
+    // When supervised by the desktop shell, exit if the parent dies for any
+    // reason (crash, SIGKILL) — the window-destroy handler cannot cover those.
+    #[cfg(unix)]
+    if std::env::var("STUDIO_SUPERVISED").as_deref() == Ok("1") {
+        let parent = std::os::unix::process::parent_id();
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+                if std::os::unix::process::parent_id() != parent {
+                    tracing::info!("supervising shell exited; shutting down");
+                    std::process::exit(0);
+                }
+            }
+        });
+    }
+
     tracing::info!("aimasteryd listening on http://{addr} (loopback only)");
     println!("aimasteryd ready: http://{addr}");
     let listener = tokio::net::TcpListener::bind(addr).await?;
