@@ -542,3 +542,63 @@ mod tests {
         assert!(r.is_err(), "CHECK constraint must reject unknown states");
     }
 }
+
+impl StateStore {
+    /// Import progress saved by the original browser curriculum pages.
+    ///
+    /// Their localStorage document is `{done: {"<dayNum>": true}, tasks: {},
+    /// notes: {"<dayNum>": "..."}}` under key `mastery-<slug>-v1`. Days become
+    /// `complete` with no fidelity claim (the browser had no fidelity concept),
+    /// which the UI surfaces as "imported from browser".
+    pub fn import_browser(&self, track_id: &str, doc: &serde_json::Value) -> anyhow::Result<u64> {
+        let mut count = 0u64;
+        if let Some(done) = doc.get("done").and_then(|v| v.as_object()) {
+            for (day, val) in done {
+                if val.as_bool() == Some(true) {
+                    if let Ok(n) = day.parse::<u8>() {
+                        if (1..=90).contains(&n) {
+                            let day_id = format!("{}/d{:03}", track_id, n);
+                            self.set_progress(&day_id, &ProgressState::Complete, None)?;
+                            count += 1;
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(notes) = doc.get("notes").and_then(|v| v.as_object()) {
+            for (day, body) in notes {
+                if let (Ok(n), Some(text)) = (day.parse::<u8>(), body.as_str()) {
+                    if (1..=90).contains(&n) && !text.trim().is_empty() {
+                        let day_id = format!("{}/d{:03}", track_id, n);
+                        self.set_note(&day_id, text)?;
+                        count += 1;
+                    }
+                }
+            }
+        }
+        Ok(count)
+    }
+}
+
+#[cfg(test)]
+mod browser_import_tests {
+    use super::*;
+
+    #[test]
+    fn browser_localstorage_roundtrip() {
+        let s = StateStore::open_in_memory().unwrap();
+        let doc = serde_json::json!({
+            "done": {"1": true, "7": true, "91": true, "zero": true},
+            "tasks": {},
+            "notes": {"1": "logits!", "7": "", "12": "kv cache"}
+        });
+        let n = s.import_browser("genai-systems-engineering", &doc).unwrap();
+        // 2 valid done (91 out of range, "zero" unparsable) + 2 non-empty notes
+        assert_eq!(n, 4);
+        let p = s.get_progress("genai-systems-engineering/d001").unwrap().unwrap();
+        assert_eq!(p.state, ProgressState::Complete);
+        assert_eq!(p.fidelity, None, "browser import must not claim a fidelity");
+        assert_eq!(s.get_note("genai-systems-engineering/d012").unwrap().unwrap(), "kv cache");
+        assert!(s.get_progress("genai-systems-engineering/d091").is_ok());
+    }
+}

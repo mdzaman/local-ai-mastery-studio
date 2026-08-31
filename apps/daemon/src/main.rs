@@ -16,6 +16,7 @@ use studio_core::curriculum::Manifest;
 use studio_core::state::{ProgressState, StateStore};
 use tower_http::services::ServeDir;
 
+mod ask;
 mod labs_api;
 
 pub struct App {
@@ -72,10 +73,12 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/evidence/:track_id/:dnum", get(evidence_get).post(evidence_add))
         .route("/api/export", get(export_state))
         .route("/api/import", post(import_state))
+        .route("/api/import/browser", post(import_browser))
         .route("/api/ports", get(ports))
         .route("/api/models/fit", post(model_fit))
         .route("/api/models/ollama", get(ollama_models))
         .route("/api/health-history/:component", get(health_history))
+        .route("/api/ask", post(ask::ask))
         .route("/api/labs", get(labs_api::list_labs))
         .route("/api/labs/:track_id/:dnum", get(labs_api::get_lab))
         .route("/api/labs/:track_id/:dnum/workspace", get(labs_api::workspace_status).post(labs_api::prepare_workspace))
@@ -330,6 +333,30 @@ async fn import_state(State(app): State<Shared>, Json(doc): Json<serde_json::Val
         Ok(n) => Json(json!({"imported": n})).into_response(),
         Err(e) => err500(e.to_string()),
     }
+}
+
+/// Import the original browser pages' localStorage state. Body maps track
+/// slugs (or the raw localStorage keys) to their parsed JSON documents.
+async fn import_browser(State(app): State<Shared>, Json(doc): Json<serde_json::Value>) -> impl IntoResponse {
+    let Some(map) = doc.as_object() else {
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected {slugOrKey: localStorageDoc}"}))).into_response();
+    };
+    let mut total = 0u64;
+    let mut tracks = Vec::new();
+    for (key, val) in map {
+        let slug = key
+            .strip_prefix("mastery-")
+            .and_then(|k| k.strip_suffix("-v1"))
+            .unwrap_or(key);
+        if app.manifest.track(slug).is_none() {
+            return (StatusCode::BAD_REQUEST, Json(json!({"error": format!("unknown track {slug:?}")}))).into_response();
+        }
+        match app.store.import_browser(slug, val) {
+            Ok(n) => { total += n; tracks.push(json!({"trackId": slug, "records": n})); }
+            Err(e) => return err500(e.to_string()),
+        }
+    }
+    Json(json!({"imported": total, "tracks": tracks})).into_response()
 }
 
 async fn ports(State(app): State<Shared>) -> impl IntoResponse {
