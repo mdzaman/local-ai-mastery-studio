@@ -28,7 +28,7 @@ pub struct App {
 
 pub type Shared = Arc<App>;
 
-fn repo_relative(rel: &str) -> PathBuf {
+pub(crate) fn repo_relative(rel: &str) -> PathBuf {
     let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .join(rel);

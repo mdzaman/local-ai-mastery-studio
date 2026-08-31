@@ -7,24 +7,42 @@ on your own machine.
 
 macOS first. Linux second. Windows third.
 
-> **Status: Milestone 0 complete.** The curriculum is imported, every unit is
-> traced to an implementation contract, and the no-gap gate is executable and
-> proven to fail on injected gaps. The desktop application itself begins at
-> Milestone 1. Nothing below is claimed as working software unless it is marked
-> as such.
+> **Status: working application.** The desktop app, daemon, CLI, dashboard,
+> lab engine and coverage gates are built and exercised live on Apple Silicon.
+> Gate-by-gate release status (what is verified vs outstanding) is in
+> [docs/RELEASE-READINESS.md](docs/RELEASE-READINESS.md) — the only unsigned
+> claims left are code signing (needs an Apple Developer ID) and a clean-VM
+> install test.
 
 ## What is actually built right now
 
 | Component | State |
 |---|---|
 | Curriculum importer (2 HTML sources → normalised manifest) | **Working** |
-| Traceability matrix, 4,222 rows | **Working** |
-| No-gap coverage gate (16 tests) | **Working, negative-tested** |
-| JSON Schemas for rows and lab recipes | **Working** |
-| 10 ADRs | **Written** |
-| Tauri desktop shell, Rust core, CLI | Milestone 1 |
-| Setup & Doctor (Docker / Ollama / LM Studio / Python) | Milestone 2 |
-| Lab engine, model catalog, Ask Studio | Milestones 4–5 |
+| Traceability matrix, 4,222 rows, 0 gaps | **Working, negative-tested** |
+| Coverage + schema + security-lint gates (21 Node tests) | **Working** |
+| Rust core: state, port broker, typed commands, lab engine (27 tests) | **Working** |
+| Setup & Doctor: Docker, Ollama, LM Studio, uv, toolchain | **Working — full batteries verified live** |
+| 180 declarative lab recipes, integrity-sealed | **Working — Rust re-verifies byte-for-byte** |
+| Lab lifecycle with evidence-gated completion | **Working — E2E on real hardware** |
+| aimasteryd daemon + HTTP API | **Working** |
+| aimastery CLI | **Working** |
+| Dashboard (12 areas, React) | **Working — verified live** |
+| Ask Studio (grounded, no shell access) | **Working** |
+| Tauri desktop .app (26 MB, self-contained) | **Working — unsigned** |
+| Compose service stacks (loopback-only) | **Working — smoke-tested live** |
+| Signed + notarized DMG | Blocked on Apple Developer ID |
+| Linux / Windows | Compile-level adapters, CI-checked (V2/V3) |
+
+## Run it
+
+```bash
+cargo build --workspace && (cd packages/web-ui && npm ci && npm run build)
+./target/debug/studio-desktop        # desktop window (spawns the daemon)
+# or headless:
+./target/debug/aimasteryd            # dashboard at http://127.0.0.1:4640
+./target/debug/aimastery doctor      # component health in the terminal
+```
 
 ## Run the gate
 

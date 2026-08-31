@@ -22,6 +22,15 @@ fn daemon_path() -> std::path::PathBuf {
     if beside.exists() {
         return beside;
     }
+    // Bundled layout: Contents/Resources/bin/aimasteryd.
+    if let Some(bundled) = exe
+        .parent()
+        .and_then(|p| p.parent())
+        .map(|contents| contents.join("Resources/bin/aimasteryd"))
+        .filter(|p| p.exists())
+    {
+        return bundled;
+    }
     exe.parent()
         .unwrap()
         .join("../../../target/debug/aimasteryd")

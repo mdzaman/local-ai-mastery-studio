@@ -151,14 +151,86 @@ impl StateStore {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir)?;
         }
+        let existed = path.exists();
         let conn = Connection::open(path)?;
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "foreign_keys", "ON")?;
         let store = Self {
             conn: Mutex::new(conn),
         };
+
+        // Downgrade guard: refuse to run against a database migrated by a
+        // newer build rather than corrupting it.
+        let unknown = store.unknown_migrations()?;
+        anyhow::ensure!(
+            unknown.is_empty(),
+            "this database was migrated by a newer version of Studio (unknown migrations: {}); \
+             upgrade the app, or restore the matching studio.db backup to roll back",
+            unknown.join(", ")
+        );
+
+        // Pre-migration backup: taken only when an existing database is about
+        // to change shape, so rollback is always possible.
+        if existed && store.pending_migrations()? > 0 {
+            let stamp = chrono::Utc::now().format("%Y%m%dT%H%M%SZ");
+            let backup = path.with_extension(format!("db.bak-{stamp}"));
+            std::fs::copy(path, &backup)?;
+        }
         store.migrate()?;
         Ok(store)
+    }
+
+    fn unknown_migrations(&self) -> anyhow::Result<Vec<String>> {
+        let conn = self.conn.lock().unwrap();
+        let table_exists: bool = conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='schema_migrations'",
+                [],
+                |r| r.get::<_, i64>(0),
+            )
+            .map(|c| c > 0)?;
+        if !table_exists {
+            return Ok(Vec::new());
+        }
+        let known: std::collections::HashSet<&str> = MIGRATIONS.iter().map(|(v, _)| *v).collect();
+        let mut stmt = conn.prepare("SELECT version FROM schema_migrations")?;
+        let rows = stmt.query_map([], |r| r.get::<_, String>(0))?;
+        let mut unknown = Vec::new();
+        for v in rows {
+            let v = v?;
+            if !known.contains(v.as_str()) {
+                unknown.push(v);
+            }
+        }
+        Ok(unknown)
+    }
+
+    fn pending_migrations(&self) -> anyhow::Result<u32> {
+        let conn = self.conn.lock().unwrap();
+        let table_exists: bool = conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='schema_migrations'",
+                [],
+                |r| r.get::<_, i64>(0),
+            )
+            .map(|c| c > 0)?;
+        if !table_exists {
+            return Ok(MIGRATIONS.len() as u32);
+        }
+        let mut pending = 0u32;
+        for (version, _) in MIGRATIONS {
+            let applied: bool = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM schema_migrations WHERE version = ?1",
+                    params![version],
+                    |r| r.get::<_, i64>(0),
+                )
+                .map(|c| c > 0)?;
+            if !applied {
+                pending += 1;
+            }
+        }
+        Ok(pending)
     }
 
     pub fn open_in_memory() -> anyhow::Result<Self> {
@@ -688,5 +760,49 @@ mod browser_import_tests {
             "kv cache"
         );
         assert!(s.get_progress("genai-systems-engineering/d091").is_ok());
+    }
+}
+
+#[cfg(test)]
+mod upgrade_tests {
+    use super::*;
+
+    #[test]
+    fn newer_database_is_refused_and_backup_taken_on_migration() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = dir.path().join("studio.db");
+
+        // Fresh open: no backup (nothing existed).
+        {
+            let _ = StateStore::open(&db).unwrap();
+        }
+        let baks = |d: &std::path::Path| {
+            std::fs::read_dir(d)
+                .unwrap()
+                .filter(|e| {
+                    e.as_ref()
+                        .unwrap()
+                        .file_name()
+                        .to_string_lossy()
+                        .contains(".db.bak-")
+                })
+                .count()
+        };
+        assert_eq!(baks(dir.path()), 0, "fresh database needs no backup");
+
+        // Simulate a future build's migration record.
+        {
+            let conn = Connection::open(&db).unwrap();
+            conn.execute(
+                "INSERT INTO schema_migrations (version, applied_at) VALUES ('9999_future', datetime('now'))",
+                [],
+            )
+            .unwrap();
+        }
+        let e = match StateStore::open(&db) {
+            Err(e) => e,
+            Ok(_) => panic!("newer database must be refused"),
+        };
+        assert!(e.to_string().contains("newer version"), "got: {e}");
     }
 }

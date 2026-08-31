@@ -27,16 +27,7 @@ impl LabState {
     }
 }
 
-fn repo_relative(rel: &str) -> PathBuf {
-    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../..")
-        .join(rel);
-    if dev.exists() {
-        dev
-    } else {
-        PathBuf::from(rel)
-    }
-}
+use crate::repo_relative;
 
 fn recipes_dir() -> PathBuf {
     repo_relative("labs/recipes")
