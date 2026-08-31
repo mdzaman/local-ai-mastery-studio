@@ -392,7 +392,10 @@ export default function LabPanel(props: {
 
   // -------------------------------------------------------------- render
 
-  if (recipe.loading || workspace.loading) {
+  // Only the *initial* load shows the skeleton — reloads (e.g. refreshing the
+  // file list after an action writes artifacts) must not unmount the panel,
+  // or the run stepper and editor state would reset mid-run.
+  if ((recipe.loading && !recipe.data) || (workspace.loading && !workspace.data)) {
     return (
       <Card title="Lab">
         <Skeleton count={3} height={16} />

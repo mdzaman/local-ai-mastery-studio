@@ -112,7 +112,10 @@ async fn main() -> anyhow::Result<()> {
             "/api/labs/:track_id/:dnum/files",
             get(labs_api::read_file).put(labs_api::write_file),
         )
-        .route("/api/labs/:track_id/:dnum/runs", post(labs_api::create_run))
+        .route(
+            "/api/labs/:track_id/:dnum/runs",
+            get(labs_api::list_runs_for_lab).post(labs_api::create_run),
+        )
         .route("/api/runs/:run_id", get(labs_api::get_run))
         .route("/api/runs/:run_id/advance", post(labs_api::advance_run))
         .route(

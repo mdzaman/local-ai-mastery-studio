@@ -21,7 +21,10 @@ import {
   TrustedHtml,
 } from "../ui";
 import { IconExternal } from "../icons";
-import LabPanel from "../lab/LabPanel";
+import { lazy, Suspense } from "react";
+
+// The lab panel pulls in xterm + CodeMirror — keep them out of the main bundle.
+const LabPanel = lazy(() => import("../lab/LabPanel"));
 
 function ResourceList({ items }: { items: DayResource[] }) {
   if (items.length === 0) {
@@ -294,11 +297,19 @@ export default function DayWorkspace() {
           </div>
         </Card>
 
-        <LabPanel
-          trackId={trackId}
-          dayNumber={dayNumber}
-          resources={[...day.watch, ...day.read]}
-        />
+        <Suspense
+          fallback={
+            <Card title="Lab">
+              <Skeleton count={3} height={16} />
+            </Card>
+          }
+        >
+          <LabPanel
+            trackId={trackId}
+            dayNumber={dayNumber}
+            resources={[...day.watch, ...day.read]}
+          />
+        </Suspense>
 
         <div className="grid cols-2">
           <Card title="Watch">

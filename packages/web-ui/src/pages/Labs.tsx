@@ -56,8 +56,8 @@ export default function Labs() {
       ) : (
         <div className="stack" style={{ gap: 22 }}>
           <p className="metric-label" style={{ margin: 0 }}>
-            {labs.data?.recipes.length} recipes · index generated{" "}
-            {labs.data?.generated}
+            {labs.data?.recipes.length} recipes generated from the manifest —
+            one per day, every step accounted for.
           </p>
           {[...byTrack.entries()].map(([trackId, list]) => {
             const meta = trackMeta(trackId);

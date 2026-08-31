@@ -14,7 +14,7 @@ exercised on real hardware in this tree, not asserted.
 | LM Studio detect/guide/verify | ✅ verified to its honest state | app absent on test Mac → reported `installed_but_stopped` with lms CLI found; generation check requires a loaded model |
 | Model catalog hardware-fit checks | ✅ verified | fit API blocks Kimi-K2 on 24 GB with arithmetic shown |
 | Kimi workflow never claims false compatibility | ✅ verified | catalog marks K2 `does_not_fit_consumer_hardware`; fit verdicts computed per machine |
-| Labs run/stop/resume/reset/clean | ✅ verified | 12-phase lifecycle live E2E twice (genai d001 scaled, arch d003 FULL fidelity incl. real tool-calling); illegal transitions 409 |
+| Labs run/stop/resume/reset/clean | ✅ verified | lifecycle live E2E ×3 (genai d001 scaled; arch d003 + genai d032 FULL fidelity); UI-driven run verified incl. 409 surfacing; run-resume via GET runs |
 | Service catalog manage/verify | ✅ verified | core-services up via API: Keychain-generated secrets → psql auth on Postgres16+pgvector; logs; teardown |
 | Workspace terminal | ✅ verified | ADR 0011 PTY: user's own shell, venv on PATH, live WS roundtrip |
 | JupyterLab per workspace | ✅ verified | token-authed on broker port; 403 unauthed; lifecycle tracked |

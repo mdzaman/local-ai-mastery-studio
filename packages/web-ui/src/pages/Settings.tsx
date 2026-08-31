@@ -1,7 +1,95 @@
 import { ChangeEvent, useState } from "react";
-import { api, Health } from "../api";
+import { api, BrowserImportResult, Health } from "../api";
 import { formatDate } from "../format";
 import { Card, ErrorBox, PageHead, Spinner } from "../ui";
+
+const BROWSER_KEYS = [
+  "mastery-genai-systems-engineering-v1",
+  "mastery-ai-architecture-v1",
+] as const;
+
+function BrowserImport() {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<BrowserImportResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async () => {
+    setError(null);
+    setResult(null);
+    const payload: Record<string, unknown> = {};
+    try {
+      for (const key of BROWSER_KEYS) {
+        const raw = (values[key] ?? "").trim();
+        if (!raw) continue;
+        payload[key] = JSON.parse(raw);
+      }
+    } catch {
+      setError("One of the pasted values is not valid JSON.");
+      return;
+    }
+    if (Object.keys(payload).length === 0) {
+      setError("Paste at least one track's localStorage JSON first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      setResult(await api.importBrowser(payload));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card title="Import browser progress">
+      <p className="metric-label" style={{ marginTop: 0 }}>
+        Followed the original curriculum pages in a browser? Paste each
+        page&apos;s <code>localStorage</code> value below (DevTools → Application
+        → Local Storage → the key named after the track) and the Studio will
+        absorb that progress.
+      </p>
+      <div className="grid cols-2" style={{ gap: 12 }}>
+        {BROWSER_KEYS.map((key) => (
+          <label key={key} className="field">
+            <code style={{ fontSize: 11 }}>{key}</code>
+            <textarea
+              className="notes"
+              style={{ minHeight: 90, fontFamily: "var(--mono)", fontSize: 11 }}
+              placeholder='{"days": ...}'
+              value={values[key] ?? ""}
+              onChange={(e) =>
+                setValues((v) => ({ ...v, [key]: e.target.value }))
+              }
+              aria-label={`localStorage JSON for ${key}`}
+            />
+          </label>
+        ))}
+      </div>
+      <div className="row" style={{ marginTop: 10 }}>
+        <button className="btn primary" onClick={submit} disabled={busy}>
+          {busy && <Spinner />}
+          Import browser progress
+        </button>
+        {result && (
+          <span className="saved-hint">
+            Imported {result.imported} records (
+            {result.tracks
+              .map((t) => `${t.trackId}: ${t.records}`)
+              .join(", ")}
+            ).
+          </span>
+        )}
+      </div>
+      {error && (
+        <div style={{ marginTop: 10 }}>
+          <ErrorBox error={error} />
+        </div>
+      )}
+    </Card>
+  );
+}
 
 export default function Settings({ health }: { health: Health }) {
   const [exporting, setExporting] = useState(false);
@@ -112,6 +200,8 @@ export default function Settings({ health }: { health: Health }) {
             )}
           </Card>
         </div>
+
+        <BrowserImport />
 
         <Card title="About this Studio">
           <dl className="kv">

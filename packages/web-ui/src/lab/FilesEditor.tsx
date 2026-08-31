@@ -62,18 +62,26 @@ export default function FilesEditor(props: {
     }
   };
 
+  /** Open the path if it exists, create it (empty) otherwise. The workspace
+   *  listing is shallow, so deeply nested files may not appear in the tree —
+   *  this input doubles as an "open by path" box for them. */
   const createFile = async () => {
     const path = newPath.trim();
     if (!path) return;
     setError(null);
     try {
-      await api.writeWorkspaceFile(trackId, dayNumber, path, "");
-      setNewPath("");
-      props.onRefreshFiles();
-      open(path);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      await api.readWorkspaceFile(trackId, dayNumber, path);
+    } catch {
+      try {
+        await api.writeWorkspaceFile(trackId, dayNumber, path, "");
+        props.onRefreshFiles();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+        return;
+      }
     }
+    setNewPath("");
+    open(path);
   };
 
   const isPython = selected?.endsWith(".py") ?? false;
@@ -123,7 +131,7 @@ export default function FilesEditor(props: {
             aria-label="New file path"
           />
           <button className="btn small" onClick={createFile} disabled={!newPath.trim()}>
-            New
+            Open / new
           </button>
         </div>
       </div>

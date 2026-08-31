@@ -48,7 +48,7 @@ accepts `{"<slug or mastery-<slug>-v1>": <localStorage doc>}` and maps done→co
 ## Labs (M4, being added)
 - `GET /api/labs` → recipe index `[{labId, trackId, day, title, fidelityModes, security}]`
 - `GET /api/labs/:trackId/:dayNumber` → full recipe
-- `POST /api/labs/:trackId/:dayNumber/runs` body `{fidelity}` → `LabRun`
+- `GET/POST /api/labs/:trackId/:dayNumber/runs` — GET lists active runs (UI resume after reload); POST body `{fidelity}` → `LabRun`
 - `POST /api/runs/:runId/advance` body `{phase}` → LabRun or 409 with reason (completion contract)
 
 ## Service stacks (M5)

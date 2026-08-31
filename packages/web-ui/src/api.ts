@@ -355,7 +355,8 @@ export interface LabIndexEntry {
 }
 
 export interface LabsIndex {
-  generated: string;
+  /** number of recipes generated from the manifest */
+  generated: number;
   recipes: LabIndexEntry[];
 }
 

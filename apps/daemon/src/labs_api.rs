@@ -98,13 +98,20 @@ pub async fn workspace_status(AxPath((track, day)): AxPath<(String, u8)>) -> imp
     let venv = ws.join(".venv").exists();
     let mut files = Vec::new();
     if exists {
-        for sub in ["steps", "artifacts"] {
-            let d = ws.join(sub);
-            if let Ok(rd) = std::fs::read_dir(&d) {
+        fn walk(root: &std::path::Path, dir: &std::path::Path, out: &mut Vec<String>) {
+            if let Ok(rd) = std::fs::read_dir(dir) {
                 for e in rd.flatten() {
-                    files.push(format!("{sub}/{}", e.file_name().to_string_lossy()));
+                    let p = e.path();
+                    if p.is_dir() {
+                        walk(root, &p, out);
+                    } else if let Ok(rel) = p.strip_prefix(root) {
+                        out.push(rel.to_string_lossy().into_owned());
+                    }
                 }
             }
+        }
+        for sub in ["steps", "artifacts", "corpus"] {
+            walk(&ws, &ws.join(sub), &mut files);
         }
     }
     files.sort();
@@ -297,6 +304,22 @@ pub async fn create_run(
         &json!({"labId": recipe.lab_id, "runId": run.run_id, "fidelity": body.fidelity}),
     );
     Json(serde_json::to_value(run).unwrap()).into_response()
+}
+
+/// Active runs for one lab, newest first — lets a reloaded UI resume.
+pub async fn list_runs_for_lab(
+    AxPath((track, day)): AxPath<(String, u8)>,
+    State(app): State<super::Shared>,
+) -> impl IntoResponse {
+    let lab_id = format!("{}/d{:03}", track, day);
+    let runs = app.labs.runs.lock().unwrap();
+    let mut v: Vec<_> = runs
+        .values()
+        .filter(|r| r.lab_id == lab_id)
+        .cloned()
+        .collect();
+    v.reverse();
+    Json(serde_json::to_value(v).unwrap()).into_response()
 }
 
 pub async fn get_run(
@@ -656,6 +679,16 @@ pub async fn submit_build(
                 StatusCode::UNPROCESSABLE_ENTITY,
                 format!(
                     "artifact {:?} does not exist in the workspace",
+                    body.reference
+                ),
+            ));
+        }
+        // Presence AND shape: an empty artifact is not evidence of a build.
+        if std::fs::metadata(&p).map(|m| m.len()).unwrap_or(0) == 0 {
+            return err((
+                StatusCode::UNPROCESSABLE_ENTITY,
+                format!(
+                    "artifact {:?} is empty — a build artifact must have content",
                     body.reference
                 ),
             ));
