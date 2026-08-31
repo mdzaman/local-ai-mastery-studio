@@ -24,6 +24,8 @@ jobs:
       - name: Build the dashboard (tauri-build validates the dist resource path)
         run: npm ci && npm run build
         working-directory: packages/web-ui
+      - name: Release daemon and CLI (bundled as .app resources)
+        run: cargo build --release -p aimasteryd -p aimastery
       - name: Desktop shell compiles
         run: cargo check -p studio-desktop
 
