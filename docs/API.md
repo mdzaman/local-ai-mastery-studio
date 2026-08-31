@@ -50,3 +50,24 @@ accepts `{"<slug or mastery-<slug>-v1>": <localStorage doc>}` and maps done→co
 - `GET /api/labs/:trackId/:dayNumber` → full recipe
 - `POST /api/labs/:trackId/:dayNumber/runs` body `{fidelity}` → `LabRun`
 - `POST /api/runs/:runId/advance` body `{phase}` → LabRun or 409 with reason (completion contract)
+
+## Service stacks (M5)
+- `GET /api/stacks` → `[{stackId, description, services[], status: {state: up|down|docker_unavailable|error, services?: [{service, state, health, ports}]}}]`
+- `POST /api/stacks/:id/up` → brings the stack up (`--wait`; minutes on first image pull). Secrets are generated into the login Keychain on first use and injected as env — never stored on disk.
+- `POST /api/stacks/:id/down` body `{remove_volumes}` — volumes removal is destructive.
+- `GET /api/stacks/:id/logs?service=X&tail=200` → `{ok, logs, stderr}`
+Stack IDs are allowlisted (`core-services`, `observability`); anything else is refused.
+
+## Model manager (M5)
+- `GET /api/models/catalog` → curated catalog + per-machine fit verdict + installed flag per model.
+- `POST /api/models/pull` body `{model, license_accepted, accept_tight_fit?}` — 428 without license acceptance; 422 when the fit verdict is `does_not_fit`/`insufficient_disk` (not overridable); 409 on `tight` without the explicit override; on success includes a real smoke-test generation (a model is not "installed" until it generated).
+- `DELETE /api/models/ollama/:model`
+
+## Lab workspace extras (M5)
+- `GET /api/labs/:t/:n/terminal` (WebSocket) — PTY of the **user's own login shell** in the workspace (ADR 0011). Binary frames = raw bytes both ways; text frame `{type:"resize",rows,cols}`. No program/command field exists in the protocol.
+- `POST /api/labs/:t/:n/jupyter/start` → `{url, port, note}` (uv-managed JupyterLab, token-authed, loopback, broker port); `POST .../jupyter/stop`; `GET /api/jupyter` → running list.
+
+## Observability & security (M5)
+- `GET /api/audit?limit=100` → `[{actor, action, payload, occurred_at}]`
+- `GET /api/evidence` → all evidence records, newest first (Artifacts screen).
+- `GET /api/security/posture` → live posture facts (command boundary, network bindings, secrets policy, recipe integrity, port leases).
