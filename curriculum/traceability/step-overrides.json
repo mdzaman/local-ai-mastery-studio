@@ -1,0 +1,58 @@
+{
+  "$comment": "Curated execution-type decisions for source steps the deterministic classifier could not resolve. Every entry is reviewed by a human and carries a rationale. The coverage gate fails if a step is neither classified with confidence nor listed here.",
+  "version": 1,
+  "overrides": {
+    "genai-systems-engineering/d013/s2": {
+      "actionType": "automated",
+      "rationale": "Reads two numbers from an open model card and computes a ratio; the arithmetic and the assertion are both machine-checkable."
+    },
+    "genai-systems-engineering/d014/s3": {
+      "actionType": "interactive_workspace",
+      "rationale": "Authoring a remediation note per failure case. No executable assertion exists; the artefact is prose in the workspace."
+    },
+    "genai-systems-engineering/d020/s4": {
+      "actionType": "automated",
+      "rationale": "A negative test case with a deterministic expected branch. Runs as a test and asserts the 'unknown' path."
+    },
+    "genai-systems-engineering/d023/s5": {
+      "actionType": "interactive_workspace",
+      "rationale": "Token and dollar cost are measured, but the comparison baseline is the learner's own estimate of manual effort, which cannot be derived by the runner."
+    },
+    "genai-systems-engineering/d055/s4": {
+      "actionType": "reading_or_reference",
+      "rationale": "Consulting SDK documentation for its declared MCP spec version. No local state changes."
+    },
+    "genai-systems-engineering/d058/s5": {
+      "actionType": "automated",
+      "rationale": "Conditional code addition. The host-capability check is a preflight condition; when unmet the step records a documented skip with evidence."
+    },
+    "genai-systems-engineering/d062/s4": {
+      "actionType": "automated",
+      "rationale": "Correlation between two stored score sets is computed and reported by the runner."
+    },
+    "genai-systems-engineering/d068/s2": {
+      "actionType": "automated",
+      "rationale": "Trajectory capture is a recording operation performed by the agent runtime and persisted as an artefact."
+    },
+    "genai-systems-engineering/d079/s2": {
+      "actionType": "automated",
+      "rationale": "Compares a predicted memory figure against observed runtime memory from a real run; both sides are measurable."
+    },
+    "genai-systems-engineering/d083/s3": {
+      "actionType": "interactive_workspace",
+      "rationale": "Degeneration here is a qualitative judgement over sampled generations. Automated proxies exist but the source step asks for human reading."
+    },
+    "genai-systems-engineering/d087/s2": {
+      "actionType": "reading_or_reference",
+      "rationale": "Re-verifying regulatory dates against a primary source. The curriculum explicitly flags these as moving; no local artefact is produced."
+    },
+    "genai-systems-engineering/d088/s4": {
+      "actionType": "interactive_workspace",
+      "rationale": "Capacity planning is an authored projection built from previously measured concurrency numbers."
+    },
+    "genai-systems-engineering/d090/s4": {
+      "actionType": "manual_external_with_evidence",
+      "rationale": "Requires participation in a third-party community. Evidence is a user-supplied link to the answered questions."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+name: curriculum-gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-gap:
+    name: no-gap curriculum coverage
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The importer and its tests are dependency-free by design (ADR 0008),
+      # so a broken lockfile can never block the gate that establishes trust.
+      - name: Verify vendored source hashes
+        run: shasum -a 256 -c SHA256SUMS
+        working-directory: curriculum/sources
+
+      - name: Manifest is in sync with the HTML sources
+        run: npm run curriculum:check
+
+      - name: No-gap coverage tests
+        run: npm test
+
+      - name: Publish coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-coverage
+          path: |
+            curriculum/traceability/coverage-report.json
+            curriculum/traceability/coverage-matrix.csv
+            docs/SOURCE-INVENTORY.md

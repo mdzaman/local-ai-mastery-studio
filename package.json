@@ -1,0 +1,15 @@
+{
+  "name": "local-ai-mastery-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first desktop studio that installs, verifies and runs every lab in the GenAI Systems Engineering and AI Architecture 90-day curricula.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "curriculum:import": "node packages/curriculum-importer/src/import.mjs",
+    "curriculum:check": "node packages/curriculum-importer/src/import.mjs --check",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "gate": "npm run curriculum:check && npm test"
+  }
+}

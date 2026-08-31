@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local-ai-mastery-studio.dev/schemas/traceability-row.schema.json",
+  "title": "Traceability row",
+  "description": "One addressable unit of curriculum source, mapped to its implementation. A row missing any required mapping column is a coverage gap and fails CI.",
+  "type": "object",
+  "required": ["trackId", "unitKind", "unitId", "sourceText", "actionType", "implementationRecipeId", "validatorId", "requiredEvidence", "fidelityModes", "platformSupport", "implementationStatus", "automatedTestStatus"],
+  "additionalProperties": false,
+  "properties": {
+    "trackId": { "enum": ["genai-systems-engineering", "ai-architecture"] },
+    "dayId": { "type": ["string", "null"] },
+    "day": { "type": ["integer", "null"], "minimum": 1, "maximum": 90 },
+    "phase": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+    "unitKind": { "enum": ["step", "objective", "vocabulary", "resource", "concept_map", "build_task", "capstone", "progress", "notes", "pathway_stage", "matrix_entry"] },
+    "unitId": { "type": "string", "minLength": 1 },
+    "unitIndex": { "type": ["integer", "null"] },
+    "sourceText": { "type": "string" },
+    "actionType": { "enum": ["automated", "guided_with_verification", "interactive_workspace", "reading_or_reference", "manual_external_with_evidence"] },
+    "implementationRecipeId": { "type": "string", "minLength": 1 },
+    "validatorId": { "type": "string", "minLength": 1 },
+    "requiredEvidence": { "enum": ["command_transcript_and_artifact", "post_state_probe", "authored_artifact", "acknowledgement_with_source_ref", "user_supplied_url_or_upload"] },
+    "fidelityModes": { "type": "array", "minItems": 1, "items": { "enum": ["full", "scaled", "simulation"] } },
+    "platformSupport": { "type": "array", "minItems": 1, "items": { "enum": ["macos", "linux", "windows"] } },
+    "implementationStatus": { "enum": ["planned", "in_progress", "implemented", "verified", "not_applicable_source_absent"] },
+    "automatedTestStatus": { "enum": ["not_written", "written", "passing", "failing", "not_applicable"] },
+    "classifier": {
+      "type": ["object", "null"],
+      "description": "How the execution type was decided. Present on step rows only.",
+      "properties": {
+        "proposed": { "type": "string" },
+        "confidence": { "type": "number" },
+        "margin": { "type": "number" },
+        "resolvedBy": { "enum": ["score", "precedence", "override", "none"] },
+        "overrideRationale": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

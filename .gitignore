@@ -1,0 +1,13 @@
+node_modules/
+target/
+dist/
+build/
+.DS_Store
+*.log
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+src-tauri/target/
+studio-data/
