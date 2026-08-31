@@ -1,0 +1,17 @@
+[package]
+name = "aimastery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aimastery"
+path = "src/main.rs"
+
+[dependencies]
+studio-core = { path = "../../crates/studio-core" }
+studio-platform = { path = "../../crates/studio-platform" }
+studio-providers = { path = "../../crates/studio-providers" }
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
