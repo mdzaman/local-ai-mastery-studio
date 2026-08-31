@@ -122,14 +122,25 @@ pub async fn prepare_workspace(AxPath((track, day)): AxPath<(String, u8)>) -> im
         std::fs::create_dir_all(ws.join("artifacts")).map_err(|e| e.to_string())?;
 
         // Scaffold step scripts for automated steps (only if absent — never
-        // clobber learner work).
+        // clobber learner work). Curated full-fidelity templates shipped in
+        // labs/templates/<track>/<day>/ take precedence over the generic
+        // honest-failing stub.
+        let curated_root = repo_relative(&format!(
+            "labs/templates/{}/d{:03}",
+            recipe.track_id, recipe.day
+        ));
         for (step, action) in recipe.source_steps.iter().zip(recipe.actions.iter()) {
             if step.action_type == "automated" {
                 if let Some(script) = action.args.get("scriptPath").and_then(|v| v.as_str()) {
                     let p = ws.join(script);
                     if !p.exists() {
-                        std::fs::write(&p, step_template(&step.step_id, &step.text))
-                            .map_err(|e| e.to_string())?;
+                        let curated = curated_root.join(script);
+                        if curated.exists() {
+                            std::fs::copy(&curated, &p).map_err(|e| e.to_string())?;
+                        } else {
+                            std::fs::write(&p, step_template(&step.step_id, &step.text))
+                                .map_err(|e| e.to_string())?;
+                        }
                     }
                 }
             }
