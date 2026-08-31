@@ -111,15 +111,41 @@ pub async fn workspace_status(AxPath((track, day)): AxPath<(String, u8)>) -> imp
     Json(json!({"exists": exists, "venv": venv, "path": ws, "files": files}))
 }
 
-pub async fn prepare_workspace(AxPath((track, day)): AxPath<(String, u8)>) -> impl IntoResponse {
+pub async fn prepare_workspace(
+    AxPath((track, day)): AxPath<(String, u8)>,
+    State(app): State<super::Shared>,
+) -> impl IntoResponse {
     let recipe = match load_recipe(&track, day) {
         Ok(r) => r,
         Err(e) => return err(e),
     };
+    // Broker-resolved service ports, written into the workspace so lab scripts
+    // never hard-code a port the broker may have moved (ADR 0009). Readers use
+    // the recorded LEASE — the port the service was actually configured with —
+    // because re-resolving would misread a port occupied by the running
+    // service itself as a conflict and hand back a different number.
+    let mut ports = serde_json::Map::new();
+    for policy in studio_core::ports::default_policies() {
+        let port = match app.store.leased_port(&policy.service_id) {
+            Ok(Some(p)) => Some(p),
+            _ => studio_core::ports::resolve(&app.store, &policy)
+                .ok()
+                .map(|r| r.port),
+        };
+        if let Some(p) = port {
+            ports.insert(policy.service_id.clone(), serde_json::json!(p));
+        }
+    }
+    let env_doc = serde_json::json!({"ports": ports});
     let result = tokio::task::spawn_blocking(move || -> Result<serde_json::Value, String> {
         let ws = workspace_dir(&recipe.track_id, recipe.day);
         std::fs::create_dir_all(ws.join("steps")).map_err(|e| e.to_string())?;
         std::fs::create_dir_all(ws.join("artifacts")).map_err(|e| e.to_string())?;
+        std::fs::write(
+            ws.join("studio.env.json"),
+            serde_json::to_string_pretty(&env_doc).unwrap(),
+        )
+        .map_err(|e| e.to_string())?;
 
         // Scaffold step scripts for automated steps (only if absent — never
         // clobber learner work). Curated full-fidelity templates shipped in

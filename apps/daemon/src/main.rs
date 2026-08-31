@@ -60,7 +60,12 @@ async fn main() -> anyhow::Result<()> {
         .into_iter()
         .find(|p| p.service_id == "studio-daemon")
         .unwrap();
-    let resolved = studio_core::ports::resolve(&store, &policy)?;
+    let mut resolved = studio_core::ports::resolve(&store, &policy)?;
+    if !studio_core::ports::port_is_free(resolved.port) {
+        // The leased port is held by something else (another daemon instance
+        // or a foreign process): scan fresh instead of failing to bind.
+        resolved = studio_core::ports::resolve_fresh(&store, &policy)?;
+    }
     let addr = std::net::SocketAddr::from(([127, 0, 0, 1], resolved.port));
 
     let app = Arc::new(App {

@@ -21,6 +21,7 @@ import {
   TrustedHtml,
 } from "../ui";
 import { IconExternal } from "../icons";
+import LabPanel from "../lab/LabPanel";
 
 function ResourceList({ items }: { items: DayResource[] }) {
   if (items.length === 0) {
@@ -292,6 +293,12 @@ export default function DayWorkspace() {
             })}
           </div>
         </Card>
+
+        <LabPanel
+          trackId={trackId}
+          dayNumber={dayNumber}
+          resources={[...day.watch, ...day.read]}
+        />
 
         <div className="grid cols-2">
           <Card title="Watch">

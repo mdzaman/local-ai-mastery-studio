@@ -1,5 +1,6 @@
 import { ReactNode, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import AskStudio from "./AskStudio";
 import {
   IconBox,
   IconChevron,
@@ -85,6 +86,7 @@ export default function Layout() {
       <main className="main">
         <Outlet />
       </main>
+      <AskStudio />
     </div>
   );
 }

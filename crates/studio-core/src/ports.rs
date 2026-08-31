@@ -74,14 +74,16 @@ pub fn resolve(store: &StateStore, policy: &PortPolicy) -> anyhow::Result<Resolv
     }
 
     if let Some(leased) = store.leased_port(&policy.service_id)? {
-        if port_is_free(leased) {
-            return Ok(ResolvedPort {
-                service_id: policy.service_id.clone(),
-                port: leased,
-                is_preferred: leased == policy.preferred,
-                reused_lease: true,
-            });
-        }
+        // A leased port that is currently occupied is almost always occupied
+        // by the leased service itself (still running); treating that as a
+        // conflict would migrate the service's address on every resolution.
+        // Only a FREE leased port is re-probed; an occupied one is honoured.
+        return Ok(ResolvedPort {
+            service_id: policy.service_id.clone(),
+            port: leased,
+            is_preferred: leased == policy.preferred,
+            reused_lease: true,
+        });
     }
 
     if port_is_free(policy.preferred) {
@@ -161,4 +163,30 @@ mod tests {
         assert_eq!(a.port, b.port);
         assert!(b.reused_lease);
     }
+}
+
+/// Drop a lease and re-resolve from scratch — used when binding the leased
+/// port fails, i.e. a genuinely foreign process took it while we were down.
+pub fn resolve_fresh(store: &StateStore, policy: &PortPolicy) -> anyhow::Result<ResolvedPort> {
+    if port_is_free(policy.preferred) {
+        store.lease_port(&policy.service_id, policy.preferred)?;
+        return Ok(ResolvedPort {
+            service_id: policy.service_id.clone(),
+            port: policy.preferred,
+            is_preferred: true,
+            reused_lease: false,
+        });
+    }
+    for port in policy.range.0..=policy.range.1 {
+        if port_is_free(port) {
+            store.lease_port(&policy.service_id, port)?;
+            return Ok(ResolvedPort {
+                service_id: policy.service_id.clone(),
+                port,
+                is_preferred: false,
+                reused_lease: false,
+            });
+        }
+    }
+    anyhow::bail!("no free port for {} in range", policy.service_id)
 }
