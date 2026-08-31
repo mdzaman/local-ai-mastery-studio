@@ -1,5 +1,10 @@
 # Local AI Mastery Studio
 
+[![curriculum-gate](https://github.com/mdzaman/local-ai-mastery-studio/actions/workflows/curriculum-gate.yml/badge.svg)](https://github.com/mdzaman/local-ai-mastery-studio/actions/workflows/curriculum-gate.yml)
+[![rust](https://github.com/mdzaman/local-ai-mastery-studio/actions/workflows/rust.yml/badge.svg)](https://github.com/mdzaman/local-ai-mastery-studio/actions/workflows/rust.yml)
+[![release](https://img.shields.io/github/v/release/mdzaman/local-ai-mastery-studio?include_prereleases&label=release)](https://github.com/mdzaman/local-ai-mastery-studio/releases)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 A local-first, open-source desktop application that installs, verifies, runs,
 observes, validates and tracks **every lab and capstone in two 90-day
 curricula** — GenAI Systems Engineering and AI Architecture — from one dashboard
@@ -33,6 +38,12 @@ macOS first. Linux second. Windows third.
 | Compose service stacks (loopback-only) | **Working — smoke-tested live** |
 | Signed + notarized DMG | Blocked on Apple Developer ID |
 | Linux / Windows | Compile-level adapters, CI-checked (V2/V3) |
+
+## Install (macOS, Apple Silicon)
+
+Download the DMG from [Releases](https://github.com/mdzaman/local-ai-mastery-studio/releases)
+— **unsigned pre-release**: verify `checksums.txt`, then right-click the app →
+Open on first launch. Or build from source:
 
 ## Run it
 
